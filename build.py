@@ -47,6 +47,12 @@ def shown(i, alt='', lazy=True, vt=''):
     return img(i, alt, lazy, vt=vt, fit=True)
 
 
+def alpha_key(p):
+    """Index order: alphabetical by title, ignoring a leading 'The'."""
+    t = p['title'].lower()
+    return t[4:] if t.startswith('the ') else t
+
+
 def split(text):
     """Wrap each word/letter so CSS can animate them in."""
     out, n = [], 0
@@ -150,14 +156,14 @@ def build_home():
              ''.join(f'<button type="button" class="chip" aria-pressed="false" data-filter="{e(c)}">{e(c)}<sup>{counts[c]}</sup></button>'
                      for c in cats))
     rows = ''.join(f'''<li class="index-row" data-category="{e(p["category"])}" data-reveal>
-  <a href="/{p["slug"]}/" data-preview="/{e(p["feature"]["src"])}">
+  <a href="/{p["slug"]}/">
     <span class="num">{n:02d}</span>
     <span class="thumb">{img(p["cover_img"], "")}</span>
     <span class="index-title">{e(p["title"])}</span>
     <span class="index-cat">{e(p["category"])}</span>
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
-</li>''' for n, p in enumerate(PROJECTS, 1))
+</li>''' for n, p in enumerate(sorted(PROJECTS, key=alpha_key), 1))
 
     stats = ''.join(f'''<div class="stat" data-reveal>
   <span class="stat-num">{e(s.get("prefix", ""))}<span data-count="{s["value"]}">{s["value"]}</span>{e(s.get("suffix", ""))}</span>
@@ -185,7 +191,6 @@ def build_home():
   </div>
   <div class="filters" role="group" aria-label="Filter by category">{chips}</div>
   <ol class="index">{rows}</ol>
-  <div class="preview" aria-hidden="true"><img alt=""></div>
 </section>
 <section class="about-band" aria-labelledby="about-h" data-theme="cream">
   <p class="eyebrow" data-reveal>About</p>

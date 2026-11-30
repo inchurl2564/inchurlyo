@@ -185,32 +185,6 @@
     });
   });
 
-  /* ---------- Hover preview that follows the cursor ---------- */
-  var preview = document.querySelector('.preview');
-  if (preview && finePointer) {
-    var pimg = preview.querySelector('img');
-    var px = 0, py = 0, tx = 0, ty = 0, running = false;
-    var follow = function () {
-      px = lerp(px, tx, 0.14); py = lerp(py, ty, 0.14);
-      preview.style.setProperty('--px', px.toFixed(1) + 'px');
-      preview.style.setProperty('--py', py.toFixed(1) + 'px');
-      if (preview.classList.contains('is-on') || Math.abs(px - tx) > 0.5) requestAnimationFrame(follow); else running = false;
-    };
-    $$('.index-row a').forEach(function (a) {
-      a.addEventListener('mouseenter', function (ev) {
-        if (pimg.getAttribute('src') !== a.dataset.preview) pimg.src = a.dataset.preview;
-        tx = ev.clientX - preview.offsetWidth / 2 + 40; ty = ev.clientY - preview.offsetHeight / 2;
-        if (!preview.classList.contains('is-on')) { px = tx; py = ty; }
-        preview.classList.add('is-on');
-        if (!running) { running = true; requestAnimationFrame(follow); }
-      });
-      a.addEventListener('mousemove', function (ev) {
-        tx = ev.clientX - preview.offsetWidth / 2 + 40; ty = ev.clientY - preview.offsetHeight / 2;
-      });
-      a.addEventListener('mouseleave', function () { preview.classList.remove('is-on'); });
-    });
-  }
-
   /* ---------- Number counters ---------- */
   var counters = $$('[data-count]');
   if (counters.length && hasIO && !reduce) {

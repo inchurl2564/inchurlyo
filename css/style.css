@@ -164,7 +164,7 @@ img.fit {
 .js [data-wipe].is-in > .zoom { clip-path: inset(0 0 0 0 round 6px); }
 .js [data-wipe].is-in img { transform: none; }
 
-/* ---------- Index list with hover preview ---------- */
+/* ---------- Index list ---------- */
 .index-section { padding: clamp(40px, 6vw, 80px) 0 clamp(80px, 10vw, 140px); position: relative; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--gutter); margin-bottom: 32px; }
 .chip {
@@ -197,15 +197,7 @@ img.fit {
 .index-row a:hover .index-title { transform: translateX(16px); color: var(--accent); }
 .index-row a:hover .arrow { opacity: 1; transform: none; }
 .index:hover .index-row a:not(:hover) .index-title { color: var(--muted); }
-.preview {
-  position: fixed; left: 0; top: 0; z-index: 30; width: clamp(220px, 22vw, 360px); aspect-ratio: 4 / 3; pointer-events: none;
-  border-radius: 8px; overflow: hidden; opacity: 0; scale: 0.7; transition: opacity 0.35s var(--ease), scale 0.5s var(--ease);
-  translate: var(--px, 0) var(--py, 0);
-}
-.preview.is-on { opacity: 1; scale: 1; }
-.preview img { width: 100%; height: 100%; object-fit: cover; }
 @media (hover: none), (max-width: 760px) {
-  .preview { display: none; }
   .index-row a { grid-template-columns: 64px 1fr; grid-template-rows: auto auto; row-gap: 4px; }
   .index-row .num, .index-row .arrow { display: none; }
   .index-row .thumb { display: block; grid-row: 1 / 3; width: 64px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
