@@ -128,12 +128,18 @@ def write(rel, content):
 def build_home():
     rotate = ''.join(f'<span>{e(w)}</span>' for w in SITE['rotate'])
 
-    reel = []
-    for n, p in enumerate(PROJECTS[:FEATURED], 1):
-        reel.append(f'''<a class="reel-card" href="/{p["slug"]}/">
-  <span class="reel-media">{shown(p["feature"], p["title"], lazy=n > 3, vt="work-" + p["slug"])}</span>
-  <span class="reel-meta"><span class="num">{n:02d}</span><span class="reel-title">{e(p["title"])}</span><span class="reel-cat">{e(p["category"])}</span></span>
-</a>''')
+    def card(p, clone=False):
+        f = p['feature']
+        vt = '' if clone else f'view-transition-name:work-{p["slug"]};'
+        hidden = ' aria-hidden="true" tabindex="-1"' if clone else ''
+        return (f'<a class="reel-card" href="/{p["slug"]}/"{hidden}>'
+                f'<img src="/{e(f["src"])}" width="{f["w"]}" height="{f["h"]}" alt="{"" if clone else e(p["title"])}" '
+                f'decoding="async" style="--h:{f["h"]}px;{vt}">'
+                f'<span class="reel-meta"><span class="reel-title">{e(p["title"])}</span>'
+                f'<span class="reel-cat">{e(p["category"])}</span></span></a>')
+    featured = PROJECTS[:FEATURED]
+    # The set appears twice so the strip can loop seamlessly; the copy is hidden from screen readers.
+    reel = [card(p) for p in featured] + [card(p, clone=True) for p in featured]
 
     cats = []
     for p in PROJECTS:
@@ -158,31 +164,22 @@ def build_home():
   <span class="stat-label">{e(s["label"])}</span>
 </div>''' for s in SITE['stats'])
 
-    body = f'''<section class="hero"><div class="hero-inner">
-  <p class="hero-kicker" data-reveal><span class="dot"></span>{e(SITE["kicker"])}</p>
-  <h1 class="hero-name" data-split-in>{split(SITE['name'])}</h1>
-  <p class="hero-line" data-reveal>Designing <span class="rotator" aria-live="off">{rotate}</span><br>{e(SITE["hero_suffix"])}</p>
+    body = f'''<section class="hero">
+  <div class="strip">
+    <p class="eyebrow strip-label">Selected work</p>
+    <div class="reel" tabindex="0" role="region" aria-label="Selected work, scrolls sideways">
+{chr(10).join(reel)}
+    </div>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-kicker" data-reveal><span class="dot"></span>{e(SITE["kicker"])}</p>
+    <h1 class="hero-name" data-split-in>{split(SITE['name'])}</h1>
+    <p class="hero-line" data-reveal>Designing <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}</p>
   </div>
   <a class="scroll-cue" href="#work"><span>Scroll</span></a>
 </section>
 {marquee(SITE['disciplines'])}
-<section class="reel-section" id="work" aria-labelledby="reel-h">
- <div class="reel-pin">
-  <div class="section-head">
-    <h2 id="reel-h" data-split-in>{split("Selected")} <em>{split("work")}</em></h2>
-    <div class="reel-ctrl">
-      <span class="reel-count"><b class="reel-cur">01</b> / {FEATURED:02d}</span>
-      <button type="button" class="reel-btn" data-dir="-1" aria-label="Previous projects">←</button>
-      <button type="button" class="reel-btn" data-dir="1" aria-label="Next projects">→</button>
-    </div>
-  </div>
-  <div class="reel" tabindex="0" aria-label="Selected projects, scroll sideways">
-{chr(10).join(reel)}
-  </div>
-  <div class="reel-progress" aria-hidden="true"><span></span></div>
- </div>
-</section>
-<section class="index-section" aria-labelledby="index-h">
+<section class="index-section" id="work" aria-labelledby="index-h">
   <div class="section-head">
     <h2 id="index-h" data-split-in>{split("Index")} <em>{split("of everything")}</em></h2>
   </div>

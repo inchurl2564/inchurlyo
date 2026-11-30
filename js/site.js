@@ -28,6 +28,15 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-in', 'is-done'); });
   }
+  // The opening screen animates in on load rather than waiting for the scroll trigger.
+  var hero = document.querySelector('.hero');
+  if (hero) requestAnimationFrame(function () {
+    hero.classList.add('is-in');
+    $$('[data-reveal], [data-split-in]', hero).forEach(function (el) {
+      el.classList.add('is-in');
+      if (el.hasAttribute('data-split-in')) finishSplit(el);
+    });
+  });
   // Stagger the index rows as they arrive.
   $$('.index-row').forEach(function (r, i) { r.style.setProperty('--d', (i % 6) * 0.06 + 's'); });
 
@@ -42,19 +51,31 @@
     themed.forEach(function (el) { tio.observe(el); });
   }
 
-  /* ---------- Rotating words ---------- */
+  /* ---------- Rotating words (the rest of the line follows the current word) ---------- */
   $$('.rotator').forEach(function (rot) {
     var words = $$('span', rot), i = 0;
     if (!words.length) return;
     words[0].classList.add('is-on');
+    var fit = function (w) { rot.style.width = w.offsetWidth + 'px'; };
+    var refit = function () { fit(words[i]); };
+    refit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+    window.addEventListener('resize', refit);
     if (reduce || words.length < 2) return;
     setInterval(function () {
       var cur = words[i], next = words[(i + 1) % words.length];
       cur.classList.remove('is-on'); cur.classList.add('is-off');
-      next.classList.remove('is-off'); next.classList.add('is-on');
-      setTimeout(function () { cur.classList.remove('is-off'); }, 800);
+      next.classList.add('is-on');
+      fit(next);
+      setTimeout(function () {
+        // Jump the old word back below the line with no transition, so it never slides through view.
+        cur.style.transition = 'none';
+        cur.classList.remove('is-off');
+        void cur.offsetWidth;
+        cur.style.transition = '';
+      }, 850);
       i = (i + 1) % words.length;
-    }, 2200);
+    }, 2400);
   });
 
   /* ---------- Header hides on scroll down ---------- */
@@ -66,55 +87,36 @@
     lastY = y;
   }, { passive: true });
 
-  /* ---------- Pinned horizontal reel (desktop) / swipe reel (touch) ---------- */
-  var section = document.querySelector('.reel-section');
-  var reel = section && section.querySelector('.reel');
-  var pinned = false, pinDist = 0;
+  /* ---------- Selected work strip: auto-scrolls, loops, swipe/drag to take over ---------- */
+  var reel = document.querySelector('.reel');
+  var strip = null;
   if (reel) {
     var cards = $$('.reel-card', reel);
-    var bar = section.querySelector('.reel-progress');
-    var cur = section.querySelector('.reel-cur');
-    var canPin = function () { return finePointer && !reduce && window.innerWidth >= 900; };
-
-    var updateUI = function () {
-      var max = reel.scrollWidth - reel.clientWidth;
-      var p = max > 0 ? reel.scrollLeft / max : 1;
-      if (bar) bar.style.setProperty('--p', Math.max(0.06, p).toFixed(3));
-      if (cur) {
-        var idx = Math.round(p * (cards.length - 1)) + 1;
-        cur.textContent = (idx < 10 ? '0' : '') + idx;
-      }
+    var half = cards.length / 2;
+    strip = { pos: 0, hold: 0, hover: false, loop: 0 };
+    var measure = function () {
+      strip.loop = cards[half] ? cards[half].offsetLeft - cards[0].offsetLeft : 0;
     };
-    var layout = function () {
-      pinned = canPin();
-      section.classList.toggle('is-pinned', pinned);
-      pinDist = Math.max(0, reel.scrollWidth - reel.clientWidth);
-      section.style.setProperty('--dist', pinDist + 'px');
-      updateUI();
-    };
-    layout();
-    window.addEventListener('resize', layout);
-    window.addEventListener('load', layout);
-    reel.addEventListener('scroll', updateUI, { passive: true });
-
-    var step = function (dir) {
-      var w = cards[0] ? cards[0].getBoundingClientRect().width + 24 : reel.clientWidth * 0.8;
-      if (pinned) window.scrollBy({ top: dir * w, behavior: 'smooth' });
-      else reel.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' });
-    };
-    $$('.reel-btn', section).forEach(function (b) {
-      b.addEventListener('click', function () { step(parseInt(b.dataset.dir, 10)); });
-    });
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    var pause = function (ms) { strip.hold = performance.now() + ms; };
+    reel.addEventListener('mouseenter', function () { strip.hover = true; });
+    reel.addEventListener('mouseleave', function () { strip.hover = false; });
+    reel.addEventListener('focusin', function () { pause(4000); });
+    reel.addEventListener('touchstart', function () { pause(3000); }, { passive: true });
+    reel.addEventListener('wheel', function () { pause(2500); }, { passive: true });
     reel.addEventListener('keydown', function (ev) {
-      if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
-      if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+      var w = cards[0] ? cards[0].offsetWidth + 32 : 240;
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); pause(4000); reel.scrollBy({ left: w, behavior: 'smooth' }); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); pause(4000); reel.scrollBy({ left: -w, behavior: 'smooth' }); }
     });
 
-    // Mouse drag with momentum when not pinned (touch already swipes natively).
-    var down = false, moved = 0, startX = 0, startLeft = 0, vx = 0, lastX = 0, lastT = 0;
+    // Mouse drag (touch swipes natively).
+    var down = false, moved = 0, startX = 0, startLeft = 0;
     reel.addEventListener('pointerdown', function (ev) {
-      if (pinned || ev.pointerType !== 'mouse' || ev.button !== 0) return;
-      down = true; moved = 0; startX = lastX = ev.clientX; startLeft = reel.scrollLeft; lastT = performance.now(); vx = 0;
+      if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+      down = true; moved = 0; startX = ev.clientX; startLeft = reel.scrollLeft; pause(1e9);
     });
     window.addEventListener('pointermove', function (ev) {
       if (!down) return;
@@ -122,25 +124,18 @@
       moved = Math.max(moved, Math.abs(dx));
       if (moved > 4) reel.classList.add('is-dragging');
       reel.scrollLeft = startLeft - dx;
-      var now = performance.now();
-      vx = (ev.clientX - lastX) / Math.max(1, now - lastT);
-      lastX = ev.clientX; lastT = now;
     });
     window.addEventListener('pointerup', function () {
       if (!down) return;
-      down = false;
-      var v = vx * 16;
-      (function glide() {
-        if (Math.abs(v) > 0.5 && !reduce) { reel.scrollLeft -= v; v *= 0.92; requestAnimationFrame(glide); }
-        else reel.classList.remove('is-dragging');
-      })();
+      down = false; pause(1500);
+      setTimeout(function () { reel.classList.remove('is-dragging'); }, 0);
     });
     reel.addEventListener('click', function (ev) {
       if (moved > 4) { ev.preventDefault(); ev.stopPropagation(); moved = 0; }
     }, true);
   }
 
-  /* ---------- Scroll-linked motion: hero exit, pinned reel, marquee ---------- */
+  /* ---------- Scroll-linked motion: hero exit, work strip, marquee ---------- */
   var heroInner = document.querySelector('.hero-inner');
   var marquees = reduce ? [] : $$('.marquee').map(function (m) {
     m.classList.add('is-js');
@@ -152,9 +147,13 @@
     vel = lerp(vel, y - prevY, 0.15);
     prevY = y;
     if (heroInner && y < vh * 1.2) heroInner.style.setProperty('--out', clamp(y / vh, 0, 1).toFixed(3));
-    if (pinned) {
-      var r = section.getBoundingClientRect();
-      reel.scrollLeft = clamp(-r.top / Math.max(1, pinDist), 0, 1) * (reel.scrollWidth - reel.clientWidth);
+    if (strip && strip.loop > 0) {
+      // Adopt any manual scroll, then drift and wrap around seamlessly.
+      if (Math.abs(reel.scrollLeft - strip.pos) > 2) strip.pos = reel.scrollLeft;
+      if (!strip.hover && performance.now() > strip.hold && y < vh) strip.pos += 0.55;
+      if (strip.pos >= strip.loop) strip.pos -= strip.loop;
+      if (strip.pos < 0) strip.pos += strip.loop;
+      reel.scrollLeft = strip.pos;
     }
     marquees.forEach(function (m) {
       if (!m.half) m.half = m.track.scrollWidth / 2;
