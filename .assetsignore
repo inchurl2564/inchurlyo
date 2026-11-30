@@ -1,0 +1,7 @@
+# Source files that build the site; not needed by visitors.
+build.py
+data
+README.md
+.gitignore
+.assetsignore
+__pycache__
