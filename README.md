@@ -1,0 +1,28 @@
+# Inchurl Yo — portfolio
+
+Static portfolio site, rebuilt from the Adobe Portfolio site at icyo.myportfolio.com.
+There's no framework and no build step on the host: the generated HTML is committed.
+
+## Editing
+- Projects (title, category, description, images, links): `data/projects.json`. Order in the file = order on the home page.
+- Name, About page, social links and contact email: `data/site.json` (set `"email"` to show it on the Contact page).
+- Layout: `build.py`, `css/style.css`, `js/site.js`.
+- Images live in `images/<project-slug>/` (up to 1920px wide) and `images/covers/` (home page thumbnails).
+
+Then rebuild and commit everything:
+
+```bash
+python3 build.py
+```
+
+Needs Python 3 with Pillow (`pip install pillow`).
+
+## Preview locally
+
+```bash
+python3 -m http.server 8000
+```
+
+## Hosting
+Works on any static host. On Cloudflare Pages: connect this repo, leave the build command empty and set
+the output directory to `/`. Project URLs match the old Adobe Portfolio paths (e.g. `/sarasota-magazine`).
