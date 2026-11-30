@@ -4,6 +4,11 @@
     "title": "Sarasota Magazine",
     "category": "Editorial Design",
     "cover": "images/covers/sarasota-magazine.jpg",
+    "feature": {
+      "src": "images/sarasota-magazine/01.jpg",
+      "w": 1920,
+      "h": 1270
+    },
     "description": [
       "Sarasota Magazine, a lifestyle and culture publication for Florida's Gulf Coast, established in 1979, is dedicated to celebrating the vibrant culture, rich history, and dynamic future of Sarasota, Florida. Sarasota Magazine is owned by DreamLarge, a Benefit Corporation located in the historic Rosemary District in Sarasota, Florida. By leveraging its business acumen and creative energy, and engaging in innovative projects and partnerships, Sarasota Magazine not only contributes to the well-being of the community but also sets a precedent for how businesses can be a force for good."
     ],
@@ -66,6 +71,11 @@
     "title": "Book Covers",
     "category": "Book Covers",
     "cover": "images/covers/book-covers.jpg",
+    "feature": {
+      "src": "images/book-covers/01.jpg",
+      "w": 1656,
+      "h": 2560
+    },
     "description": [],
     "links": [],
     "images": [
@@ -145,6 +155,11 @@
     "title": "Print Advertisements",
     "category": "Print Advertisements",
     "cover": "images/covers/print-advertisements.jpg",
+    "feature": {
+      "src": "images/print-advertisements/06.jpg",
+      "w": 1388,
+      "h": 1388
+    },
     "description": [],
     "links": [],
     "images": [
@@ -224,6 +239,11 @@
     "title": "Amigos",
     "category": "Poster Design",
     "cover": "images/covers/amigos.jpg",
+    "feature": {
+      "src": "images/amigos/01.jpg",
+      "w": 1584,
+      "h": 2376
+    },
     "description": [],
     "links": [],
     "images": [
@@ -249,6 +269,11 @@
     "title": "Legacy Bay Partners",
     "category": "Digital Campaign",
     "cover": "images/covers/copy-of-illustration.jpg",
+    "feature": {
+      "src": "images/copy-of-illustration/01.jpg",
+      "w": 970,
+      "h": 250
+    },
     "description": [
       "Legacy Bay Partners is a premier luxury real estate advisory group based in Sarasota, Florida, specializing in high-value, coastal, and waterfront properties. The firm is dedicated to providing strategic advocacy and confidential representation, catering to a sophisticated clientele of buyers and sellers who require a discreet and personalized approach to real estate. By focusing on both open-market listings and exclusive off-market opportunities, their team of private client advisors ensures seamless, high-touch management of complex, premium property transactions across the region."
     ],
@@ -291,6 +316,11 @@
     "title": "The Hygeia House",
     "category": "Website Design",
     "cover": "images/covers/hygeia-house-website.jpg",
+    "feature": {
+      "src": "images/hygeia-house-website/01.jpg",
+      "w": 1428,
+      "h": 1056
+    },
     "description": [
       "The Hygeia House is an elegant 8-bedroom vacation rental in the heart of Block Island. It is the ideal rental home for large families, retreats, reunions, and wedding parties. This historic home recently underwent a complete interior and exterior renovation, completed in 2023. The house was redesigned to add a large chef’s kitchen and significant indoor and outdoor entertaining space. The overall number of bedrooms was reduced to create larger guest rooms with en-suite bathrooms. In addition, the new second-floor wrap-around deck was added and a rooftop cupola which had been blown off the home during the hurricane of 1938 was reconstructed. Hygeia is equipped to comfortably seat 18 people for indoor or outdoor dining. Hygeia’s location nestled atop the hill between New Harbor and Old Town is a short walk to the beach, town, or Great Salt Pond. The Hygeia House is a truly unique property.",
       "The Hygeia House is an elegant 8-bedroom vacation rental in the heart of Block Island. It is the ideal rental home for large families, retreats, reunions, and wedding parties. This historic home recently underwent a complete interior and exterior renovation, completed in 2023. The house was redesigned to add a large chef’s kitchen and significant indoor and outdoor entertaining space. The overall number of bedrooms was reduced to create larger guest rooms with en-suite bathrooms. In addition, the new second-floor wrap-around deck was added and a rooftop cupola which had been blown off the home during the hurricane of 1938 was reconstructed. Hygeia is equipped to comfortably seat 18 people for indoor or outdoor dining. Hygeia’s location nestled atop the hill between New Harbor and Old Town is a short walk to the beach, town, or Great Salt Pond. The Hygeia House is a truly unique property."
@@ -335,6 +365,11 @@
     "title": "Hear There Everywhere",
     "category": "Poster Design",
     "cover": "images/covers/hear-there-everywhere.jpg",
+    "feature": {
+      "src": "images/hear-there-everywhere/01.jpg",
+      "w": 936,
+      "h": 1368
+    },
     "description": [],
     "links": [],
     "images": [
@@ -355,6 +390,11 @@
     "title": "The Live Music Capitol of the World",
     "category": "Illustration",
     "cover": "images/covers/illustration-1.jpg",
+    "feature": {
+      "src": "images/illustration-1/01.jpg",
+      "w": 1920,
+      "h": 2806
+    },
     "description": [
       "\"The Live Music Capitol of the World.\"",
       "Poster design. Austin, Texas."
@@ -373,6 +413,11 @@
     "title": "Perx Brochure",
     "category": "Brochure Design",
     "cover": "images/covers/perx-brochure.jpg",
+    "feature": {
+      "src": "images/perx-brochure/01.jpg",
+      "w": 1920,
+      "h": 2613
+    },
     "description": [
       "Interline Vacations provides a wide variety of cruise and resort/hotel vacations at an exceptional value with unparalleled customer service, serving active and retired airline employees, as well as their parents, other family members and friends."
     ],
@@ -395,6 +440,11 @@
     "title": "Belly Yellow",
     "category": "Blog",
     "cover": "images/covers/blog.jpg",
+    "feature": {
+      "src": "images/blog/01.jpg",
+      "w": 1726,
+      "h": 1341
+    },
     "description": [
       "Belly Yellow is a blog that celebrates diversity in American entertainment and culture, showcasing positive minority examples to further the national discussion of race and equality by specifically shining a spotlight on the soon-to-be most influential and powerful segment of them all: Asian-Americans."
     ],
@@ -414,6 +464,11 @@
     "title": "Instant",
     "category": "Illustration",
     "cover": "images/covers/illustration.jpg",
+    "feature": {
+      "src": "images/illustration/01.jpg",
+      "w": 1920,
+      "h": 1839
+    },
     "description": [
       "\"Instant\"",
       "Album cover artwork."
@@ -432,6 +487,11 @@
     "title": "PPB Magazine",
     "category": "Editorial Design",
     "cover": "images/covers/ppb-covers.jpg",
+    "feature": {
+      "src": "images/ppb-covers/01.jpg",
+      "w": 1920,
+      "h": 2490
+    },
     "description": [
       "PPB magazine is the premier resource for the promotional products industry, providing a unique perspective on the innovative strategies that compel, transform and capture the essence of today’s successful promotional products professional."
     ],
@@ -469,6 +529,11 @@
     "title": "Wildflower Magazine",
     "category": "Editorial Design",
     "cover": "images/covers/wildflower-magazine.jpg",
+    "feature": {
+      "src": "images/wildflower-magazine/01.jpg",
+      "w": 1920,
+      "h": 2266
+    },
     "description": [
       "The Lady Bird Johnson Wildflower Center is The University of Texas at Austin’s internationally recognized botanic garden dedicated to inspiring the conservation of native plants in natural and designed landscapes. The Center promotes its mission through sustainable public gardens and natural areas, education and outreach programs, research projects, and consulting work throughout Texas and the surrounding region."
     ],
@@ -501,6 +566,11 @@
     "title": "Technology Column",
     "category": "Editorial Design",
     "cover": "images/covers/technology-column.jpg",
+    "feature": {
+      "src": "images/technology-column/01.jpg",
+      "w": 1920,
+      "h": 1257
+    },
     "description": [],
     "links": [],
     "images": [
@@ -516,6 +586,11 @@
     "title": "The Vital Cays Project",
     "category": "Website Design",
     "cover": "images/covers/vital-cays-website.jpg",
+    "feature": {
+      "src": "images/vital-cays-website/01.jpg",
+      "w": 1427,
+      "h": 1059
+    },
     "description": [
       "The Vital Cays Project is a proposed luxury and environmentally aware resort that offers guests and ultimately for homeowners a unique experience that blends seamlessly into its beautiful surroundings. The Project will use sustainable and eco-friendly materials and methods of construction, initially consisting of 5 luxury rooms overlooking the shallow waters of the Berry Islands and native greenery. The island resort is targeted to appeal to active nature lovers and those who seek a haven for longevity, wellness and rejuvenation.",
       "The Vital Cays Project is a proposed luxury and environmentally aware resort that offers guests and ultimately for homeowners a unique experience that blends seamlessly into its beautiful surroundings. The Project will use sustainable and eco-friendly materials and methods of construction, initially consisting of 5 luxury rooms overlooking the shallow waters of the Berry Islands and native greenery. The island resort is targeted to appeal to active nature lovers and those who seek a haven for longevity, wellness and rejuvenation."
@@ -560,6 +635,11 @@
     "title": "Family Garden Feature",
     "category": "Editorial Design",
     "cover": "images/covers/family-garden-feature.jpg",
+    "feature": {
+      "src": "images/family-garden-feature/01.jpg",
+      "w": 1920,
+      "h": 1151
+    },
     "description": [],
     "links": [],
     "images": [
@@ -590,6 +670,11 @@
     "title": "Invasives Feature",
     "category": "Editorial Design",
     "cover": "images/covers/invasives-feature.jpg",
+    "feature": {
+      "src": "images/invasives-feature/01.jpg",
+      "w": 1920,
+      "h": 1147
+    },
     "description": [],
     "links": [],
     "images": [
@@ -620,6 +705,11 @@
     "title": "DMI Showcase",
     "category": "Poster Design",
     "cover": "images/covers/dmi-showcase.jpg",
+    "feature": {
+      "src": "images/dmi-showcase/01.jpg",
+      "w": 1296,
+      "h": 864
+    },
     "description": [
       "Dart Music International (DMI) is a cultural 501(c)3 nonprofit organization that introduces the modern world to people in the USA through today's music.",
       "DMI assists rock, pop, jazz, blues, alternative/indie, and electronic artsits from all over the world - helping them obtain work visas, appear at cultural outreach events, and reach audiences across the USA.",
@@ -644,6 +734,11 @@
     "title": "Logos",
     "category": "Branding",
     "cover": "images/covers/logos.jpg",
+    "feature": {
+      "src": "images/logos/01.jpg",
+      "w": 1920,
+      "h": 3162
+    },
     "description": [],
     "links": [],
     "images": [
@@ -659,6 +754,11 @@
     "title": "Harris Indie",
     "category": "Poster Design",
     "cover": "images/covers/harris-indie.jpg",
+    "feature": {
+      "src": "images/harris-indie/01.jpg",
+      "w": 864,
+      "h": 1296
+    },
     "description": [],
     "links": [],
     "images": [
@@ -684,6 +784,11 @@
     "title": "Business Study Feature",
     "category": "Editorial Design",
     "cover": "images/covers/business-study-feature.jpg",
+    "feature": {
+      "src": "images/business-study-feature/01.jpg",
+      "w": 1920,
+      "h": 1247
+    },
     "description": [],
     "links": [],
     "images": [
@@ -709,6 +814,11 @@
     "title": "Illustration",
     "category": "Illustration",
     "cover": "images/covers/illustration-2.jpg",
+    "feature": {
+      "src": "images/illustration-2/01.jpg",
+      "w": 1920,
+      "h": 2880
+    },
     "description": [],
     "links": [],
     "images": [
@@ -724,6 +834,11 @@
     "title": "Austin Film Society",
     "category": "Illustration",
     "cover": "images/covers/illustration-3.jpg",
+    "feature": {
+      "src": "images/illustration-3/01.jpg",
+      "w": 1200,
+      "h": 1200
+    },
     "description": [
       "Founded in 1985 by filmmaker Richard Linklater, the Austin Film Society’s mission is to empower our community to make, watch, and love film and creative media. AFS curates and screens hundreds of repertory, international and arthouse films annually at the AFS Cinema; delivers financial support to Texas filmmakers through the AFS Grant; operates Austin Studios, a 20-acre production facility, and Austin Public, a space for the city’s diverse mediamakers to train and collaborate."
     ],

@@ -30,14 +30,21 @@ def size(rel):
 
 for p in PROJECTS:
     w, h = size(p['cover'])
-    p['cover_img'] = {'src': p['cover'], 'w': w, 'h': h}
+    p['cover_img'] = {'src': p['cover'], 'w': w, 'h': h}  # small crop: thumbnails only
 
 
-def img(i, alt='', lazy=True, cls='', vt=''):
-    extra = f' class="{cls}"' if cls else ''
-    extra += f' style="view-transition-name:{vt}"' if vt else ''
+def img(i, alt='', lazy=True, cls='', vt='', fit=False):
+    style = f'--w:{i["w"]}px;--h:{i["h"]}px;' if fit else ''
+    style += f'view-transition-name:{vt}' if vt else ''
+    extra = f' class="{cls or "fit"}"' if (cls or fit) else ''
+    extra += f' style="{style}"' if style else ''
     return (f'<img src="/{e(i["src"])}" width="{i["w"]}" height="{i["h"]}" alt="{e(alt)}"'
             f'{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""} decoding="async"{extra}>')
+
+
+def shown(i, alt='', lazy=True, vt=''):
+    """Whole image, centred in its panel, never scaled above its real size."""
+    return img(i, alt, lazy, vt=vt, fit=True)
 
 
 def split(text):
@@ -58,13 +65,13 @@ def marquee(items, cls=''):
             f'<div>{row}</div><div>{row}</div></div></div>')
 
 
-def page(title, body, active='', description='', cls=''):
+def page(title, body, active='', description='', cls='', path='/'):
     full = SITE['title'] if not title else f"{title} — {SITE['title']}"
     desc = (description or SITE['intro'])[:300]
     nav = ''.join(
-        f'<a href="{href}" data-cursor="hover"{" aria-current=\"page\"" if active == key else ""}><span>{label}</span></a>'
+        f'<a href="{href}"{" aria-current=\"page\"" if active == key else ""}><span>{label}</span></a>'
         for key, href, label in [('work', '/#work', 'Work'), ('about', '/about/', 'About'), ('contact', '/contact/', 'Contact')])
-    social = ''.join(f'<a href="{e(s["url"])}" rel="me noopener" target="_blank" data-cursor="hover">{e(s["label"])}</a>'
+    social = ''.join(f'<a href="{e(s["url"])}" rel="me noopener" target="_blank">{e(s["label"])}</a>'
                      for s in SITE['social'])
     return f'''<!doctype html>
 <html lang="en">
@@ -75,35 +82,36 @@ def page(title, body, active='', description='', cls=''):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="/{e(PROJECTS[0]['cover'])}">
+<meta property="og:image" content="{SITE['url']}/{e(PROJECTS[0]['feature']['src'])}">
+<meta property="og:url" content="{SITE['url']}{path}">
+<link rel="canonical" href="{SITE['url']}{path}">
 <meta name="theme-color" content="#0e0d0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter+Tight:wght@300..800&display=swap">
 <link rel="stylesheet" href="/css/style.css?v={ver('css/style.css')}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="/" data-cursor="hover">{e(SITE['name'])}<sup>©</sup></a>
+  <a class="brand" href="/">{e(SITE['name'])}<sup>©</sup></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
 </header>
 <main id="main">
 {body}
 </main>
 <footer class="site-footer">
-  <a class="footer-cta" href="/contact/" data-cursor="view" data-cursor-label="Say hi">
+  <a class="footer-cta" href="/contact/">
     <span class="eyebrow">Have a project in mind?</span>
-    <span class="footer-big">Let’s make <em>something</em> <span class="arrow">→</span></span>
+    <span class="footer-big" data-split-in>{split("Let’s make")} <em>{split("something")}</em> <span class="arrow">→</span></span>
   </a>
   <div class="footer-row">
     <div class="social">{social}</div>
     <p>© {e(SITE['title'])}</p>
-    <a href="#main" class="to-top" data-cursor="hover">Back to top ↑</a>
+    <a href="#main" class="to-top">Back to top ↑</a>
   </div>
 </footer>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <script src="/js/site.js?v={ver('js/site.js')}" defer></script>
 </body>
 </html>
@@ -118,19 +126,12 @@ def write(rel, content):
 
 
 def build_home():
-    # Floating images around the hero name (cover slug, position class, parallax depth)
-    floats = [('book-covers', 'f1', 0.6), ('amigos', 'f2', 1.2), ('illustration', 'f3', 0.9),
-              ('blog', 'f4', 1.5), ('wildflower-magazine', 'f5', 0.7), ('harris-indie', 'f6', 1.1)]
-    by = {p['slug']: p for p in PROJECTS}
-    float_html = ''.join(
-        f'<a class="float {c}" href="/{s}/" data-depth="{d}" data-cursor="view" tabindex="-1" aria-hidden="true">'
-        f'{img(by[s]["cover_img"], lazy=False)}</a>' for s, c, d in floats if s in by)
     rotate = ''.join(f'<span>{e(w)}</span>' for w in SITE['rotate'])
 
     reel = []
     for n, p in enumerate(PROJECTS[:FEATURED], 1):
-        reel.append(f'''<a class="reel-card" href="/{p["slug"]}/" data-cursor="view" data-reveal>
-  <span class="reel-media">{img(p["cover_img"], p["title"], lazy=n > 3, vt="cover-" + p["slug"])}</span>
+        reel.append(f'''<a class="reel-card" href="/{p["slug"]}/">
+  <span class="reel-media">{shown(p["feature"], p["title"], lazy=n > 3, vt="work-" + p["slug"])}</span>
   <span class="reel-meta"><span class="num">{n:02d}</span><span class="reel-title">{e(p["title"])}</span><span class="reel-cat">{e(p["category"])}</span></span>
 </a>''')
 
@@ -139,11 +140,11 @@ def build_home():
         if p['category'] not in cats:
             cats.append(p['category'])
     counts = {c: sum(1 for p in PROJECTS if p['category'] == c) for c in cats}
-    chips = (f'<button type="button" class="chip" aria-pressed="true" data-filter="*" data-cursor="hover">All<sup>{len(PROJECTS)}</sup></button>' +
-             ''.join(f'<button type="button" class="chip" aria-pressed="false" data-filter="{e(c)}" data-cursor="hover">{e(c)}<sup>{counts[c]}</sup></button>'
+    chips = (f'<button type="button" class="chip" aria-pressed="true" data-filter="*">All<sup>{len(PROJECTS)}</sup></button>' +
+             ''.join(f'<button type="button" class="chip" aria-pressed="false" data-filter="{e(c)}">{e(c)}<sup>{counts[c]}</sup></button>'
                      for c in cats))
-    rows = ''.join(f'''<li class="index-row" data-category="{e(p["category"])}">
-  <a href="/{p["slug"]}/" data-preview="/{e(p["cover"])}" data-cursor="view">
+    rows = ''.join(f'''<li class="index-row" data-category="{e(p["category"])}" data-reveal>
+  <a href="/{p["slug"]}/" data-preview="/{e(p["feature"]["src"])}">
     <span class="num">{n:02d}</span>
     <span class="thumb">{img(p["cover_img"], "")}</span>
     <span class="index-title">{e(p["title"])}</span>
@@ -157,43 +158,45 @@ def build_home():
   <span class="stat-label">{e(s["label"])}</span>
 </div>''' for s in SITE['stats'])
 
-    body = f'''<section class="hero">
-  <div class="floats">{float_html}</div>
+    body = f'''<section class="hero"><div class="hero-inner">
   <p class="hero-kicker" data-reveal><span class="dot"></span>{e(SITE["kicker"])}</p>
   <h1 class="hero-name" data-split-in>{split(SITE['name'])}</h1>
   <p class="hero-line" data-reveal>Designing <span class="rotator" aria-live="off">{rotate}</span><br>{e(SITE["hero_suffix"])}</p>
-  <a class="scroll-cue" href="#work" data-cursor="hover"><span>Scroll</span></a>
+  </div>
+  <a class="scroll-cue" href="#work"><span>Scroll</span></a>
 </section>
 {marquee(SITE['disciplines'])}
 <section class="reel-section" id="work" aria-labelledby="reel-h">
+ <div class="reel-pin">
   <div class="section-head">
-    <h2 id="reel-h" data-reveal><em>Selected</em> work</h2>
+    <h2 id="reel-h" data-split-in>{split("Selected")} <em>{split("work")}</em></h2>
     <div class="reel-ctrl">
       <span class="reel-count"><b class="reel-cur">01</b> / {FEATURED:02d}</span>
-      <button type="button" class="reel-btn" data-dir="-1" aria-label="Previous projects" data-cursor="hover">←</button>
-      <button type="button" class="reel-btn" data-dir="1" aria-label="Next projects" data-cursor="hover">→</button>
+      <button type="button" class="reel-btn" data-dir="-1" aria-label="Previous projects">←</button>
+      <button type="button" class="reel-btn" data-dir="1" aria-label="Next projects">→</button>
     </div>
   </div>
-  <div class="reel" data-cursor="drag" tabindex="0" aria-label="Selected projects, scroll sideways">
+  <div class="reel" tabindex="0" aria-label="Selected projects, scroll sideways">
 {chr(10).join(reel)}
   </div>
   <div class="reel-progress" aria-hidden="true"><span></span></div>
+ </div>
 </section>
 <section class="index-section" aria-labelledby="index-h">
   <div class="section-head">
-    <h2 id="index-h" data-reveal>Index <em>of everything</em></h2>
+    <h2 id="index-h" data-split-in>{split("Index")} <em>{split("of everything")}</em></h2>
   </div>
   <div class="filters" role="group" aria-label="Filter by category">{chips}</div>
   <ol class="index">{rows}</ol>
   <div class="preview" aria-hidden="true"><img alt=""></div>
 </section>
-<section class="about-band" aria-labelledby="about-h">
+<section class="about-band" aria-labelledby="about-h" data-theme="cream">
   <p class="eyebrow" data-reveal>About</p>
   <h2 id="about-h" class="about-quote" data-reveal>{e(SITE['intro'])}</h2>
   <div class="stats">{stats}</div>
-  <a class="pill" href="/about/" data-cursor="hover">Full story <span class="arrow">→</span></a>
+  <a class="pill" href="/about/">Full story <span class="arrow">→</span></a>
 </section>'''
-    write('index.html', page('', body, 'work', cls='home'))
+    write('index.html', page('', body, 'work', cls='home', path='/'))
 
 
 def build_projects():
@@ -206,8 +209,9 @@ def build_projects():
                 figs = []
                 for g in item['grid']:
                     n += 1
-                    figs.append(f'<figure style="flex:{g["w"] / g["h"]:.4f}" data-reveal><button type="button" class="zoom" '
-                                f'aria-label="Enlarge image {n}" data-cursor="zoom">{img(g, p["title"], lazy=n > 2)}</button></figure>')
+                    vt = f'work-{p["slug"]}' if g['src'] == p['feature']['src'] else ''
+                    figs.append(f'<figure style="flex:{g["w"] / g["h"]:.4f}" data-wipe><button type="button" class="zoom" '
+                                f'aria-label="Enlarge image {n}">{img(g, p["title"], lazy=n > 2, vt=vt)}</button></figure>')
                 nrows = -(-len(figs) // 4)
                 base, extra = divmod(len(figs), nrows)
                 rows, k = '', 0
@@ -218,10 +222,11 @@ def build_projects():
                 blocks.append(f'<div class="gallery">{rows}</div>')
             else:
                 n += 1
-                blocks.append(f'<figure class="shot" data-reveal><button type="button" class="zoom" aria-label="Enlarge image {n}" '
-                              f'data-cursor="zoom">{img(item, p["title"], lazy=n > 1)}</button></figure>')
+                vt = f'work-{p["slug"]}' if item['src'] == p['feature']['src'] else ''
+                blocks.append(f'<figure class="shot" data-wipe style="--w:{item["w"]}px"><button type="button" class="zoom" '
+                              f'aria-label="Enlarge image {n}">{img(item, p["title"], lazy=n > 1, vt=vt)}</button></figure>')
         desc = ''.join(f'<p>{e(d)}</p>' for d in p['description'])
-        links = ''.join(f'<a class="pill" href="{e(u)}" target="_blank" rel="noopener" data-cursor="hover">'
+        links = ''.join(f'<a class="pill" href="{e(u)}" target="_blank" rel="noopener">'
                         f'Visit {e(u.split("//")[1].strip("/").removeprefix("www."))} <span class="arrow">↗</span></a>'
                         for u in p['links'])
         body = f'''<article class="project">
@@ -233,20 +238,19 @@ def build_projects():
     </div>
     <h1 class="project-title" data-split-in>{split(p["title"])}</h1>
   </header>
-  <div class="project-hero">{img(p["cover_img"], p["title"], lazy=False, vt="cover-" + p["slug"])}</div>
   {f'<div class="project-intro"><div class="project-desc" data-reveal>{desc}</div>{f"<div class=project-links>{links}</div>" if links else ""}</div>' if desc or links else ''}
   <div class="project-media">
 {chr(10).join(blocks)}
   </div>
-  <a class="next" href="/{nxt["slug"]}/" data-cursor="view" data-cursor-label="Next">
-    <span class="next-img">{img(nxt["cover_img"], "")}</span>
+  <a class="next" href="/{nxt["slug"]}/" data-theme="cream">
     <span class="next-text"><span class="eyebrow">Next project</span><span class="next-title">{e(nxt["title"])}</span>
-    <span class="next-cat">{e(nxt["category"])}</span></span>
+    <span class="next-cat">{e(nxt["category"])} <span class="arrow">→</span></span></span>
+    <span class="next-img">{shown(nxt["feature"], "")}</span>
   </a>
 </article>'''
         write(f'{p["slug"]}/index.html',
               page(p['title'], body, 'work', p['description'][0] if p['description'] else f'{p["category"]} by {SITE["title"]}',
-                   cls='project-page'))
+                   cls='project-page', path=f'/{p["slug"]}/'))
 
 
 def build_about():
@@ -256,7 +260,7 @@ def build_about():
         pts = ''.join(f'<li>{e(x)}</li>' for x in s['points'])
         if s.get('org'):
             jobs.append(f'''<details class="job" data-reveal{" open" if not jobs else ""}>
-  <summary data-cursor="hover">
+  <summary>
     <span class="job-org">{e(s["org"])}</span>
     <span class="job-role">{e(s["role"].title().replace("&", "&amp;"))}</span>
     <span class="job-place">{e(s["place"])}</span>
@@ -284,9 +288,9 @@ def build_about():
   <h1 class="page-title" data-split-in>{split("Hello.")}</h1>
   <p class="lede" data-reveal>{e(SITE['intro'].removeprefix('Hello. '))}</p>
 </section>
-<section class="stats stats-about">{stats}</section>
+<section class="stats stats-about" data-theme="cream">{stats}</section>
 <section class="experience" aria-labelledby="exp-h">
-  <h2 id="exp-h" class="sticky-label">Experience</h2>
+  <h2 id="exp-h" class="sticky-label" data-split-in>{split("Experience")}</h2>
   <div class="jobs">{''.join(jobs)}</div>
 </section>
 <section class="extras">{''.join(extras)}</section>
@@ -294,16 +298,16 @@ def build_about():
   <h2 id="aw-h" class="eyebrow">Awards &amp; recognition</h2>
   {marquee(awards, 'marquee-big')}
 </section>'''
-    write('about/index.html', page('About', body, 'about', cls='about-page'))
+    write('about/index.html', page('About', body, 'about', cls='about-page', path='/about/'))
 
 
 def build_contact():
-    links = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="me noopener" data-cursor="hover">'
+    links = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="me noopener">'
                     f'<span>{e(s["label"])}</span><span class="arrow">↗</span></a></li>' for s in SITE['social'])
     email = ''
     if SITE.get('email'):
-        email = (f'<p class="contact-email"><a href="mailto:{e(SITE["email"])}" data-cursor="hover">{e(SITE["email"])}</a>'
-                 f'<button type="button" class="copy" data-copy="{e(SITE["email"])}" data-cursor="hover">Copy</button></p>')
+        email = (f'<p class="contact-email"><a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>'
+                 f'<button type="button" class="copy" data-copy="{e(SITE["email"])}">Copy</button></p>')
     body = f'''<section class="page-hero contact-hero">
   <p class="eyebrow" data-reveal>Contact</p>
   <h1 class="page-title" data-split-in>{split("Let’s talk.")}</h1>
@@ -311,7 +315,7 @@ def build_contact():
   {email}
   <ul class="contact-links">{links}</ul>
 </section>'''
-    write('contact/index.html', page('Contact', body, 'contact', cls='contact-page'))
+    write('contact/index.html', page('Contact', body, 'contact', cls='contact-page', path='/contact/'))
 
 
 def build_extras():
@@ -319,7 +323,7 @@ def build_extras():
     write('404.html', page('Not found', '<section class="page-hero"><p class="eyebrow">404</p>'
                                        f'<h1 class="page-title" data-split-in>{split("Lost?")}</h1>'
                                        '<p class="lede">That page isn’t here.</p>'
-                                       '<a class="pill" href="/" data-cursor="hover">See all work <span class="arrow">→</span></a></section>',
+                                       '<a class="pill" href="/">See all work <span class="arrow">→</span></a></section>',
                            cls='contact-page'))
 
 
