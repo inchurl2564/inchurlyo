@@ -176,16 +176,17 @@ img.fit {
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .chip[aria-pressed="true"] sup { color: inherit; }
 .index { list-style: none; margin: 0; padding: 0 var(--gutter); border-top: 1px solid var(--line); }
-.index-row { position: relative; border-bottom: 1px solid transparent; display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.6s var(--ease), opacity 0.4s, border-color 0.4s; }
-.index-row > a { overflow: hidden; min-height: 0; }
+.index-row { position: relative; }
+.index-row > a { overflow: hidden; }
 .index-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); transform-origin: left; transition: transform 1.2s var(--ease); }
 .js .index-row[data-reveal] { opacity: 1; transform: none; }
 .js .index-row[data-reveal]::after { transform: scaleX(0); }
 .js .index-row[data-reveal].is-in::after { transform: none; }
 .js .index-row[data-reveal] .index-title, .js .index-row[data-reveal] .num, .js .index-row[data-reveal] .index-cat { opacity: 0; translate: 0 60%; transition: opacity 0.9s var(--ease), translate 1s var(--ease), transform 0.6s var(--ease), color 0.3s; }
 .js .index-row[data-reveal].is-in .index-title, .js .index-row[data-reveal].is-in .num, .js .index-row[data-reveal].is-in .index-cat { opacity: 1; translate: 0 0; }
-.index-row.is-out { grid-template-rows: 0fr; opacity: 0; }
-.index-row.is-out::after { opacity: 0; }
+.index-row.is-out { display: none; }
+.index-row.pop .index-title, .index-row.pop .num, .index-row.pop .index-cat, .index-row.pop .thumb { animation: row-in 0.7s var(--ease) both; animation-delay: var(--pd, 0s); }
+@keyframes row-in { from { opacity: 0; transform: translateY(40%); } }
 .index-row a {
   display: grid; grid-template-columns: 3.2em 1fr auto auto; align-items: center; gap: 0 clamp(12px, 2vw, 32px);
   padding: clamp(18px, 2.2vw, 28px) 0; position: relative;

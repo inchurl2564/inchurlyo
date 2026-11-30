@@ -172,15 +172,19 @@
   var rows = $$('.index-row');
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var f = chip.dataset.filter;
+      var f = chip.dataset.filter, shown = 0;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-      rows.forEach(function (r, i) {
+      rows.forEach(function (r) {
         var show = f === '*' || r.dataset.category === f;
-        r.style.transitionDelay = (show ? i * 0.02 : 0) + 's';
         r.classList.add('is-in');
         r.classList.toggle('is-out', !show);
-        r.querySelector('a').tabIndex = show ? 0 : -1;
-        r.setAttribute('aria-hidden', String(!show));
+        r.classList.remove('pop');
+        if (show && !reduce) {
+          void r.offsetWidth; // restart the entrance animation
+          r.style.setProperty('--pd', Math.min(shown, 8) * 0.04 + 's');
+          r.classList.add('pop');
+        }
+        if (show) shown++;
       });
     });
   });
