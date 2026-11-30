@@ -34,8 +34,8 @@
         "Lead cross-departmental creative reviews with editorial and art teams, aligning visual direction and deadlines across every active project.",
         "Direct the post-issue digital pipeline — converting print layouts to web-ready and flipbook formats (FlipHTML5, EBSCO) — so the design translates cleanly across platforms."
       ],
-      "org": "DREAMLARGE",
-      "place": "SARASOTA, FL"
+      "org": "DreamLarge",
+      "place": "Sarasota, FL"
     },
     {
       "heading": "CASTLE BRIDGE MEDIA—DENVER, CO",
@@ -52,8 +52,8 @@
         "Fostered strong author relationships with a high-touch, transparent communication style, resulting in long-term collaboration and repeat publishing agreements.",
         "Integrated modern project management tools and practices to streamline editorial processes and optimize release timelines."
       ],
-      "org": "CASTLE BRIDGE MEDIA",
-      "place": "DENVER, CO"
+      "org": "Castle Bridge Media",
+      "place": "Denver, CO"
     },
     {
       "heading": "SAGACITY MEDIA—SEATTLE, WA",
@@ -70,8 +70,8 @@
         "Oversaw vendor partnerships and negotiations, ensuring alignment on service levels, cost targets, and quality benchmarks.",
         "Supported cross-market publications including Seattle Met, Portland Monthly, and Houstonia, balancing customized workflows with company-wide consistency."
       ],
-      "org": "SAGACITY MEDIA",
-      "place": "SEATTLE, WA"
+      "org": "Sagacity Media",
+      "place": "Seattle, WA"
     },
     {
       "heading": "YO!MEDIA CUSTOM PUBLISHING—AUSTIN, TX",
@@ -88,8 +88,8 @@
         "Maintained a 100% client satisfaction rate by providing strategic consultation, project scoping, and on-time delivery within budget constraints.",
         "Scaled creative operations using lean project management techniques, successfully delivering hundreds of content-rich publications."
       ],
-      "org": "YO!MEDIA CUSTOM PUBLISHING",
-      "place": "AUSTIN, TX"
+      "org": "Yo!Media Custom Publishing",
+      "place": "Austin, TX"
     },
     {
       "heading": "GRAND ADVENTURES TOUR & TRAVEL PUBLISHING CORPORATION —AUSTIN, TX",
@@ -100,8 +100,8 @@
         "Crafted magazine designs, brochures and corporate identity",
         "Demonstrated ability to lead, work and inspire successfully in a team environment that included 4 editors, 3 designers and a traffic manager"
       ],
-      "org": "GRAND ADVENTURES TOUR & TRAVEL PUBLISHING CORPORATION",
-      "place": "AUSTIN, TX"
+      "org": "Grand Adventures Tour & Travel Publishing Corporation",
+      "place": "Austin, TX"
     },
     {
       "heading": "GOOGLE PROJECT MANAGEMENT CERTIFICATE",
@@ -152,5 +152,49 @@
         "Western Publications Association Maggie Award"
       ]
     }
-  ]
+  ],
+  "disciplines": [
+    "Editorial Design",
+    "Book Covers",
+    "Branding",
+    "Poster Design",
+    "Print Advertising",
+    "Website Design",
+    "Illustration",
+    "Creative Direction",
+    "Publishing"
+  ],
+  "rotate": [
+    "magazines",
+    "book covers",
+    "brands",
+    "posters",
+    "campaigns",
+    "websites"
+  ],
+  "stats": [
+    {
+      "value": 85,
+      "suffix": "+",
+      "label": "authors acquired at Castle Bridge Media"
+    },
+    {
+      "value": 100,
+      "suffix": "+",
+      "label": "magazine issues delivered a year at Sagacity Media"
+    },
+    {
+      "value": 4,
+      "prefix": "$",
+      "suffix": "M+",
+      "label": "production budget managed"
+    },
+    {
+      "value": 6,
+      "label": "titles art-directed at DreamLarge"
+    }
+  ],
+  "kicker": "Creative director & designer",
+  "hero_suffix": "for print, screen & everything between.",
+  "contact_lede": "Editorial design, covers, branding or a whole publication — tell me what you’re making."
 }
