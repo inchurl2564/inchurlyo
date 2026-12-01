@@ -104,8 +104,21 @@
     var cards = $$('.reel-card', reel);
     var half = cards.length / 2;
     strip = { pos: 0, hold: 0, hover: false, loop: 0 };
+    var originals = cards.slice(0, half);
     var measure = function () {
       strip.loop = cards[half] ? cards[half].offsetLeft - cards[0].offsetLeft : 0;
+      // The loop needs at least one full set of extra cards beyond the visible width;
+      // with few projects or a wide screen, add hidden copies until there is enough strip.
+      var guard = 0;
+      while (strip.loop > 0 && reel.scrollWidth - reel.clientWidth < strip.loop + 2 && guard++ < 8) {
+        originals.forEach(function (c) {
+          var copy = c.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.tabIndex = -1;
+          copy.querySelectorAll('img').forEach(function (im) { im.alt = ''; im.style.viewTransitionName = 'none'; });
+          reel.appendChild(copy);
+        });
+      }
     };
     measure();
     window.addEventListener('resize', measure);
