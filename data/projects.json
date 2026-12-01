@@ -743,17 +743,52 @@
     "category": "Branding",
     "cover": "images/covers/logos.jpg",
     "feature": {
-      "src": "images/logos/01.jpg",
-      "w": 1920,
-      "h": 3162
+      "src": "images/logos/wildflower.jpg",
+      "w": 1600,
+      "h": 1000
     },
     "description": [],
     "links": [],
     "images": [
       {
-        "src": "images/logos/01.jpg",
-        "w": 1920,
-        "h": 3162
+        "label": "Wildflower"
+      },
+      {
+        "src": "images/logos/wildflower.jpg",
+        "w": 1600,
+        "h": 1000
+      },
+      {
+        "label": "Yo! Media"
+      },
+      {
+        "src": "images/logos/yo-media.jpg",
+        "w": 1600,
+        "h": 1000
+      },
+      {
+        "label": "World Colors Group"
+      },
+      {
+        "src": "images/logos/world-colors-group.jpg",
+        "w": 1600,
+        "h": 1000
+      },
+      {
+        "label": "Belly Yellow"
+      },
+      {
+        "src": "images/logos/belly-yellow.jpg",
+        "w": 1600,
+        "h": 1000
+      },
+      {
+        "label": "Austin Icon Awards"
+      },
+      {
+        "src": "images/logos/austin-icon-awards.jpg",
+        "w": 1600,
+        "h": 1000
       }
     ]
   },
