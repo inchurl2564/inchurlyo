@@ -47,10 +47,18 @@
     });
     ghost.remove();
   }
-  function kernAll() { $$('[data-split-in]:not(.is-done) .split').forEach(kernSplit); }
-  kernAll();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(kernAll);
+  function kernAll() { $$('[data-split-in]:not(.is-in) .split').forEach(kernSplit); }
+  // Start title animations only once the real fonts are in (capped so nothing waits long);
+  // otherwise on slower phones the letters rise in a fallback font and then visibly swap.
+  var fontsReady = new Promise(function (resolve) {
+    if (!document.fonts || !document.fonts.ready) return resolve();
+    document.fonts.ready.then(resolve);
+    setTimeout(resolve, 1500);
+  }).then(kernAll);
   window.addEventListener('resize', kernAll);
+  function revealTitle(el) {
+    fontsReady.then(function () { el.classList.add('is-in'); finishSplit(el); });
+  }
   function finishSplit(el) {
     var n = el.querySelectorAll('.ch').length;
     setTimeout(function () { el.classList.add('is-done'); unsplit(el); }, 1150 + n * 35);
@@ -60,8 +68,8 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        if (en.target.hasAttribute('data-split-in')) finishSplit(en.target);
+        if (en.target.hasAttribute('data-split-in')) revealTitle(en.target);
+        else en.target.classList.add('is-in');
         io.unobserve(en.target);
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
@@ -74,8 +82,8 @@
   if (hero) requestAnimationFrame(function () {
     hero.classList.add('is-in');
     $$('[data-reveal], [data-split-in]', hero).forEach(function (el) {
-      el.classList.add('is-in');
-      if (el.hasAttribute('data-split-in')) finishSplit(el);
+      if (el.hasAttribute('data-split-in')) revealTitle(el);
+      else el.classList.add('is-in');
     });
     // The Selected work strip belongs to the opening screen too: show it on load, just after the name.
     var strip = document.querySelector('.strip[data-reveal]');

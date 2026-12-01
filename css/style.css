@@ -54,7 +54,7 @@ body::after {
 @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
 
 /* Page transitions (Chrome, Edge, Safari 18+) */
-@view-transition { navigation: auto; }
+@media (hover: hover) and (min-width: 761px) { @view-transition { navigation: auto; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: var(--ease); }
 ::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: var(--ease); }
 
