@@ -150,7 +150,7 @@
     if (strip && strip.loop > 0) {
       // Adopt any manual scroll, then drift and wrap around seamlessly.
       if (Math.abs(reel.scrollLeft - strip.pos) > 2) strip.pos = reel.scrollLeft;
-      if (!strip.hover && performance.now() > strip.hold && y < vh) strip.pos += 0.55;
+      if (!strip.hover && performance.now() > strip.hold && y < vh) strip.pos += 1.1;
       if (strip.pos >= strip.loop) strip.pos -= strip.loop;
       if (strip.pos < 0) strip.pos += strip.loop;
       reel.scrollLeft = strip.pos;
@@ -206,6 +206,23 @@
       });
     }, { threshold: 0.5 });
     counters.forEach(function (c) { cio.observe(c); });
+  }
+
+  /* ---------- Floating back-to-top arrow ---------- */
+  var topBtn = document.querySelector('.top-float');
+  if (topBtn) {
+    var footer = document.querySelector('.site-footer');
+    var updateTop = function () {
+      // Show after scrolling a screen's worth; hide again over the orange footer, which has its own link.
+      var overFooter = footer && footer.getBoundingClientRect().top < window.innerHeight - 40;
+      topBtn.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.8 && !overFooter);
+    };
+    window.addEventListener('scroll', updateTop, { passive: true });
+    updateTop();
+    topBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
   }
 
   /* ---------- Copy email ---------- */

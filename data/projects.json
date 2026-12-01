@@ -80,73 +80,69 @@
     "links": [],
     "images": [
       {
-        "grid": [
-          {
-            "src": "images/book-covers/01.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/02.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/03.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/04.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/05.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/06.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/07.jpg",
-            "w": 1800,
-            "h": 2700
-          },
-          {
-            "src": "images/book-covers/08.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/09.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/10.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/11.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/12.jpg",
-            "w": 1656,
-            "h": 2560
-          },
-          {
-            "src": "images/book-covers/13.jpg",
-            "w": 1656,
-            "h": 2560
-          }
-        ]
+        "src": "images/book-covers/01.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/02.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/03.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/04.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/05.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/06.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/07.jpg",
+        "w": 1800,
+        "h": 2700
+      },
+      {
+        "src": "images/book-covers/08.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/09.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/10.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/11.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/12.jpg",
+        "w": 1656,
+        "h": 2560
+      },
+      {
+        "src": "images/book-covers/13.jpg",
+        "w": 1656,
+        "h": 2560
       }
     ]
   },
@@ -164,73 +160,69 @@
     "links": [],
     "images": [
       {
-        "grid": [
-          {
-            "src": "images/print-advertisements/01.jpg",
-            "w": 598,
-            "h": 780
-          },
-          {
-            "src": "images/print-advertisements/02.jpg",
-            "w": 693,
-            "h": 691
-          },
-          {
-            "src": "images/print-advertisements/03.jpg",
-            "w": 844,
-            "h": 1294
-          },
-          {
-            "src": "images/print-advertisements/04.jpg",
-            "w": 692,
-            "h": 691
-          },
-          {
-            "src": "images/print-advertisements/05.jpg",
-            "w": 656,
-            "h": 1425
-          },
-          {
-            "src": "images/print-advertisements/06.jpg",
-            "w": 1388,
-            "h": 1388
-          },
-          {
-            "src": "images/print-advertisements/07.jpg",
-            "w": 844,
-            "h": 1294
-          },
-          {
-            "src": "images/print-advertisements/08.jpg",
-            "w": 600,
-            "h": 781
-          },
-          {
-            "src": "images/print-advertisements/09.jpg",
-            "w": 603,
-            "h": 777
-          },
-          {
-            "src": "images/print-advertisements/10.jpg",
-            "w": 1050,
-            "h": 713
-          },
-          {
-            "src": "images/print-advertisements/11.jpg",
-            "w": 694,
-            "h": 694
-          },
-          {
-            "src": "images/print-advertisements/12.jpg",
-            "w": 606,
-            "h": 785
-          },
-          {
-            "src": "images/print-advertisements/13.jpg",
-            "w": 657,
-            "h": 552
-          }
-        ]
+        "src": "images/print-advertisements/01.jpg",
+        "w": 598,
+        "h": 780
+      },
+      {
+        "src": "images/print-advertisements/02.jpg",
+        "w": 693,
+        "h": 691
+      },
+      {
+        "src": "images/print-advertisements/03.jpg",
+        "w": 844,
+        "h": 1294
+      },
+      {
+        "src": "images/print-advertisements/04.jpg",
+        "w": 692,
+        "h": 691
+      },
+      {
+        "src": "images/print-advertisements/05.jpg",
+        "w": 656,
+        "h": 1425
+      },
+      {
+        "src": "images/print-advertisements/06.jpg",
+        "w": 1388,
+        "h": 1388
+      },
+      {
+        "src": "images/print-advertisements/07.jpg",
+        "w": 844,
+        "h": 1294
+      },
+      {
+        "src": "images/print-advertisements/08.jpg",
+        "w": 600,
+        "h": 781
+      },
+      {
+        "src": "images/print-advertisements/09.jpg",
+        "w": 603,
+        "h": 777
+      },
+      {
+        "src": "images/print-advertisements/10.jpg",
+        "w": 1050,
+        "h": 713
+      },
+      {
+        "src": "images/print-advertisements/11.jpg",
+        "w": 694,
+        "h": 694
+      },
+      {
+        "src": "images/print-advertisements/12.jpg",
+        "w": 606,
+        "h": 785
+      },
+      {
+        "src": "images/print-advertisements/13.jpg",
+        "w": 657,
+        "h": 552
       }
     ]
   },

@@ -133,6 +133,7 @@ def page(title, body, active='', description='', cls='', path='/'):
     <a href="#main" class="to-top">Back to top ↑</a>
   </div>
 </footer>
+<a class="top-float" href="#main" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
 <script src="/js/site.js?v={ver('js/site.js')}" defer></script>
 </body>
 </html>
