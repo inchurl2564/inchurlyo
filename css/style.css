@@ -122,10 +122,21 @@ body::after {
 html:not(.js) .rotator span:not(:first-child) { display: none; }
 html:not(.js) .rotator span:first-child { transform: none; }
 
-.scroll-cue { position: absolute; right: var(--gutter); bottom: 48px; z-index: 2; display: flex; align-items: center; gap: 10px; font: 500 0.75rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+/* "Scroll" cue: desktop only, fades out on the first scroll */
+.scroll-cue {
+  position: fixed; right: var(--gutter); bottom: 40px; z-index: 30; display: flex; align-items: center; gap: 12px;
+  font: 500 0.72rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), color 0.3s;
+}
 .scroll-cue::after { content: ""; width: 1px; height: 48px; background: linear-gradient(var(--ink), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
+.scroll-cue:hover { color: var(--ink); }
+.scroll-cue.is-gone { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.js .scroll-cue:not(.is-on) { opacity: 0; }
+/* Home: inside the opening, beside the 'Creating…' line, above the moving strip */
+.home-hero { position: relative; }
+.scroll-cue.cue-home { position: absolute; bottom: clamp(32px, 4vw, 56px); }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-@media (max-width: 760px) { .scroll-cue { display: none; } }
+@media (max-width: 760px), (hover: none) { .scroll-cue { display: none; } }
 
 /* ---------- Marquee ---------- */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 14px 0; user-select: none; }

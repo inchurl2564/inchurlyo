@@ -189,11 +189,12 @@ def build_home():
 </div>''' for s in SITE['stats'])
 
     body = f'''<section class="page-hero home-hero">
+  <a class="scroll-cue cue-home" href="#selected-work" aria-label="Scroll down"><span>Scroll</span></a>
   <p class="eyebrow" data-reveal>{e(SITE["kicker"])}</p>
   <h1 class="page-title" data-split-in>{split(SITE['name'])}</h1>
   <p class="lede" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span><br class="m-br"> {e(SITE["hero_suffix"])}<br>{e(SITE["hero_suffix_2"].rsplit(" ", 1)[0])}<br class="m-br"> {e(SITE["hero_suffix_2"].rsplit(" ", 1)[1])}</p>
 </section>
-<section class="strip" aria-label="Selected work" data-reveal>
+<section class="strip" id="selected-work" aria-label="Selected work" data-reveal>
   <p class="eyebrow strip-label">Selected work</p>
   <div class="reel" tabindex="0" role="region" aria-label="Selected work, scrolls sideways">
 {chr(10).join(reel)}
@@ -311,11 +312,12 @@ def build_about():
   <span class="stat-label">{e(s["label"])}</span>
 </div>''' for s in SITE['stats'])
     body = f'''<section class="page-hero">
+  <a class="scroll-cue" href="#about-more" aria-label="Scroll down"><span>Scroll</span></a>
   <p class="eyebrow" data-reveal>About</p>
   <h1 class="page-title" data-split-in>{split("Hello.")}</h1>
   <p class="lede" data-reveal>{e(SITE['intro'].removeprefix('Hello. '))}</p>
 </section>
-<div class="cream-band" data-theme="cream">
+<div class="cream-band" id="about-more" data-theme="cream">
 <section class="stats stats-about" aria-label="By the numbers">{stats}</section>
 <section class="experience" aria-labelledby="exp-h">
   <h2 id="exp-h" class="sticky-label" data-split-in>{split("Experience")}</h2>
@@ -434,11 +436,12 @@ def build_books():
                    'publisher': {'@type': 'Organization', 'name': 'Castle Bridge Media'}, 'sameAs': [L['amazon'], L['more']]})
     philosophy = ''.join(f'<p>{e(x)}</p>' for x in BOOKS['philosophy'][1:])
     body = f'''<section class="page-hero books-hero">
+  <a class="scroll-cue" href="#books-list" aria-label="Scroll down"><span>Scroll</span></a>
   <p class="eyebrow" data-reveal>Books</p>
   <h1 class="page-title" data-split-in>{split(BOOKS["philosophy"][0])}</h1>
   <div class="books-philosophy" data-reveal>{philosophy}</div>
 </section>
-<section class="books" aria-label="Novels by {e(SITE['name'])}">
+<section class="books" id="books-list" aria-label="Novels by {e(SITE['name'])}">
 {chr(10).join(blocks)}
 </section>
 <section class="chapter mailing-list" id="mailing-list" aria-labelledby="ml-h">

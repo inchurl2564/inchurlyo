@@ -273,6 +273,25 @@
     counters.forEach(function (c) { cio.observe(c); });
   }
 
+  /* ---------- Scroll cue: appears after the opening animates in, leaves on the first scroll ---------- */
+  var cue = document.querySelector('.scroll-cue');
+  if (cue) {
+    var dropCue = function () {
+      if (window.scrollY > 40) { cue.classList.add('is-gone'); window.removeEventListener('scroll', dropCue); }
+    };
+    if (window.scrollY > 40) cue.classList.add('is-gone');
+    else {
+      setTimeout(function () { cue.classList.add('is-on'); }, reduce ? 0 : 1400);
+      window.addEventListener('scroll', dropCue, { passive: true });
+    }
+    cue.addEventListener('click', function (ev) {
+      var t = document.querySelector(cue.getAttribute('href'));
+      if (!t) return;
+      ev.preventDefault();
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 24, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
   /* ---------- Floating back-to-top arrow ---------- */
   var topBtn = document.querySelector('.top-float');
   if (topBtn) {
