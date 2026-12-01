@@ -10,9 +10,16 @@
   var hasIO = 'IntersectionObserver' in window;
 
   /* ---------- Reveal on scroll: fades, split letters, image wipes ---------- */
+  // Once the letters have animated in, put plain text back so the font's kerning applies (e.g. "Yo").
+  function unsplit(el) {
+    $$('.split', el).forEach(function (sp) {
+      var sr = sp.nextElementSibling;
+      if (sr && sr.classList.contains('sr')) { sp.textContent = sr.textContent; }
+    });
+  }
   function finishSplit(el) {
     var n = el.querySelectorAll('.ch').length;
-    setTimeout(function () { el.classList.add('is-done'); }, 1150 + n * 35);
+    setTimeout(function () { el.classList.add('is-done'); unsplit(el); }, 1150 + n * 35);
   }
   var revealEls = $$('[data-reveal], [data-split-in], [data-wipe]');
   if (hasIO && !reduce) {
@@ -26,7 +33,7 @@
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
-    revealEls.forEach(function (el) { el.classList.add('is-in', 'is-done'); });
+    revealEls.forEach(function (el) { el.classList.add('is-in', 'is-done'); unsplit(el); });
   }
   // The opening screen animates in on load rather than waiting for the scroll trigger.
   var hero = document.querySelector('.home-hero');
