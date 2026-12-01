@@ -327,6 +327,28 @@ def build_about():
     write('about/index.html', page('About', body, 'about', cls='about-page', path='/about/'))
 
 
+def contact_form(kind):
+    """Site-styled form that submits to the Google Form in site.json (kind: 'contact' or 'list')."""
+    F = SITE['form']
+    is_list = kind == 'list'
+    msg_label = 'Questions or notes (optional)' if is_list else 'Message'
+    button = 'Add me to the list' if is_list else 'Send message'
+    thanks = 'You’re on the list. Thank you!' if is_list else 'Thanks! Your message is on its way.'
+    tag = '[Mailing list]' if is_list else ''
+    return f'''<form class="site-form" action="{e(F["action"])}" method="post" data-kind="{kind}" data-tag="{e(tag)}"
+      data-comments="{e(F["comments"])}" data-fallback="{e(F["fallback"])}" novalidate>
+  <div class="form-row">
+    <label class="field"><span>Name</span><input type="text" name="{e(F["name"])}" autocomplete="name" required></label>
+    <label class="field"><span>Email</span><input type="email" name="{e(F["email"])}" autocomplete="email" required></label>
+  </div>
+  <label class="field"><span>{msg_label}</span><textarea name="{"message" if is_list else e(F["comments"])}" rows="{3 if is_list else 5}"{"" if is_list else " required"}></textarea></label>
+  <div class="form-actions">
+    <button type="submit" class="pill pill-solid">{button} <span class="arrow">→</span></button>
+    <p class="form-status" role="status" aria-live="polite" data-thanks="{e(thanks)}"></p>
+  </div>
+</form>'''
+
+
 def build_contact():
     links = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="me noopener">'
                     f'<span>{e(s["label"])}</span><span class="arrow">↗</span></a></li>' for s in SITE['social'])
@@ -339,6 +361,7 @@ def build_contact():
   <h1 class="page-title" data-split-in>{split("Let’s talk.")}</h1>
   <p class="lede" data-reveal>{e(SITE["contact_lede"])}</p>
   {email}
+  <div class="form-wrap" data-reveal>{contact_form('contact')}</div>
   <ul class="contact-links">{links}</ul>
 </section>'''
     write('contact/index.html', page('Contact', body, 'contact', cls='contact-page', path='/contact/'))
@@ -403,6 +426,14 @@ def build_books():
 </section>
 <section class="books" aria-label="Novels by {e(SITE['name'])}">
 {chr(10).join(blocks)}
+</section>
+<section class="chapter mailing-list" id="mailing-list" aria-labelledby="ml-h">
+  <h2 id="ml-h" class="sticky-label" data-split-in>{split("Stay in touch")}</h2>
+  <div class="chapter-body">
+    <p class="eyebrow" data-reveal>{e(BOOKS['mailing_list']['heading'])}</p>
+    <p class="ml-text" data-reveal>{e(BOOKS['mailing_list']['text'])}</p>
+    <div data-reveal>{contact_form('list')}</div>
+  </div>
 </section>'''
     head = ('<script type="application/ld+json">'
             + json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/')

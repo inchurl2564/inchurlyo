@@ -11,6 +11,8 @@ There's no framework and no build step on the host: the generated HTML is commit
 - The auto-scrolling "Selected work" strip above the name shows the projects listed (by slug) in `featured` in `data/site.json`.
 - Books page (/books/): `data/books.json` — the opening lines (`philosophy`) and each book (cover, genre, hook,
   short blurb, praise, buy links). Covers live in `images/books/`. Books appear in the order listed.
+- Contact and mailing-list forms send to the Google Form set in `form` in `data/site.json` (field ids come from the
+  live form). Mailing-list sign-ups arrive with "[Mailing list]" at the start of the comment.
 - Layout: `build.py`, `css/style.css`, `js/site.js`.
 - Images live in `images/<project-slug>/` (up to 1920px wide) and `images/covers/` (home page thumbnails).
 

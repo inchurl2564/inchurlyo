@@ -67,5 +67,9 @@
         "more": "https://www.castlebridgemedia.com/books/isonation/"
       }
     }
-  ]
+  ],
+  "mailing_list": {
+    "heading": "Join the mailing list",
+    "text": "Add me to your mailing list to hear news about new books, signings, or send a question."
+  }
 }

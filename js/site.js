@@ -225,6 +225,47 @@
     });
   }
 
+  /* ---------- Forms: send to the Google Form without leaving the page ---------- */
+  $$('.site-form').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
+    form.addEventListener('input', function (ev) {
+      var f = ev.target.closest('.field');
+      if (f) f.classList.remove('is-invalid');
+      if (!form.querySelector('.is-invalid') && !status.classList.contains('is-ok')) status.textContent = '';
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ok = true;
+      $$('input, textarea', form).forEach(function (f) {
+        var bad = f.required && !f.value.trim() || (f.type === 'email' && f.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
+        f.closest('.field').classList.toggle('is-invalid', !!bad);
+        if (bad) ok = false;
+      });
+      if (!ok) { status.className = 'form-status'; status.textContent = 'Please fill in your name and a valid email.'; return; }
+      var data = new URLSearchParams(new FormData(form));
+      if (form.dataset.kind === 'list') {
+        // The Google Form needs a comment; mailing-list sign-ups are tagged so they are easy to spot.
+        var note = (data.get('message') || '').trim();
+        data.delete('message');
+        data.set(form.dataset.comments, form.dataset.tag + (note ? ' ' + note : ' Please add me to the mailing list.'));
+      }
+      button.disabled = true;
+      status.className = 'form-status'; status.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () {
+          form.reset();
+          status.className = 'form-status is-ok';
+          status.textContent = status.dataset.thanks;
+        })
+        .catch(function () {
+          status.className = 'form-status';
+          status.innerHTML = 'Something went wrong. You can also use <a href="' + form.dataset.fallback + '" target="_blank" rel="noopener">this form</a>.';
+        })
+        .then(function () { button.disabled = false; });
+    });
+  });
+
   /* ---------- Copy email ---------- */
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
