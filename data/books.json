@@ -1,0 +1,71 @@
+{
+  "title": "Books",
+  "philosophy": [
+    "I write the books I want to disappear into.",
+    "A good story is a door out of the everyday, into another world: 90s Austin with a buzzy soundtrack, a sealed-off future after the end of the world, a tabletop quest that spills into real life. I love nostalgia, strange worlds and the games and music that shaped us.",
+    "Mostly, I want reading to be fun. A page-turner first, with something true underneath."
+  ],
+  "books": [
+    {
+      "slug": "play-role-play",
+      "title": "Play Role Play",
+      "genre": "Literary Fiction",
+      "cover": "images/books/play-role-play.jpg",
+      "hook": "A Sharp, Funny, and Deeply Felt Story about Grief, Gaming, and Family.",
+      "blurb": [
+        "Hattie’s mom left her a hidden letter, a deadline, and a list of chores that reads like a quest log: three stops through the places that shaped their family, to “recover what was lost.” Hattie has spent two years running from Seattle, and now she has to go back, with a father who’s always been better at writing about love than living it along for the ride."
+      ],
+      "praise": {
+        "quote": "A gold-hearted adventure into role-playing, difficult relationships, and real-world grief. In Churl Yo's light touch and depth of nerdy knowledge transforms perilous journeys into pleasure jaunts.",
+        "source": "Katharine Coldiron, author of Junk Film: Why Bad Movies Matter"
+      },
+      "links": {
+        "amazon": "https://www.amazon.com/dp/B0HCSPKTNK",
+        "bookshop": "https://bookshop.org/a/132364/9798994041031",
+        "sample": "https://read.amazon.com/sample/B0HCSPKTNK?clientId=share",
+        "more": "https://www.castlebridgemedia.com/books/play-role-play/"
+      }
+    },
+    {
+      "slug": "austinites",
+      "title": "Austinites",
+      "genre": "Literary Fiction",
+      "cover": "images/books/austinites.jpg",
+      "hook": "Welcome to the height of the 90s in the live music capital of the world.",
+      "blurb": [
+        "Austinites is a love letter to Austin as seen through the eyes of a young writer obsessed with the Beat Generation, its philosophies and way of life. It's a time capsule set in a smaller, more intimate Austin that only then was just beginning to fully realize its mantle as the \"Live Music Capital of the World\" years before the dot-com bubble and SXSW festival changed the city forever."
+      ],
+      "related": {
+        "text": "See also: The Live Music Capitol of the World poster",
+        "href": "/illustration-2/"
+      },
+      "links": {
+        "amazon": "https://www.amazon.com/Austinites-Churl-Yo-ebook/dp/B08FVMJH24",
+        "bookshop": "https://bookshop.org/a/132364/9798686304789",
+        "sample": "https://read.amazon.com/sample/B08JW9KD5Y?clientId=share",
+        "more": "https://www.castlebridgemedia.com/books/austinites/"
+      }
+    },
+    {
+      "slug": "isonation",
+      "title": "Isonation",
+      "genre": "Science Fiction",
+      "cover": "images/books/isonation.jpg",
+      "hook": "Zoah Lightsea only thinks she knows how the world ended.",
+      "blurb": [
+        "Mankind survived a VIRAL APOCALYPSE! And Zombies! (Sort Of.)",
+        "But a cover-up that Zoah’s hacker boyfriend Milton Lee unearths on the global network undermines everything Zoah knows about the world, the flu and her father. Now she must leave the protection of her home and family, risking infection and her safe, well-planned future to hunt for the truth."
+      ],
+      "praise": {
+        "quote": "A fast-paced post-pandemic story where nothing turns out to be quite what it seems.",
+        "source": "Amazing Stories"
+      },
+      "links": {
+        "amazon": "https://www.amazon.com/Isonation-Churl-Yo-ebook/dp/B085HB9VL6",
+        "bookshop": "https://bookshop.org/a/132364/9798621569600",
+        "sample": "https://read.amazon.com/sample/B085HB9VL6?clientId=share",
+        "more": "https://www.castlebridgemedia.com/books/isonation/"
+      }
+    }
+  ]
+}
