@@ -264,7 +264,9 @@ main .pill:hover::before { background: var(--ink); }
 .footer-big { display: block; font: 600 clamp(2.2rem, 8.2vw, 9rem)/0.95 var(--sans); letter-spacing: -0.05em; }
 .footer-big .nowrap { white-space: nowrap; }
 /* "something" keeps line-height 0 so the line doesn't grow, but its animation mask needs a real height */
-.footer-big em .split .w { line-height: 1.1; padding-top: 0.12em; margin-top: -0.5em; }
+.footer-big em .split .w { line-height: 1.1; padding-top: 0.12em; margin-top: -0.5em; margin-bottom: -0.45em; vertical-align: baseline; }
+/* Mask with clip-path here: overflow:hidden would make the browser align this enlarged word by its box bottom (22px too high), then drop it */
+.js .footer-big[data-split-in]:not(.is-done) em .w { overflow: visible; clip-path: inset(0); }
 .footer-big em { font-weight: 400; font-size: 1.24em; line-height: 0; letter-spacing: -0.03em; }
 .footer-cta:hover .arrow { transform: translateX(0.2em) rotate(-45deg); }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: clamp(56px, 8vw, 100px); padding-top: 20px; border-top: 1px solid rgba(14, 13, 12, 0.25); font: 500 0.9rem/1 var(--sans); }
