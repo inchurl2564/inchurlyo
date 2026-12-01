@@ -521,6 +521,26 @@ main .pill-solid:hover { color: var(--bg); }
 .form-status a { color: var(--accent); }
 .mailing-list .ml-text { margin: 0 0 32px; max-width: 34ch; font: 300 clamp(1.3rem, 2.2vw, 1.8rem)/1.3 var(--serif); letter-spacing: -0.015em; }
 
+/* ---------- Tighter rhythm on inner pages (the home page keeps its original spacing) ---------- */
+body:not(.home) .page-hero { padding-top: calc(var(--header-h) + clamp(32px, 6vw, 84px)); padding-bottom: clamp(36px, 5vw, 64px); }
+body:not(.home) .cream-band { padding-top: clamp(40px, 5vw, 72px); }
+.about-page .page-hero + .cream-band { padding-top: 8px; }
+body:not(.home) .experience { padding-block: clamp(44px, 5.5vw, 84px); }
+body:not(.home) .extras { padding-top: clamp(44px, 5.5vw, 84px); padding-bottom: clamp(44px, 5.5vw, 72px); }
+body:not(.home) .awards { padding-bottom: clamp(44px, 5.5vw, 84px); }
+body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
+.books-page .book { padding-block: clamp(44px, 6vw, 96px); }
+
+/* Books: the "why I write" lines sit beside the heading instead of under it */
+@media (min-width: 900px) {
+  .books-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 96px); align-items: end; }
+  .books-hero > .eyebrow { grid-column: 1 / -1; }
+  .books-hero .page-title { grid-column: 1; align-self: start; }
+  .books-hero .books-philosophy { grid-column: 2; margin-top: 0; max-width: 40ch; }
+  .books-hero .books-philosophy p { font-size: clamp(1.1rem, 1.55vw, 1.5rem); }
+  .books-hero .books-philosophy p:last-child { margin-bottom: 0; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
