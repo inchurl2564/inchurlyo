@@ -117,7 +117,7 @@ def page(title, body, active='', description='', cls='', path='/', image='', hea
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="/">{e(SITE['name'])}<sup>©</sup></a>
+  <a class="brand" href="/" aria-label="{e(SITE['name'])}, home"><span class="mono" aria-hidden="true">YO</span></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
 </header>
 <main id="main">
