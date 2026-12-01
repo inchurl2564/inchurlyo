@@ -542,9 +542,9 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%;
   border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
 @media (min-width: 900px) {
-  .about-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 400px); column-gap: clamp(40px, 6vw, 110px); align-items: start; }
+  .about-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 20vw, 300px); column-gap: clamp(40px, 6vw, 110px); align-items: start; }
   .about-hero > .eyebrow, .about-hero > .page-title, .about-hero > .lede { grid-column: 1; }
-  .about-hero > .about-photo { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+  .about-hero > .about-photo { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin-top: calc(clamp(3.6rem, 15vw, 15rem) * 0.085); } /* = top of the "H" */
 }
 @media (max-width: 899px) {
   .about-hero { display: flex; flex-direction: column; }
