@@ -9,6 +9,8 @@ There's no framework and no build step on the host: the generated HTML is commit
   It also holds the home-page copy: `kicker`, `hero_verb`, `rotate` (the rotating words), `hero_suffix`, `disciplines` (scrolling ticker),
   `stats` (animated numbers) and `contact_lede`.
 - The auto-scrolling "Selected work" strip above the name shows the projects listed (by slug) in `featured` in `data/site.json`.
+- Books page (/books/): `data/books.json` — the opening lines (`philosophy`) and each book (cover, genre, hook,
+  short blurb, praise, buy links). Covers live in `images/books/`. Books appear in the order listed.
 - Layout: `build.py`, `css/style.css`, `js/site.js`.
 - Images live in `images/<project-slug>/` (up to 1920px wide) and `images/covers/` (home page thumbnails).
 

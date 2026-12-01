@@ -15,6 +15,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
 PROJECTS = json.load(open(os.path.join(ROOT, 'data/projects.json'), encoding='utf-8'))
+BOOKS = json.load(open(os.path.join(ROOT, 'data/books.json'), encoding='utf-8'))
 e = html.escape
 
 
@@ -85,12 +86,13 @@ def marquee(items, cls=''):
             f'<div>{row}</div><div>{row}</div></div></div>')
 
 
-def page(title, body, active='', description='', cls='', path='/'):
+def page(title, body, active='', description='', cls='', path='/', image='', head=''):
     full = SITE['title'] if not title else f"{title} — {SITE['title']}"
     desc = (description or SITE['intro'])[:300]
     nav = ''.join(
         f'<a href="{href}"{" aria-current=\"page\"" if active == key else ""}><span>{label}</span></a>'
-        for key, href, label in [('work', '/#work', 'Work'), ('about', '/about/', 'About'), ('contact', '/contact/', 'Contact')])
+        for key, href, label in [('work', '/#work', 'Work'), ('books', '/books/', 'Books'), ('about', '/about/', 'About'),
+                                  ('contact', '/contact/', 'Contact')])
     social = ''.join(f'<a href="{e(s["url"])}" rel="me noopener" target="_blank">{e(s["label"])}</a>'
                      for s in SITE['social'])
     return f'''<!doctype html>
@@ -102,7 +104,7 @@ def page(title, body, active='', description='', cls='', path='/'):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE['url']}/{e(PROJECTS[0]['feature']['src'])}">
+<meta property="og:image" content="{SITE['url']}/{e(image or PROJECTS[0]['feature']['src'])}">
 <meta property="og:url" content="{SITE['url']}{path}">
 <link rel="canonical" href="{SITE['url']}{path}">
 <meta name="theme-color" content="#0e0d0c">
@@ -111,7 +113,7 @@ def page(title, body, active='', description='', cls='', path='/'):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter+Tight:wght@300..800&display=swap">
 <link rel="stylesheet" href="/css/style.css?v={ver('css/style.css')}">
 <script>document.documentElement.classList.add('js')</script>
-</head>
+{head}</head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -208,6 +210,7 @@ def build_home():
   <div class="filters" role="group" aria-label="Filter by category">{chips}</div>
   <ol class="index">{rows}</ol>
 </section>
+{books_band()}
 <section class="about-band" aria-labelledby="about-h" data-theme="cream">
   <p class="eyebrow" data-reveal>About</p>
   <h2 id="about-h" class="about-quote" data-reveal>{e(SITE['intro'])}</h2>
@@ -343,6 +346,74 @@ def build_contact():
     write('contact/index.html', page('Contact', body, 'contact', cls='contact-page', path='/contact/'))
 
 
+def book_cover(b, lazy=True):
+    w, h = size(b['cover'])
+    return img({'src': b['cover'], 'w': w, 'h': h}, f'{b["title"]} cover', lazy=lazy)
+
+
+def books_band():
+    covers = ''.join(f'<a class="band-book" href="/books/#{b["slug"]}" style="--d:{i * 0.1}s" data-reveal>'
+                     f'{book_cover(b)}<span>{e(b["title"])}</span></a>' for i, b in enumerate(BOOKS['books']))
+    return f'''<section class="books-band" aria-labelledby="books-band-h">
+  <div class="books-band-text">
+    <p class="eyebrow" data-reveal>Also a novelist</p>
+    <h2 id="books-band-h" data-split-in>{split("Books")}</h2>
+    <p class="books-band-line" data-reveal>{e(BOOKS['philosophy'][0])}</p>
+    <a class="pill" href="/books/">See the books <span class="arrow">→</span></a>
+  </div>
+  <div class="band-covers">{covers}</div>
+</section>'''
+
+
+def build_books():
+    blocks, ld = [], []
+    for i, b in enumerate(BOOKS['books']):
+        L = b['links']
+        blurb = ''.join(f'<p>{e(x)}</p>' for x in b['blurb'])
+        praise = ''
+        if b.get('praise'):
+            praise = (f'<blockquote class="book-praise"><p>“{e(b["praise"]["quote"])}”</p>'
+                      f'<cite>— {e(b["praise"]["source"])}</cite></blockquote>')
+        related = (f'<a class="book-related" href="{e(b["related"]["href"])}">{e(b["related"]["text"])} <span class="arrow">→</span></a>'
+                   if b.get('related') else '')
+        blocks.append(f'''<article class="book" id="{b["slug"]}" aria-labelledby="{b["slug"]}-h">
+  <div class="book-cover" data-reveal>{book_cover(b, lazy=i > 0)}</div>
+  <div class="book-text">
+    <p class="eyebrow" data-reveal>{e(b["genre"])}</p>
+    <h2 id="{b["slug"]}-h" class="book-title" data-split-in>{split(b["title"])}</h2>
+    <p class="book-hook" data-reveal>{e(b["hook"])}</p>
+    <div class="book-blurb" data-reveal>{blurb}</div>
+    {praise}
+    <div class="book-buy" data-reveal>
+      <a class="pill pill-solid" href="{e(L["amazon"])}" target="_blank" rel="noopener">Buy on Amazon <span class="arrow">↗</span></a>
+      <a class="pill" href="{e(L["bookshop"])}" target="_blank" rel="noopener">Bookshop.org <span class="arrow">↗</span></a>
+    </div>
+    <p class="book-more" data-reveal>
+      <a href="{e(L["sample"])}" target="_blank" rel="noopener">Read a sample ↗</a>
+      <a href="{e(L["more"])}" target="_blank" rel="noopener">More at Castle Bridge Media ↗</a>
+    </p>
+    {related}
+  </div>
+</article>''')
+        ld.append({'@type': 'Book', 'name': b['title'], 'genre': b['genre'], 'author': {'@type': 'Person', 'name': SITE['name']},
+                   'image': f"{SITE['url']}/{b['cover']}", 'url': f"{SITE['url']}/books/#{b['slug']}",
+                   'publisher': {'@type': 'Organization', 'name': 'Castle Bridge Media'}, 'sameAs': [L['amazon'], L['more']]})
+    philosophy = ''.join(f'<p>{e(x)}</p>' for x in BOOKS['philosophy'][1:])
+    body = f'''<section class="page-hero books-hero">
+  <p class="eyebrow" data-reveal>Books</p>
+  <h1 class="page-title" data-split-in>{split(BOOKS["philosophy"][0])}</h1>
+  <div class="books-philosophy" data-reveal>{philosophy}</div>
+</section>
+<section class="books" aria-label="Novels by {e(SITE['name'])}">
+{chr(10).join(blocks)}
+</section>'''
+    head = ('<script type="application/ld+json">'
+            + json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/')
+            + '</script>\n')
+    write('books/index.html', page('Books', body, 'books', description=' '.join(BOOKS['philosophy']),
+                                   cls='books-page theme-cream', path='/books/', image=BOOKS['books'][0]['cover'], head=head))
+
+
 def build_extras():
     write('_redirects', '/portfolio / 301\n/blog / 301\n/blog/ / 301\n'
                        '/illustration-1 /illustration-2/ 301\n/illustration-1/ /illustration-2/ 301\n')
@@ -358,5 +429,6 @@ if __name__ == '__main__':
     build_projects()
     build_about()
     build_contact()
+    build_books()
     build_extras()
     print(f'Built {len(PROJECTS)} projects.')

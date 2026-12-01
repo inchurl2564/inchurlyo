@@ -381,6 +381,59 @@ main .pill:hover::before { background: var(--ink); }
 .lb-close { position: absolute; top: 12px; right: var(--gutter); }
 .lb-nav { display: flex; gap: 10px; }
 
+/* ---------- Books ---------- */
+.pill-solid { background: var(--accent); border-color: var(--accent); color: #0e0d0c; }
+main .pill-solid:hover { color: var(--bg); }
+
+.books-hero .page-title { font-size: clamp(2.6rem, 6.6vw, 6.8rem); line-height: 0.98; letter-spacing: -0.045em; max-width: 15ch; }
+.books-philosophy { max-width: 46ch; margin-top: clamp(28px, 4vw, 48px); }
+.books-philosophy p { margin: 0 0 1em; font: 300 clamp(1.25rem, 2.2vw, 1.85rem)/1.35 var(--serif); letter-spacing: -0.015em; }
+.books-philosophy p:last-child { font-style: italic; color: var(--accent); }
+
+.books { padding: 0 var(--gutter) clamp(40px, 6vw, 80px); }
+.book {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+  padding: clamp(56px, 9vw, 130px) 0; border-top: 1px solid var(--line);
+}
+.book:nth-child(even) .book-cover { order: 2; }
+@media (max-width: 820px) { .book { grid-template-columns: 1fr; } .book:nth-child(even) .book-cover { order: 0; } }
+.book-cover { display: flex; justify-content: center; perspective: 1200px; }
+.book-cover img {
+  width: auto; max-width: min(100%, 440px); max-height: min(var(--fit-h), 680px); height: auto; border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+  transform: rotateY(-8deg) rotateX(2deg); transition: transform 0.9s var(--ease), box-shadow 0.9s var(--ease);
+}
+.book:nth-child(even) .book-cover img { transform: rotateY(8deg) rotateX(2deg); }
+@media (max-width: 820px) { .book-cover img { max-width: 68%; max-height: 58svh; } }
+.book:hover .book-cover img { transform: none; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 40px 80px -24px rgba(0, 0, 0, 0.5); }
+.book-title { margin: 0 0 18px; font: 600 clamp(2.6rem, 6vw, 5.6rem)/0.95 var(--sans); letter-spacing: -0.05em; }
+.book-hook { margin: 0 0 22px; max-width: 30ch; font: 350 clamp(1.3rem, 2.2vw, 1.9rem)/1.25 var(--serif); font-style: italic; letter-spacing: -0.015em; color: var(--accent); }
+.book-blurb { max-width: 60ch; }
+.book-blurb p { margin: 0 0 1em; font-size: 1.05rem; line-height: 1.6; }
+.book-praise { margin: 26px 0 0; padding: 0 0 0 20px; border-left: 2px solid var(--accent); max-width: 56ch; }
+.book-praise p { margin: 0 0 8px; font: 350 1.15rem/1.45 var(--serif); font-style: italic; }
+.book-praise cite { font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.book-buy { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.book-more { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 0; font-size: 0.92rem; }
+.book-more a, .book-related { color: var(--muted); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease), color 0.3s; padding-bottom: 2px; }
+.book-more a:hover, .book-related:hover { color: var(--ink); background-size: 100% 1px; }
+.book-related { display: inline-block; margin-top: 18px; font-size: 0.92rem; }
+
+/* Home-page band */
+.books-band {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center;
+  padding: clamp(80px, 11vw, 160px) var(--gutter); border-top: 1px solid var(--line);
+}
+@media (max-width: 820px) { .books-band { grid-template-columns: 1fr; } }
+.books-band h2 { margin: 0 0 18px; font: 600 clamp(2.6rem, 8vw, 7.5rem)/0.92 var(--sans); letter-spacing: -0.05em; }
+.books-band-line { margin: 0 0 28px; max-width: 24ch; font: 350 clamp(1.3rem, 2.2vw, 1.8rem)/1.3 var(--serif); font-style: italic; }
+.band-covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 36px); align-items: end; }
+.band-book { display: block; }
+.band-book img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.7); transition: transform 0.7s var(--ease); }
+.band-book:hover img { transform: translateY(-10px) rotate(-1.5deg); }
+.band-book span { display: block; margin-top: 12px; font: 500 0.9rem/1.3 var(--sans); transition: color 0.3s; }
+.band-book:hover span { color: var(--accent); }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
