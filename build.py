@@ -224,6 +224,9 @@ def build_projects():
         nxt = PROJECTS[(i + 1) % total]
         blocks, n = [], 0
         for item in p['images']:
+            if 'label' in item:
+                blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(item["label"])}</p>')
+                continue
             if 'grid' in item:
                 figs, ars, hs = [], [], []
                 for g in item['grid']:
@@ -444,7 +447,9 @@ def build_books():
 
 def build_extras():
     write('_redirects', '/portfolio / 301\n/blog / 301\n/blog/ / 301\n'
-                       '/illustration-1 /illustration-2/ 301\n/illustration-1/ /illustration-2/ 301\n')
+                       '/illustration-1 /illustration-2/ 301\n/illustration-1/ /illustration-2/ 301\n'
+                       '/business-study-feature /ppb-covers/ 301\n/business-study-feature/ /ppb-covers/ 301\n'
+                       '/technology-column /ppb-covers/ 301\n/technology-column/ /ppb-covers/ 301\n')
     write('404.html', page('Not found', '<section class="page-hero"><p class="eyebrow">404</p>'
                                        f'<h1 class="page-title" data-split-in>{split("Lost?")}</h1>'
                                        '<p class="lede">That page isn’t here.</p>'

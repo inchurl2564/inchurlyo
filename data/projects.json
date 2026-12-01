@@ -443,6 +443,9 @@
     "links": [],
     "images": [
       {
+        "label": "Covers"
+      },
+      {
         "src": "images/ppb-covers/01.jpg",
         "w": 1920,
         "h": 2490
@@ -466,6 +469,32 @@
         "src": "images/ppb-covers/05.jpg",
         "w": 1920,
         "h": 2499
+      },
+      {
+        "label": "Feature: Business Study"
+      },
+      {
+        "src": "images/ppb-covers/business-study-01.jpg",
+        "w": 1920,
+        "h": 1247
+      },
+      {
+        "src": "images/ppb-covers/business-study-02.jpg",
+        "w": 1920,
+        "h": 1247
+      },
+      {
+        "src": "images/ppb-covers/business-study-03.jpg",
+        "w": 1920,
+        "h": 2493
+      },
+      {
+        "label": "Column: Technology"
+      },
+      {
+        "src": "images/ppb-covers/technology-01.jpg",
+        "w": 1920,
+        "h": 1257
       }
     ]
   },
@@ -503,26 +532,6 @@
         "src": "images/wildflower-magazine/04.jpg",
         "w": 1920,
         "h": 2268
-      }
-    ]
-  },
-  {
-    "slug": "technology-column",
-    "title": "Technology Column",
-    "category": "Editorial Design",
-    "cover": "images/covers/technology-column.jpg",
-    "feature": {
-      "src": "images/technology-column/01.jpg",
-      "w": 1920,
-      "h": 1257
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/technology-column/01.jpg",
-        "w": 1920,
-        "h": 1257
       }
     ]
   },
@@ -796,36 +805,6 @@
         "src": "images/harris-indie/03.jpg",
         "w": 864,
         "h": 1296
-      }
-    ]
-  },
-  {
-    "slug": "business-study-feature",
-    "title": "Business Study Feature",
-    "category": "Editorial Design",
-    "cover": "images/covers/business-study-feature.jpg",
-    "feature": {
-      "src": "images/business-study-feature/01.jpg",
-      "w": 1920,
-      "h": 1247
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/business-study-feature/01.jpg",
-        "w": 1920,
-        "h": 1247
-      },
-      {
-        "src": "images/business-study-feature/02.jpg",
-        "w": 1920,
-        "h": 1247
-      },
-      {
-        "src": "images/business-study-feature/03.jpg",
-        "w": 1920,
-        "h": 2493
       }
     ]
   },

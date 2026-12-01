@@ -450,6 +450,10 @@ main .pill-solid:hover { color: var(--bg); }
 .band-book span { display: block; margin-top: 12px; font: 500 0.9rem/1.3 var(--sans); transition: color 0.3s; }
 .band-book:hover span { color: var(--accent); }
 
+/* Group labels inside a project ("Covers", "Feature: ...") */
+.media-label { margin: clamp(40px, 6vw, 80px) auto 0; width: 100%; max-width: 1400px; padding-top: 18px; border-top: 1px solid var(--line); }
+.project-media > .media-label:first-child { margin-top: 0; }
+
 /* ---------- Forms (contact + mailing list) ---------- */
 .form-wrap { margin-top: clamp(40px, 6vw, 72px); max-width: 860px; }
 .site-form { display: grid; gap: 22px; max-width: 860px; }
