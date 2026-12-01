@@ -188,34 +188,32 @@ def build_home():
   <span class="stat-label">{e(s["label"])}</span>
 </div>''' for s in SITE['stats'])
 
-    body = f'''<section class="hero">
-  <div class="strip">
-    <p class="eyebrow strip-label">Selected work</p>
-    <div class="reel" tabindex="0" role="region" aria-label="Selected work, scrolls sideways">
-{chr(10).join(reel)}
-    </div>
-  </div>
-  <div class="hero-inner">
-    <p class="hero-kicker" data-reveal><span class="dot"></span>{e(SITE["kicker"])}</p>
-    <h1 class="hero-name" data-split-in>{split(SITE['name'])}</h1>
-    <p class="hero-line" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}</p>
-  </div>
-  <a class="scroll-cue" href="#work"><span>Scroll</span></a>
+    body = f'''<section class="page-hero home-hero">
+  <p class="eyebrow" data-reveal>{e(SITE["kicker"])}</p>
+  <h1 class="page-title" data-split-in>{split(SITE['name'])}</h1>
+  <p class="lede" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}</p>
 </section>
-{marquee(SITE['disciplines'])}
-<section class="index-section" id="work" aria-labelledby="index-h">
-  <div class="section-head">
-    <h2 id="index-h" data-split-in>{split("Index")} <em>{split("of everything")}</em></h2>
+<section class="strip" aria-label="Selected work" data-reveal>
+  <p class="eyebrow strip-label">Selected work</p>
+  <div class="reel" tabindex="0" role="region" aria-label="Selected work, scrolls sideways">
+{chr(10).join(reel)}
   </div>
-  <div class="filters" role="group" aria-label="Filter by category">{chips}</div>
-  <ol class="index">{rows}</ol>
+</section>
+<section class="chapter index-section" id="work" aria-labelledby="index-h">
+  <h2 id="index-h" class="sticky-label" data-split-in>{split("Index")}</h2>
+  <div class="chapter-body">
+    <div class="filters" role="group" aria-label="Filter by category">{chips}</div>
+    <ol class="index">{rows}</ol>
+  </div>
 </section>
 {books_band()}
-<section class="about-band" aria-labelledby="about-h" data-theme="cream">
-  <p class="eyebrow" data-reveal>About</p>
-  <h2 id="about-h" class="about-quote" data-reveal>{e(SITE['intro'])}</h2>
-  <div class="stats">{stats}</div>
-  <a class="pill" href="/about/">Full story <span class="arrow">→</span></a>
+<section class="chapter about-band" aria-labelledby="about-h" data-theme="cream">
+  <h2 id="about-h" class="sticky-label" data-split-in>{split("About")}</h2>
+  <div class="chapter-body">
+    <p class="about-quote" data-reveal>{e(SITE['intro'])}</p>
+    <div class="stats">{stats}</div>
+    <a class="pill" href="/about/">Full story <span class="arrow">→</span></a>
+  </div>
 </section>'''
     write('index.html', page('', body, 'work', cls='home', path='/'))
 
@@ -354,14 +352,13 @@ def book_cover(b, lazy=True):
 def books_band():
     covers = ''.join(f'<a class="band-book" href="/books/#{b["slug"]}" style="--d:{i * 0.1}s" data-reveal>'
                      f'{book_cover(b)}<span>{e(b["title"])}</span></a>' for i, b in enumerate(BOOKS['books']))
-    return f'''<section class="books-band" aria-labelledby="books-band-h">
-  <div class="books-band-text">
-    <p class="eyebrow" data-reveal>Also a novelist</p>
-    <h2 id="books-band-h" data-split-in>{split("Books")}</h2>
+    return f'''<section class="chapter books-band" aria-labelledby="books-band-h">
+  <h2 id="books-band-h" class="sticky-label" data-split-in>{split("Books")}</h2>
+  <div class="chapter-body">
     <p class="books-band-line" data-reveal>{e(BOOKS['philosophy'][0])}</p>
+    <div class="band-covers">{covers}</div>
     <a class="pill" href="/books/">See the books <span class="arrow">→</span></a>
   </div>
-  <div class="band-covers">{covers}</div>
 </section>'''
 
 

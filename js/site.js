@@ -29,7 +29,7 @@
     revealEls.forEach(function (el) { el.classList.add('is-in', 'is-done'); });
   }
   // The opening screen animates in on load rather than waiting for the scroll trigger.
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.home-hero');
   if (hero) requestAnimationFrame(function () {
     hero.classList.add('is-in');
     $$('[data-reveal], [data-split-in]', hero).forEach(function (el) {

@@ -132,7 +132,6 @@ html:not(.js) .rotator span:first-child { transform: none; }
 .section-head h2 em { font-weight: 400; }
 
 /* ---------- Selected work strip (auto-scrolls above the name) ---------- */
-.strip { --card-h: clamp(150px, 25svh, 270px); margin: 0 calc(var(--gutter) * -1) auto; }
 .strip-label { padding: 0 var(--gutter); margin-bottom: 14px; }
 .reel {
   display: flex; align-items: flex-end; gap: clamp(20px, 2.6vw, 44px); overflow-x: auto; overscroll-behavior-x: contain;
@@ -148,8 +147,6 @@ html:not(.js) .rotator span:first-child { transform: none; }
 .reel-cat { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reel-card:hover .reel-title { color: var(--accent); }
 .reel.is-dragging .reel-card { pointer-events: none; }
-.js .strip { opacity: 0; transform: translateX(60px); transition: opacity 1.2s var(--ease) 0.5s, transform 1.4s var(--ease) 0.5s; }
-.js .hero.is-in .strip { opacity: 1; transform: none; }
 
 /* Whole artwork centred in a panel, never above its real size (Next project panel) */
 img.fit {
@@ -380,6 +377,24 @@ main .pill:hover::before { background: var(--ink); }
 .lightbox button:hover { background: var(--ink); color: var(--bg); }
 .lb-close { position: absolute; top: 12px; right: var(--gutter); }
 .lb-nav { display: flex; gap: 10px; }
+
+/* ---------- Home: same skeleton as the other pages ---------- */
+.home-hero .lede { max-width: 40ch; }
+.strip { --card-h: clamp(150px, 24svh, 260px); padding: 0 0 clamp(60px, 8vw, 110px); }
+.chapter { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px; padding: clamp(60px, 8vw, 120px) var(--gutter); border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .chapter { grid-template-columns: 1fr; } }
+.chapter .sticky-label { margin: 0; }
+.chapter-body { min-width: 0; }
+.chapter .filters, .chapter .index { padding-left: 0; padding-right: 0; }
+.chapter .index-title { font-size: clamp(1.3rem, 2.6vw, 2.4rem); }
+.chapter.books-band { grid-template-columns: 1fr 2.2fr; align-items: start; padding: clamp(60px, 8vw, 120px) var(--gutter); }
+@media (max-width: 860px) { .chapter.books-band { grid-template-columns: 1fr; } }
+.chapter .books-band-line { margin: 0 0 28px; max-width: 30ch; }
+.chapter .band-covers { margin-bottom: 32px; max-width: 760px; }
+.chapter.about-band .about-quote { margin: 0; max-width: 30ch; font-size: clamp(1.6rem, 3.2vw, 3rem); }
+.chapter.about-band .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: clamp(40px, 6vw, 72px) 0; max-width: 760px; }
+.chapter.about-band .stat-num { font-size: clamp(2.6rem, 5vw, 4.6rem); }
+.chapter.books-band h2 { font: 600 clamp(2rem, 4.5vw, 4rem)/0.95 var(--sans); letter-spacing: -0.05em; }
 
 /* ---------- Books ---------- */
 .pill-solid { background: var(--accent); border-color: var(--accent); color: #0e0d0c; }
