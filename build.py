@@ -311,11 +311,12 @@ def build_about():
   <span class="stat-num">{e(s.get("prefix", ""))}<span data-count="{s["value"]}">{s["value"]}</span>{e(s.get("suffix", ""))}</span>
   <span class="stat-label">{e(s["label"])}</span>
 </div>''' for s in SITE['stats'])
-    body = f'''<section class="page-hero">
+    body = f'''<section class="page-hero about-hero">
   <a class="scroll-cue" href="#about-more" aria-label="Scroll down"><span>Scroll</span></a>
   <p class="eyebrow" data-reveal>About</p>
   <h1 class="page-title" data-split-in>{split("Hello.")}</h1>
   <p class="lede" data-reveal>{e(SITE['intro'].removeprefix('Hello. '))}</p>
+  <figure class="about-photo" data-reveal><img src="/{e(SITE['headshot']['src'])}" width="{SITE['headshot']['w']}" height="{SITE['headshot']['h']}" alt="{e(SITE['name'])}" fetchpriority="high" decoding="async"></figure>
 </section>
 <div class="cream-band" id="about-more" data-theme="cream">
 <section class="stats stats-about" aria-label="By the numbers">{stats}</section>

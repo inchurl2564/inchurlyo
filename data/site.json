@@ -208,5 +208,10 @@
     "name": "entry.2005620554",
     "email": "entry.1045781291",
     "comments": "entry.839337160"
+  },
+  "headshot": {
+    "src": "images/about/headshot.jpg",
+    "w": 1200,
+    "h": 1607
   }
 }
