@@ -81,6 +81,8 @@ body::after {
 }
 .brand:hover .mono, .brand:focus-visible .mono { background: var(--accent); border-color: var(--accent); color: #0e0d0c; transform: rotate(-8deg); }
 @media (max-width: 560px) { .mono { width: 40px; height: 40px; font-size: 0.85rem; } }
+/* Small phones: the menu scales with the screen so all four links always fit (even with larger text settings) */
+@media (max-width: 480px) { .site-header { gap: 10px; } .site-header .nav { gap: clamp(10px, 3.4vw, 18px); } .site-header .nav a { font-size: min(0.95rem, 4.3vw); } }
 .nav { display: flex; gap: clamp(16px, 3vw, 36px); }
 .nav a { position: relative; font: 500 0.95rem/1 var(--sans); padding: 6px 0; overflow: hidden; }
 .nav a span { display: inline-block; transition: transform 0.5s var(--ease); }
@@ -476,6 +478,10 @@ main .pill-solid:hover { color: var(--bg); }
 }
 .field input:focus, .field textarea:focus { border-bottom-color: var(--accent); }
 .field.is-invalid input, .field.is-invalid textarea { border-bottom-color: #e5484d; }
+/* Contact page: orange field lines; a thicker line marks the active field */
+.contact-page .field input, .contact-page .field textarea { border-bottom-color: var(--accent); }
+.contact-page .field input:focus, .contact-page .field textarea:focus { box-shadow: 0 1px 0 var(--accent); }
+.contact-page .field.is-invalid input, .contact-page .field.is-invalid textarea { border-bottom-color: #e5484d; box-shadow: 0 1px 0 #e5484d; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 6px; }
 .site-form button { cursor: pointer; font: inherit; }
 .site-form button[disabled] { opacity: 0.6; }
