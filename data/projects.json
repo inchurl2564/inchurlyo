@@ -606,9 +606,9 @@
     "category": "Website Design",
     "cover": "images/covers/the-rallyback.jpg",
     "feature": {
-      "src": "images/the-rallyback/01.jpg",
-      "w": 1920,
-      "h": 1200
+      "src": "images/the-rallyback/rallyshot.jpg",
+      "w": 1592,
+      "h": 1192
     },
     "description": [
       "The Rallyback, the comeback report: what everyone's suddenly rewatching, relistening and rereading, and why. Old films, songs, games and books back in the spotlight, updated daily."
@@ -618,14 +618,9 @@
     ],
     "images": [
       {
-        "src": "images/the-rallyback/01.jpg",
-        "w": 1920,
-        "h": 1200
-      },
-      {
-        "src": "images/the-rallyback/03.jpg",
-        "w": 1170,
-        "h": 1992
+        "src": "images/the-rallyback/rallyshot.jpg",
+        "w": 1592,
+        "h": 1192
       }
     ]
   },
