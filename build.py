@@ -126,7 +126,7 @@ def page(title, body, active='', description='', cls='', path='/', image='', hea
 <footer class="site-footer">
   <a class="footer-cta" href="/contact/">
     <span class="eyebrow">Have a project in mind?</span>
-    <span class="footer-big" data-split-in>{split("Let’s make")} <em>{split("something")}</em> <span class="arrow">→</span></span>
+    <span class="footer-big" data-split-in>{split("Let’s make")} <span class="nowrap"><em>{split("something")}</em> <span class="arrow">→</span></span></span>
   </a>
   <div class="footer-row">
     <div class="social">{social}</div>
