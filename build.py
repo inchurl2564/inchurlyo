@@ -47,6 +47,21 @@ def shown(i, alt='', lazy=True, vt=''):
     return img(i, alt, lazy, vt=vt, fit=True)
 
 
+SMALL_WORDS = {'a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to'}
+
+
+def title_case(text):
+    """'DIRECTOR OF PUBLISHING/EDITORIAL & CREATIVE DIRECTOR' -> 'Director of Publishing/Editorial & Creative Director'."""
+    words = text.strip().lower().split()
+    out = []
+    for i, w in enumerate(words):
+        if i and w in SMALL_WORDS:
+            out.append(w)
+        else:
+            out.append('/'.join(part[:1].upper() + part[1:] for part in w.split('/')))
+    return ' '.join(out)
+
+
 def alpha_key(p):
     """Index order: alphabetical by title, ignoring a leading 'The'."""
     t = p['title'].lower()
@@ -268,7 +283,7 @@ def build_about():
             jobs.append(f'''<details class="job" data-reveal{" open" if not jobs else ""}>
   <summary>
     <span class="job-org">{e(s["org"])}</span>
-    <span class="job-role">{e(s["role"].title().replace("&", "&amp;"))}</span>
+    <span class="job-role">{e(title_case(s["role"]))}</span>
     <span class="job-place">{e(s["place"])}</span>
     <span class="plus" aria-hidden="true"></span>
   </summary>
@@ -281,7 +296,7 @@ def build_about():
             awards = s['points']
         else:
             extras.append(f'''<section class="extra" data-reveal>
-  <h3>{e(s["heading"].title())}</h3>
+  <h3>{e(title_case(s["heading"]))}</h3>
   {f'<ul class="tags">{tags}</ul>' if tags else ''}
   <ul class="{'points' if s['tags'] else 'plain'}">{pts}</ul>
 </section>''')
@@ -294,16 +309,18 @@ def build_about():
   <h1 class="page-title" data-split-in>{split("Hello.")}</h1>
   <p class="lede" data-reveal>{e(SITE['intro'].removeprefix('Hello. '))}</p>
 </section>
-<section class="stats stats-about" data-theme="cream">{stats}</section>
+<section class="cream-band" data-theme="cream" aria-label="By the numbers"><div class="stats stats-about">{stats}</div></section>
 <section class="experience" aria-labelledby="exp-h">
   <h2 id="exp-h" class="sticky-label" data-split-in>{split("Experience")}</h2>
   <div class="jobs">{''.join(jobs)}</div>
 </section>
+<div class="cream-band" data-theme="cream">
 <section class="extras">{''.join(extras)}</section>
 <section class="awards" aria-labelledby="aw-h">
   <h2 id="aw-h" class="eyebrow">Awards &amp; recognition</h2>
   {marquee(awards, 'marquee-big')}
-</section>'''
+</section>
+</div>'''
     write('about/index.html', page('About', body, 'about', cls='about-page', path='/about/'))
 
 
