@@ -215,10 +215,9 @@ img.fit {
 }
 
 /* ---------- Theme shift (dark -> cream while a cream section is centred) ---------- */
-body { transition: background-color 0.9s var(--ease), color 0.9s var(--ease); }
-body.theme-cream, [data-theme="cream"] { --bg: var(--cream); --bg-2: #e3dbcd; --ink: var(--cream-ink); --muted: #6f685e; --line: rgba(20, 18, 16, 0.16); }
-[data-theme="cream"] { background: var(--bg); color: var(--ink); }
-.cream-band { padding-block: clamp(80px, 11vw, 160px); }
+body { transition: background-color 1.4s var(--ease), color 1.4s var(--ease); }
+body.theme-cream { --bg: var(--cream); --bg-2: #e3dbcd; --ink: var(--cream-ink); --muted: #6f685e; --line: rgba(20, 18, 16, 0.16); }
+.cream-band { padding-top: clamp(60px, 8vw, 120px); }
 
 /* ---------- About band ---------- */
 .about-band { padding: clamp(80px, 12vw, 180px) var(--gutter); }
@@ -328,10 +327,10 @@ main .pill:hover::before { background: var(--ink); }
 .points li { position: relative; padding: 0 0 14px 2.2em; max-width: 68ch; }
 .points li::before { counter-increment: pt; content: counter(pt, decimal-leading-zero); position: absolute; left: 0; top: 0.25em; font: 500 0.72rem/1 var(--sans); color: var(--accent); }
 .plain { margin: 0; padding: 0; list-style: none; }
-.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; padding: 0 var(--gutter) clamp(60px, 8vw, 100px); }
+.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; padding: clamp(60px, 8vw, 120px) var(--gutter) clamp(60px, 8vw, 100px); }
 @media (max-width: 960px) { .extras { grid-template-columns: 1fr; } }
 .extra h3 { margin: 0 0 18px; font: 500 1.4rem/1.15 var(--sans); letter-spacing: -0.02em; }
-.awards { padding: 0; }
+.awards { padding: 0 0 clamp(60px, 8vw, 120px); }
 .awards .eyebrow { padding: 0 var(--gutter); }
 .marquee-big span { font-size: clamp(2.2rem, 5vw, 4.4rem); }
 .marquee-big .marquee-track { animation-duration: 60s; }

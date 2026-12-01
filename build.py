@@ -309,18 +309,18 @@ def build_about():
   <h1 class="page-title" data-split-in>{split("Hello.")}</h1>
   <p class="lede" data-reveal>{e(SITE['intro'].removeprefix('Hello. '))}</p>
 </section>
-<section class="cream-band" data-theme="cream" aria-label="By the numbers"><div class="stats stats-about">{stats}</div></section>
+<div class="cream-band" data-theme="cream">
+<section class="stats stats-about" aria-label="By the numbers">{stats}</section>
 <section class="experience" aria-labelledby="exp-h">
   <h2 id="exp-h" class="sticky-label" data-split-in>{split("Experience")}</h2>
   <div class="jobs">{''.join(jobs)}</div>
 </section>
-<div class="cream-band" data-theme="cream">
+</div>
 <section class="extras">{''.join(extras)}</section>
 <section class="awards" aria-labelledby="aw-h">
   <h2 id="aw-h" class="eyebrow">Awards &amp; recognition</h2>
   {marquee(awards, 'marquee-big')}
-</section>
-</div>'''
+</section>'''
     write('about/index.html', page('About', body, 'about', cls='about-page', path='/about/'))
 
 
