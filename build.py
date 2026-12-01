@@ -449,7 +449,9 @@ def build_extras():
     write('_redirects', '/portfolio / 301\n/blog / 301\n/blog/ / 301\n'
                        '/illustration-1 /illustration-2/ 301\n/illustration-1/ /illustration-2/ 301\n'
                        '/business-study-feature /ppb-covers/ 301\n/business-study-feature/ /ppb-covers/ 301\n'
-                       '/technology-column /ppb-covers/ 301\n/technology-column/ /ppb-covers/ 301\n')
+                       '/technology-column /ppb-covers/ 301\n/technology-column/ /ppb-covers/ 301\n'
+                       '/family-garden-feature /wildflower-magazine/ 301\n/family-garden-feature/ /wildflower-magazine/ 301\n'
+                       '/invasives-feature /wildflower-magazine/ 301\n/invasives-feature/ /wildflower-magazine/ 301\n')
     write('404.html', page('Not found', '<section class="page-hero"><p class="eyebrow">404</p>'
                                        f'<h1 class="page-title" data-split-in>{split("Lost?")}</h1>'
                                        '<p class="lede">That page isn’t here.</p>'

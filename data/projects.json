@@ -514,6 +514,9 @@
     "links": [],
     "images": [
       {
+        "label": "Magazine"
+      },
+      {
         "src": "images/wildflower-magazine/01.jpg",
         "w": 1920,
         "h": 2266
@@ -532,6 +535,52 @@
         "src": "images/wildflower-magazine/04.jpg",
         "w": 1920,
         "h": 2268
+      },
+      {
+        "label": "Feature: Family Garden"
+      },
+      {
+        "src": "images/wildflower-magazine/family-garden-01.jpg",
+        "w": 1920,
+        "h": 1151
+      },
+      {
+        "src": "images/wildflower-magazine/family-garden-02.jpg",
+        "w": 1920,
+        "h": 1147
+      },
+      {
+        "src": "images/wildflower-magazine/family-garden-03.jpg",
+        "w": 1920,
+        "h": 1147
+      },
+      {
+        "src": "images/wildflower-magazine/family-garden-04.jpg",
+        "w": 1920,
+        "h": 1147
+      },
+      {
+        "label": "Feature: Invasives"
+      },
+      {
+        "src": "images/wildflower-magazine/invasives-01.jpg",
+        "w": 1920,
+        "h": 1147
+      },
+      {
+        "src": "images/wildflower-magazine/invasives-02.jpg",
+        "w": 1920,
+        "h": 1148
+      },
+      {
+        "src": "images/wildflower-magazine/invasives-03.jpg",
+        "w": 1920,
+        "h": 1147
+      },
+      {
+        "src": "images/wildflower-magazine/invasives-04.jpg",
+        "w": 1920,
+        "h": 1147
       }
     ]
   },
@@ -656,76 +705,6 @@
         "w": 1920,
         "h": 5680,
         "full": true
-      }
-    ]
-  },
-  {
-    "slug": "family-garden-feature",
-    "title": "Family Garden Feature",
-    "category": "Editorial Design",
-    "cover": "images/covers/family-garden-feature.jpg",
-    "feature": {
-      "src": "images/family-garden-feature/01.jpg",
-      "w": 1920,
-      "h": 1151
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/family-garden-feature/01.jpg",
-        "w": 1920,
-        "h": 1151
-      },
-      {
-        "src": "images/family-garden-feature/02.jpg",
-        "w": 1920,
-        "h": 1147
-      },
-      {
-        "src": "images/family-garden-feature/03.jpg",
-        "w": 1920,
-        "h": 1147
-      },
-      {
-        "src": "images/family-garden-feature/04.jpg",
-        "w": 1920,
-        "h": 1147
-      }
-    ]
-  },
-  {
-    "slug": "invasives-feature",
-    "title": "Invasives Feature",
-    "category": "Editorial Design",
-    "cover": "images/covers/invasives-feature.jpg",
-    "feature": {
-      "src": "images/invasives-feature/01.jpg",
-      "w": 1920,
-      "h": 1147
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/invasives-feature/01.jpg",
-        "w": 1920,
-        "h": 1147
-      },
-      {
-        "src": "images/invasives-feature/02.jpg",
-        "w": 1920,
-        "h": 1148
-      },
-      {
-        "src": "images/invasives-feature/03.jpg",
-        "w": 1920,
-        "h": 1147
-      },
-      {
-        "src": "images/invasives-feature/04.jpg",
-        "w": 1920,
-        "h": 1147
       }
     ]
   },
