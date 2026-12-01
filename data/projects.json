@@ -227,36 +227,6 @@
     ]
   },
   {
-    "slug": "amigos",
-    "title": "Amigos Internacionales SXSW Showcase",
-    "category": "Poster Design",
-    "cover": "images/covers/amigos.jpg",
-    "feature": {
-      "src": "images/amigos/01.jpg",
-      "w": 1584,
-      "h": 2376
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/amigos/01.jpg",
-        "w": 1584,
-        "h": 2376
-      },
-      {
-        "src": "images/amigos/02.jpg",
-        "w": 1596,
-        "h": 2394
-      },
-      {
-        "src": "images/amigos/03.jpg",
-        "w": 864,
-        "h": 1296
-      }
-    ]
-  },
-  {
     "slug": "copy-of-illustration",
     "title": "Legacy Bay Partners",
     "category": "Digital Campaign",
@@ -349,31 +319,6 @@
             "h": 1057
           }
         ]
-      }
-    ]
-  },
-  {
-    "slug": "hear-there-everywhere",
-    "title": "Hear There Everywhere",
-    "category": "Poster Design",
-    "cover": "images/covers/hear-there-everywhere.jpg",
-    "feature": {
-      "src": "images/hear-there-everywhere/01.jpg",
-      "w": 936,
-      "h": 1368
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/hear-there-everywhere/01.jpg",
-        "w": 936,
-        "h": 1368
-      },
-      {
-        "src": "images/hear-there-everywhere/02.jpg",
-        "w": 936,
-        "h": 1368
       }
     ]
   },
@@ -710,13 +655,13 @@
   },
   {
     "slug": "dmi-showcase",
-    "title": "DMI SXSW Showcase",
+    "title": "DMI SXSW Showcase Posters",
     "category": "Poster Design",
     "cover": "images/covers/dmi-showcase.jpg",
     "feature": {
-      "src": "images/dmi-showcase/01.jpg",
-      "w": 1296,
-      "h": 864
+      "src": "images/dmi-showcase/amigos-01.jpg",
+      "w": 1584,
+      "h": 2376
     },
     "description": [
       "Dart Music International (DMI) is a cultural 501(c)3 nonprofit organization that introduces the modern world to people in the USA through today's music.",
@@ -726,14 +671,56 @@
     "links": [],
     "images": [
       {
-        "src": "images/dmi-showcase/01.jpg",
+        "label": "Harris Indie"
+      },
+      {
+        "src": "images/dmi-showcase/harris-indie-01.jpg",
+        "w": 864,
+        "h": 1296
+      },
+      {
+        "src": "images/dmi-showcase/harris-indie-02.jpg",
+        "w": 864,
+        "h": 1296
+      },
+      {
+        "src": "images/dmi-showcase/harris-indie-03.jpg",
+        "w": 864,
+        "h": 1296
+      },
+      {
+        "label": "Dart Music International Night"
+      },
+      {
+        "src": "images/dmi-showcase/dmi-night-01.jpg",
         "w": 1296,
         "h": 864
       },
       {
-        "src": "images/dmi-showcase/02.jpg",
-        "w": 1296,
-        "h": 864
+        "label": "Hear There Everywhere"
+      },
+      {
+        "src": "images/dmi-showcase/hear-there-everywhere-01.jpg",
+        "w": 936,
+        "h": 1368
+      },
+      {
+        "label": "Amigos Internacionales"
+      },
+      {
+        "src": "images/dmi-showcase/amigos-01.jpg",
+        "w": 1584,
+        "h": 2376
+      },
+      {
+        "src": "images/dmi-showcase/amigos-02.jpg",
+        "w": 1596,
+        "h": 2394
+      },
+      {
+        "src": "images/dmi-showcase/amigos-03.jpg",
+        "w": 864,
+        "h": 1296
       }
     ]
   },
@@ -789,36 +776,6 @@
         "src": "images/logos/austin-icon-awards.jpg",
         "w": 1600,
         "h": 1000
-      }
-    ]
-  },
-  {
-    "slug": "harris-indie",
-    "title": "Harris Indie SXSW Showcase",
-    "category": "Poster Design",
-    "cover": "images/covers/harris-indie.jpg",
-    "feature": {
-      "src": "images/harris-indie/01.jpg",
-      "w": 864,
-      "h": 1296
-    },
-    "description": [],
-    "links": [],
-    "images": [
-      {
-        "src": "images/harris-indie/01.jpg",
-        "w": 864,
-        "h": 1296
-      },
-      {
-        "src": "images/harris-indie/02.jpg",
-        "w": 864,
-        "h": 1296
-      },
-      {
-        "src": "images/harris-indie/03.jpg",
-        "w": 864,
-        "h": 1296
       }
     ]
   },
