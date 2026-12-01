@@ -17,6 +17,40 @@
       if (sr && sr.classList.contains('sr')) { sp.textContent = sr.textContent; }
     });
   }
+  // Letter boxes can't kern, so before they animate, nudge each letter to where the
+  // properly kerned text would put it. The swap back to plain text then causes no jump.
+  function kernSplit(sp) {
+    var sr = sp.nextElementSibling;
+    if (!sr || !sr.classList.contains('sr') || !sp.querySelector('.ch')) return;
+    var words = $$('.w', sp);
+    var ghost = document.createElement('span');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
+    ghost.textContent = sr.textContent;
+    sp.parentNode.appendChild(ghost);
+    var node = ghost.firstChild, offset = 0, range = document.createRange();
+    words.forEach(function (w) {
+      var chs = $$('.ch', w);
+      chs.forEach(function (c) { c.style.marginLeft = ''; });
+      var x0 = null, prev = 0;
+      chs.forEach(function (c, k) {
+        range.setStart(node, offset + k); range.setEnd(node, offset + k + 1);
+        var plain = range.getBoundingClientRect().left;
+        var boxed = c.getBoundingClientRect().left;
+        if (k === 0) { x0 = [plain, boxed]; return; }
+        var shift = (plain - x0[0]) - (boxed - x0[1]);
+        var step = shift - prev;
+        if (Math.abs(step) > 0.2) c.style.marginLeft = step.toFixed(2) + 'px';
+        prev = shift;
+      });
+      offset += chs.length + 1; // the following space
+    });
+    ghost.remove();
+  }
+  function kernAll() { $$('[data-split-in]:not(.is-done) .split').forEach(kernSplit); }
+  kernAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(kernAll);
+  window.addEventListener('resize', kernAll);
   function finishSplit(el) {
     var n = el.querySelectorAll('.ch').length;
     setTimeout(function () { el.classList.add('is-done'); unsplit(el); }, 1150 + n * 35);
