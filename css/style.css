@@ -67,18 +67,19 @@ body::after {
   position: fixed; inset: 0 0 auto; z-index: 40; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 var(--gutter);
-  mix-blend-mode: difference; color: #fff;
   transition: transform 0.6s var(--ease);
 }
+.nav { color: var(--ink); transition: color 0.9s var(--ease); }
 .site-header.is-hidden { transform: translateY(-100%); }
 .brand { display: inline-flex; }
 /* YO monogram: outlined circle that fills on hover (the header blends with the page, so it inverts cleanly) */
 .mono {
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  border: 1.5px solid currentColor; font: 700 0.95rem/1 var(--sans); letter-spacing: -0.02em;
-  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.5s var(--ease);
+  background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink);
+  font: 700 0.95rem/1 var(--sans); letter-spacing: -0.02em;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.5s var(--ease);
 }
-.brand:hover .mono, .brand:focus-visible .mono { background: #fff; border-color: #fff; color: #0e0d0c; transform: rotate(-8deg); }
+.brand:hover .mono, .brand:focus-visible .mono { background: var(--accent); border-color: var(--accent); color: #0e0d0c; transform: rotate(-8deg); }
 @media (max-width: 560px) { .mono { width: 40px; height: 40px; font-size: 0.85rem; } }
 .nav { display: flex; gap: clamp(16px, 3vw, 36px); }
 .nav a { position: relative; font: 500 0.95rem/1 var(--sans); padding: 6px 0; overflow: hidden; }
