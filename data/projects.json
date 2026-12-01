@@ -593,19 +593,10 @@
     ],
     "images": [
       {
-        "src": "images/castle-bridge-media/01.jpg",
+        "src": "images/castle-bridge-media/homepage.jpg",
         "w": 1920,
-        "h": 1200
-      },
-      {
-        "src": "images/castle-bridge-media/02.jpg",
-        "w": 1920,
-        "h": 1200
-      },
-      {
-        "src": "images/castle-bridge-media/03.jpg",
-        "w": 1170,
-        "h": 1992
+        "h": 5395,
+        "full": true
       }
     ]
   },
@@ -657,19 +648,10 @@
     ],
     "images": [
       {
-        "src": "images/asian-descent/01.jpg",
+        "src": "images/asian-descent/homepage.jpg",
         "w": 1920,
-        "h": 1200
-      },
-      {
-        "src": "images/asian-descent/02.jpg",
-        "w": 1920,
-        "h": 1200
-      },
-      {
-        "src": "images/asian-descent/03.jpg",
-        "w": 1170,
-        "h": 1989
+        "h": 5680,
+        "full": true
       }
     ]
   },

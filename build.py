@@ -244,7 +244,8 @@ def build_projects():
             else:
                 n += 1
                 vt = f'work-{p["slug"]}' if item['src'] == p['feature']['src'] else ''
-                blocks.append(f'<figure class="shot" data-wipe style="--w:{item["w"]}px"><button type="button" class="zoom" '
+                full = ' shot-full' if item.get('full') else ''
+                blocks.append(f'<figure class="shot{full}" data-wipe style="--w:{item["w"]}px"><button type="button" class="zoom" '
                               f'aria-label="Enlarge image {n}">{img(item, p["title"], lazy=n > 1, vt=vt)}</button></figure>')
         desc = ''.join(f'<p>{e(d)}</p>' for d in p['description'])
         links = ''.join(f'<a class="pill" href="{e(u)}" target="_blank" rel="noopener">'

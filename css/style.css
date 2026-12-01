@@ -272,6 +272,10 @@ main .pill:hover::before { background: var(--ink); }
 .shot { width: 100%; max-width: min(1400px, var(--w, 1400px)); margin-inline: auto !important; display: flex; justify-content: center; }
 .shot .zoom { width: auto; max-width: 100%; }
 .shot .zoom img { width: auto; max-width: 100%; height: auto; max-height: var(--fit-h); }
+/* Full-length website screenshots: column width, scroll through them like the real page */
+.shot-full { max-width: min(1200px, var(--w, 1200px)); }
+.shot-full .zoom { width: 100%; }
+.shot-full .zoom img { width: 100%; max-height: none; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
 .gallery { display: flex; flex-direction: column; gap: clamp(10px, 1.4vw, 20px); }
 .gallery-row { display: flex; gap: clamp(10px, 1.4vw, 20px); width: 100%; margin-inline: auto; max-width: calc(min(var(--fit-h), var(--maxh, 9999px)) * var(--ar, 99) + (var(--n, 1) - 1) * 20px); }
 .gallery-row figure { min-width: 0; }
