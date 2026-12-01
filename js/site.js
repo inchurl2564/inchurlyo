@@ -74,6 +74,15 @@
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
     revealEls.forEach(function (el) { io.observe(el); });
+    // Anything already on the first screen at load reveals right away (not only once 10% up from the bottom).
+    requestAnimationFrame(function () {
+      var vh = window.innerHeight;
+      revealEls.forEach(function (el) {
+        if (el.classList.contains('is-in') || el.hasAttribute('data-split-in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < vh - 8 && r.bottom > 0) { el.classList.add('is-in'); io.unobserve(el); }
+      });
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-in', 'is-done'); unsplit(el); });
   }

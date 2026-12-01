@@ -533,6 +533,8 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
 
 /* Books: keep the text under the heading, and bring the first book up close beneath it */
 .books-page .books-hero { padding-bottom: clamp(16px, 2vw, 28px); }
+.books-page .books-philosophy { max-width: 54ch; }
+.books-page .books-philosophy p { font-size: clamp(1.1rem, 1.55vw, 1.45rem); }
 .books-page .book:first-child { padding-top: clamp(20px, 2.5vw, 40px); }
 
 /* ---------- Reduced motion ---------- */
