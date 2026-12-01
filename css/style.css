@@ -118,12 +118,12 @@ html:not(.js) .rotator span:first-child { transform: none; }
 @media (max-width: 760px) { .scroll-cue { display: none; } }
 
 /* ---------- Marquee ---------- */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 22px 0; user-select: none; }
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 14px 0; user-select: none; }
+.marquee-track { display: flex; width: max-content; animation: marquee 18s linear infinite; }
 .marquee.is-js .marquee-track { animation: none; will-change: transform; }
 .marquee-track > div { display: flex; align-items: center; }
-.marquee span { font: 350 clamp(1.6rem, 3.4vw, 3rem)/1.15 var(--serif); font-style: italic; letter-spacing: -0.02em; padding: 0 0.6em; white-space: nowrap; }
-.marquee i { font-style: normal; color: var(--accent); font-size: 1.3rem; }
+.marquee span { font: 350 clamp(1.05rem, 1.8vw, 1.6rem)/1.15 var(--serif); font-style: italic; letter-spacing: -0.02em; padding: 0 0.6em; white-space: nowrap; }
+.marquee i { font-style: normal; color: var(--accent); font-size: 0.9rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Section heads ---------- */
@@ -332,8 +332,8 @@ main .pill:hover::before { background: var(--ink); }
 .extra h3 { margin: 0 0 18px; font: 500 1.4rem/1.15 var(--sans); letter-spacing: -0.02em; }
 .awards { padding: 0 0 clamp(60px, 8vw, 120px); }
 .awards .eyebrow { padding: 0 var(--gutter); }
-.marquee-big span { font-size: clamp(2.2rem, 5vw, 4.4rem); }
-.marquee-big .marquee-track { animation-duration: 60s; }
+.marquee-big span { font-size: clamp(1.2rem, 2.4vw, 2.1rem); }
+.marquee-big .marquee-track { animation-duration: 24s; }
 
 .contact-email { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; margin: 48px 0 0; font: 500 clamp(1.6rem, 4vw, 3.4rem)/1.1 var(--sans); letter-spacing: -0.03em; }
 .contact-email a { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; }

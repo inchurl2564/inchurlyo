@@ -158,7 +158,7 @@
     marquees.forEach(function (m) {
       if (!m.half) m.half = m.track.scrollWidth / 2;
       if (Math.abs(vel) > 0.5) m.dir = vel > 0 ? -1 : 1;
-      m.x += m.dir * (0.6 + Math.min(Math.abs(vel) * 0.35, 18));
+      m.x += m.dir * (1.5 + Math.min(Math.abs(vel) * 0.35, 18));
       if (m.x <= -m.half) m.x += m.half;
       if (m.x > 0) m.x -= m.half;
       m.track.style.transform = 'translate3d(' + m.x.toFixed(1) + 'px,0,0)';

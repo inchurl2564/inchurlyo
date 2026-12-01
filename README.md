@@ -6,9 +6,9 @@ There's no framework and no build step on the host: the generated HTML is commit
 ## Editing
 - Projects (title, category, description, images, links): `data/projects.json`. Order in the file = order on the home page.
 - Name, About page, social links and contact email: `data/site.json` (set `"email"` to show it on the Contact page).
-  It also holds the home-page copy: `kicker`, `rotate` (the rotating words), `hero_suffix`, `disciplines` (scrolling ticker),
+  It also holds the home-page copy: `kicker`, `hero_verb`, `rotate` (the rotating words), `hero_suffix`, `disciplines` (scrolling ticker),
   `stats` (animated numbers) and `contact_lede`.
-- The first 8 projects in `data/projects.json` appear in the swipeable "Selected work" reel (`FEATURED` in `build.py`).
+- The auto-scrolling "Selected work" strip above the name shows the projects listed (by slug) in `featured` in `data/site.json`.
 - Layout: `build.py`, `css/style.css`, `js/site.js`.
 - Images live in `images/<project-slug>/` (up to 1920px wide) and `images/covers/` (home page thumbnails).
 

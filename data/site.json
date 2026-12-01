@@ -193,8 +193,17 @@
       "label": "titles art-directed at DreamLarge"
     }
   ],
-  "kicker": "Creative director & designer",
-  "hero_suffix": "for print, screen & everything between.",
+  "kicker": "Art director, writer & designer",
+  "hero_suffix": "for print, screen & everything in between.",
   "contact_lede": "Editorial design, covers, branding or a whole publication — tell me what you’re making.",
-  "url": "https://inchurlyo.com"
+  "url": "https://inchurlyo.com",
+  "hero_verb": "Creating",
+  "featured": [
+    "sarasota-magazine",
+    "book-covers",
+    "print-advertisements",
+    "amigos",
+    "hygeia-house-website",
+    "hear-there-everywhere"
+  ]
 }

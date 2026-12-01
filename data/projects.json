@@ -378,29 +378,6 @@
     ]
   },
   {
-    "slug": "illustration-1",
-    "title": "The Live Music Capitol of the World",
-    "category": "Illustration",
-    "cover": "images/covers/illustration-1.jpg",
-    "feature": {
-      "src": "images/illustration-1/01.jpg",
-      "w": 1920,
-      "h": 2806
-    },
-    "description": [
-      "\"The Live Music Capitol of the World.\"",
-      "Poster design. Austin, Texas."
-    ],
-    "links": [],
-    "images": [
-      {
-        "src": "images/illustration-1/01.jpg",
-        "w": 1920,
-        "h": 2806
-      }
-    ]
-  },
-  {
     "slug": "perx-brochure",
     "title": "Perx Brochure",
     "category": "Brochure Design",
@@ -424,30 +401,6 @@
         "src": "images/perx-brochure/02.jpg",
         "w": 1920,
         "h": 2622
-      }
-    ]
-  },
-  {
-    "slug": "blog",
-    "title": "Belly Yellow Blog Design",
-    "category": "Blog",
-    "cover": "images/covers/blog.jpg",
-    "feature": {
-      "src": "images/blog/01.jpg",
-      "w": 1726,
-      "h": 1341
-    },
-    "description": [
-      "Belly Yellow is a blog that celebrates diversity in American entertainment and culture, showcasing positive minority examples to further the national discussion of race and equality by specifically shining a spotlight on the soon-to-be most influential and powerful segment of them all: Asian-Americans."
-    ],
-    "links": [
-      "http://bellyyellow.com"
-    ],
-    "images": [
-      {
-        "src": "images/blog/01.jpg",
-        "w": 1726,
-        "h": 1341
       }
     ]
   },
@@ -619,6 +572,104 @@
             "h": 1060
           }
         ]
+      }
+    ]
+  },
+  {
+    "slug": "castle-bridge-media",
+    "title": "Castle Bridge Media",
+    "category": "Website Design",
+    "cover": "images/covers/castle-bridge-media.jpg",
+    "feature": {
+      "src": "images/castle-bridge-media/01.jpg",
+      "w": 1920,
+      "h": 1200
+    },
+    "description": [
+      "Castle Bridge Media connects stories, data and the people who love them."
+    ],
+    "links": [
+      "https://www.castlebridgemedia.com/"
+    ],
+    "images": [
+      {
+        "src": "images/castle-bridge-media/01.jpg",
+        "w": 1920,
+        "h": 1200
+      },
+      {
+        "src": "images/castle-bridge-media/02.jpg",
+        "w": 1920,
+        "h": 1200
+      },
+      {
+        "src": "images/castle-bridge-media/03.jpg",
+        "w": 1170,
+        "h": 1992
+      }
+    ]
+  },
+  {
+    "slug": "the-rallyback",
+    "title": "The Rallyback",
+    "category": "Website Design",
+    "cover": "images/covers/the-rallyback.jpg",
+    "feature": {
+      "src": "images/the-rallyback/01.jpg",
+      "w": 1920,
+      "h": 1200
+    },
+    "description": [
+      "The Rallyback, the comeback report: what everyone's suddenly rewatching, relistening and rereading, and why. Old films, songs, games and books back in the spotlight, updated daily."
+    ],
+    "links": [
+      "https://therallyback.com/"
+    ],
+    "images": [
+      {
+        "src": "images/the-rallyback/01.jpg",
+        "w": 1920,
+        "h": 1200
+      },
+      {
+        "src": "images/the-rallyback/03.jpg",
+        "w": 1170,
+        "h": 1992
+      }
+    ]
+  },
+  {
+    "slug": "asian-descent",
+    "title": "Asian Descent",
+    "category": "Website Design",
+    "cover": "images/covers/asian-descent.jpg",
+    "feature": {
+      "src": "images/asian-descent/01.jpg",
+      "w": 1920,
+      "h": 1200
+    },
+    "description": [
+      "Website design, editorial direction and writing.",
+      "Asian Descent is a Seattle, WA-based digital platform that amplifies the voices, stories, and cultural impact of AAPI communities across the United States. We celebrate our descent—our roots, identities, and lineages—while making space for dissent: bold perspectives that challenge, reimagine, and disrupt the status quo. Through storytelling, critique, and celebration, we stand at the intersection of culture and social revolution."
+    ],
+    "links": [
+      "https://www.asiandescent.com/"
+    ],
+    "images": [
+      {
+        "src": "images/asian-descent/01.jpg",
+        "w": 1920,
+        "h": 1200
+      },
+      {
+        "src": "images/asian-descent/02.jpg",
+        "w": 1920,
+        "h": 1200
+      },
+      {
+        "src": "images/asian-descent/03.jpg",
+        "w": 1170,
+        "h": 1989
       }
     ]
   },
@@ -818,6 +869,66 @@
         "src": "images/illustration-2/01.jpg",
         "w": 1920,
         "h": 2880
+      },
+      {
+        "src": "images/illustration-2/live-music-capitol.jpg",
+        "w": 1920,
+        "h": 2806
+      },
+      {
+        "src": "images/illustration-2/02.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/03.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/04.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/05.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/06.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/07.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/08.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/09.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/10.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/11.jpg",
+        "w": 864,
+        "h": 1080
+      },
+      {
+        "src": "images/illustration-2/12.jpg",
+        "w": 864,
+        "h": 1080
       }
     ]
   },

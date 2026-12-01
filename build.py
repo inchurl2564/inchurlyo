@@ -15,7 +15,6 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
 PROJECTS = json.load(open(os.path.join(ROOT, 'data/projects.json'), encoding='utf-8'))
-FEATURED = 8  # first N projects appear in the swipeable reel on the home page
 e = html.escape
 
 
@@ -159,7 +158,8 @@ def build_home():
                 f'decoding="async" style="--h:{f["h"]}px;{vt}">'
                 f'<span class="reel-meta"><span class="reel-title">{e(p["title"])}</span>'
                 f'<span class="reel-cat">{e(p["category"])}</span></span></a>')
-    featured = PROJECTS[:FEATURED]
+    by_slug = {p['slug']: p for p in PROJECTS}
+    featured = [by_slug[s] for s in SITE['featured']]  # the Selected work strip, in this order
     # The set appears twice so the strip can loop seamlessly; the copy is hidden from screen readers.
     reel = [card(p) for p in featured] + [card(p, clone=True) for p in featured]
 
@@ -196,7 +196,7 @@ def build_home():
   <div class="hero-inner">
     <p class="hero-kicker" data-reveal><span class="dot"></span>{e(SITE["kicker"])}</p>
     <h1 class="hero-name" data-split-in>{split(SITE['name'])}</h1>
-    <p class="hero-line" data-reveal>Designing <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}</p>
+    <p class="hero-line" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}</p>
   </div>
   <a class="scroll-cue" href="#work"><span>Scroll</span></a>
 </section>
@@ -343,7 +343,8 @@ def build_contact():
 
 
 def build_extras():
-    write('_redirects', '/portfolio / 301\n')
+    write('_redirects', '/portfolio / 301\n/blog / 301\n/blog/ / 301\n'
+                       '/illustration-1 /illustration-2/ 301\n/illustration-1/ /illustration-2/ 301\n')
     write('404.html', page('Not found', '<section class="page-hero"><p class="eyebrow">404</p>'
                                        f'<h1 class="page-title" data-split-in>{split("Lost?")}</h1>'
                                        '<p class="lede">That page isn’t here.</p>'
