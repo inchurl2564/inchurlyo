@@ -208,8 +208,10 @@ def build_projects():
         blocks, n = [], 0
         for item in p['images']:
             if 'grid' in item:
-                figs = []
+                figs, ars, hs = [], [], []
                 for g in item['grid']:
+                    ars.append(g['w'] / g['h'])
+                    hs.append(g['h'])
                     n += 1
                     vt = f'work-{p["slug"]}' if g['src'] == p['feature']['src'] else ''
                     figs.append(f'<figure style="flex:{g["w"] / g["h"]:.4f}" data-wipe><button type="button" class="zoom" '
@@ -219,7 +221,8 @@ def build_projects():
                 rows, k = '', 0
                 for r in range(nrows):
                     s = base + (1 if r < extra else 0)
-                    rows += '<div class="gallery-row">' + ''.join(figs[k:k + s]) + '</div>'
+                    rows += (f'<div class="gallery-row" style="--ar:{sum(ars[k:k + s]):.4f};--n:{s};--maxh:{min(hs[k:k + s])}px">'
+                             + ''.join(figs[k:k + s]) + '</div>')
                     k += s
                 blocks.append(f'<div class="gallery">{rows}</div>')
             else:
@@ -233,6 +236,7 @@ def build_projects():
                         for u in p['links'])
         body = f'''<article class="project">
   <header class="project-head">
+    <a class="back" href="/#work"><span class="arrow" aria-hidden="true">←</span> Back to Index</a>
     <div class="project-meta" data-reveal>
       <span class="num">{i + 1:02d} / {total:02d}</span>
       <span>{e(p["category"])}</span>

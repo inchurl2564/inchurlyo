@@ -236,7 +236,7 @@
   },
   {
     "slug": "amigos",
-    "title": "Amigos",
+    "title": "Amigos Internacionales SXSW Showcase",
     "category": "Poster Design",
     "cover": "images/covers/amigos.jpg",
     "feature": {
@@ -437,7 +437,7 @@
   },
   {
     "slug": "blog",
-    "title": "Belly Yellow",
+    "title": "Belly Yellow Blog Design",
     "category": "Blog",
     "cover": "images/covers/blog.jpg",
     "feature": {
@@ -461,7 +461,7 @@
   },
   {
     "slug": "illustration",
-    "title": "Instant",
+    "title": "Instant Album Cover",
     "category": "Illustration",
     "cover": "images/covers/illustration.jpg",
     "feature": {
@@ -702,7 +702,7 @@
   },
   {
     "slug": "dmi-showcase",
-    "title": "DMI Showcase",
+    "title": "DMI SXSW Showcase",
     "category": "Poster Design",
     "cover": "images/covers/dmi-showcase.jpg",
     "feature": {
@@ -751,7 +751,7 @@
   },
   {
     "slug": "harris-indie",
-    "title": "Harris Indie",
+    "title": "Harris Indie SXSW Showcase",
     "category": "Poster Design",
     "cover": "images/covers/harris-indie.jpg",
     "feature": {
