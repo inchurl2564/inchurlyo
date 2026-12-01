@@ -380,6 +380,7 @@ main .pill:hover::before { background: var(--ink); }
 
 /* ---------- Home: same skeleton as the other pages ---------- */
 .home-hero .lede { max-width: 40ch; }
+.home-hero .page-title { letter-spacing: -0.01em; }
 .strip { --card-h: clamp(150px, 24svh, 260px); padding: 0 0 clamp(60px, 8vw, 110px); }
 .chapter { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px; padding: clamp(60px, 8vw, 120px) var(--gutter); border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .chapter { grid-template-columns: 1fr; } }
