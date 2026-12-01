@@ -375,9 +375,20 @@ def book_cover(b, lazy=True):
     return img({'src': b['cover'], 'w': w, 'h': h}, f'{b["title"]} cover', lazy=lazy)
 
 
+def book_covers(b, lazy=True):
+    """One cover, or a fanned stack of three for a series."""
+    if not b.get('covers'):
+        return book_cover(b, lazy)
+    out = []
+    for k, c in enumerate(b['covers']):
+        w, h = size(c)
+        out.append(img({'src': c, 'w': w, 'h': h}, f'{b["title"]} cover {k + 1}', lazy=lazy, cls=f'fan-{k + 1}'))
+    return f'<span class="fan">{"".join(out)}</span>'
+
+
 def books_band():
     covers = ''.join(f'<a class="band-book" href="/books/#{b["slug"]}" style="--d:{i * 0.1}s" data-reveal>'
-                     f'{book_cover(b)}<span>{e(b["title"])}</span></a>' for i, b in enumerate(BOOKS['books']))
+                     f'{book_cover(b)}<span>{e(b["title"])}</span></a>' for i, b in enumerate([x for x in BOOKS['books'] if not x.get('covers')]))
     return f'''<section class="chapter books-band" aria-labelledby="books-band-h">
   <h2 id="books-band-h" class="sticky-label" data-split-in>{split("Books")}</h2>
   <div class="chapter-body">
@@ -400,7 +411,7 @@ def build_books():
         related = (f'<a class="book-related" href="{e(b["related"]["href"])}">{e(b["related"]["text"])} <span class="arrow">→</span></a>'
                    if b.get('related') else '')
         blocks.append(f'''<article class="book" id="{b["slug"]}" aria-labelledby="{b["slug"]}-h">
-  <div class="book-cover" data-reveal>{book_cover(b, lazy=i > 0)}</div>
+  <div class="book-cover{" is-series" if b.get("covers") else ""}" data-reveal>{book_covers(b, lazy=i > 0)}</div>
   <div class="book-text">
     <p class="eyebrow" data-reveal>{e(b["genre"])}</p>
     <h2 id="{b["slug"]}-h" class="book-title" data-split-in>{split(b["title"])}</h2>
@@ -412,7 +423,7 @@ def build_books():
       <a class="pill" href="{e(L["bookshop"])}" target="_blank" rel="noopener">Bookshop.org <span class="arrow">↗</span></a>
     </div>
     <p class="book-more" data-reveal>
-      <a href="{e(L["sample"])}" target="_blank" rel="noopener">Read a sample ↗</a>
+      {f'<a href="{e(L["sample"])}" target="_blank" rel="noopener">Read a sample ↗</a>' if L.get("sample") else ''}
       <a href="{e(L["more"])}" target="_blank" rel="noopener">More at Castle Bridge Media ↗</a>
     </p>
     {related}

@@ -659,9 +659,9 @@
     "category": "Poster Design",
     "cover": "images/covers/dmi-showcase.jpg",
     "feature": {
-      "src": "images/dmi-showcase/amigos-01.jpg",
-      "w": 1584,
-      "h": 2376
+      "src": "images/dmi-showcase/hear-there-everywhere-01.jpg",
+      "w": 936,
+      "h": 1368
     },
     "description": [
       "Dart Music International (DMI) is a cultural 501(c)3 nonprofit organization that introduces the modern world to people in the USA through today's music.",
@@ -771,7 +771,7 @@
   },
   {
     "slug": "illustration-2",
-    "title": "Illustration",
+    "title": "Illustrative Work",
     "category": "Illustration",
     "cover": "images/covers/illustration-2.jpg",
     "feature": {
