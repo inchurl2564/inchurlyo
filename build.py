@@ -81,7 +81,7 @@ def split(text):
 
 
 def marquee(items, cls=''):
-    row = ''.join(f'<span>{e(t)}</span><i aria-hidden="true">✳</i>' for t in items)
+    row = ''.join(f'<span>{e(t)}</span><i aria-hidden="true"></i>' for t in items)
     return (f'<div class="marquee {cls}" aria-label="{e(", ".join(items))}"><div class="marquee-track" aria-hidden="true">'
             f'<div>{row}</div><div>{row}</div></div></div>')
 
@@ -191,7 +191,7 @@ def build_home():
     body = f'''<section class="page-hero home-hero">
   <p class="eyebrow" data-reveal>{e(SITE["kicker"])}</p>
   <h1 class="page-title" data-split-in>{split(SITE['name'])}</h1>
-  <p class="lede" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}<br>{e(SITE["hero_suffix_2"])}</p>
+  <p class="lede" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span><br class="m-br"> {e(SITE["hero_suffix"])}<br>{e(SITE["hero_suffix_2"].rsplit(" ", 1)[0])}<br class="m-br"> {e(SITE["hero_suffix_2"].rsplit(" ", 1)[1])}</p>
 </section>
 <section class="strip" aria-label="Selected work" data-reveal>
   <p class="eyebrow strip-label">Selected work</p>

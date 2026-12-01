@@ -72,13 +72,18 @@
     "category": "Book Covers",
     "cover": "images/covers/book-covers.jpg",
     "feature": {
-      "src": "images/book-covers/01.jpg",
-      "w": 1656,
-      "h": 2560
+      "src": "images/book-covers/kudzu.jpg",
+      "w": 776,
+      "h": 1200
     },
     "description": [],
     "links": [],
     "images": [
+      {
+        "src": "images/book-covers/kudzu.jpg",
+        "w": 776,
+        "h": 1200
+      },
       {
         "src": "images/book-covers/01.jpg",
         "w": 1656,

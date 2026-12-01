@@ -133,7 +133,7 @@ html:not(.js) .rotator span:first-child { transform: none; }
 .marquee.is-js .marquee-track { animation: none; will-change: transform; }
 .marquee-track > div { display: flex; align-items: center; }
 .marquee span { font: 350 clamp(1.05rem, 1.8vw, 1.6rem)/1.15 var(--serif); font-style: italic; letter-spacing: -0.02em; padding: 0 0.6em; white-space: nowrap; }
-.marquee i { font-style: normal; color: var(--accent); font-size: 0.9rem; }
+.marquee i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Section heads ---------- */
@@ -406,6 +406,12 @@ main .pill:hover::before { background: var(--ink); }
 .chapter.about-band .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: clamp(40px, 6vw, 72px) 0; max-width: 760px; }
 .chapter.about-band .stat-num { font-size: clamp(2.6rem, 5vw, 4.6rem); }
 .chapter.books-band h2 { font: 600 clamp(2rem, 4.5vw, 4rem)/0.95 var(--sans); letter-spacing: -0.05em; }
+
+/* Phones: opening line breaks after the rotating word and before "between." */
+.m-br { display: none; }
+@media (max-width: 560px) { .m-br { display: inline; } }
+/* Phones: home Books covers line up along the top even when a title wraps */
+@media (max-width: 640px) { .chapter .band-covers { align-items: start; } }
 
 /* ---------- Books ---------- */
 .pill-solid { background: var(--accent); border-color: var(--accent); color: #0e0d0c; }
