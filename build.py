@@ -191,7 +191,7 @@ def build_home():
     body = f'''<section class="page-hero home-hero">
   <p class="eyebrow" data-reveal>{e(SITE["kicker"])}</p>
   <h1 class="page-title" data-split-in>{split(SITE['name'])}</h1>
-  <p class="lede" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}</p>
+  <p class="lede" data-reveal>{e(SITE["hero_verb"])} <span class="rotator" aria-live="off">{rotate}</span> {e(SITE["hero_suffix"])}<br>{e(SITE["hero_suffix_2"])}</p>
 </section>
 <section class="strip" aria-label="Selected work" data-reveal>
   <p class="eyebrow strip-label">Selected work</p>
@@ -200,7 +200,7 @@ def build_home():
   </div>
 </section>
 <section class="chapter index-section" id="work" aria-labelledby="index-h">
-  <h2 id="index-h" class="sticky-label" data-split-in>{split("Index")}</h2>
+  <h2 id="index-h" class="sticky-label" data-split-in>{split("Work")}</h2>
   <div class="chapter-body">
     <div class="filters" role="group" aria-label="Filter by category">{chips}</div>
     <ol class="index">{rows}</ol>
@@ -254,7 +254,7 @@ def build_projects():
                         for u in p['links'])
         body = f'''<article class="project">
   <header class="project-head">
-    <a class="back" href="/#work"><span class="arrow" aria-hidden="true">←</span> Back to Index</a>
+    <a class="back" href="/#work"><span class="arrow" aria-hidden="true">←</span> Back to Work</a>
     <div class="project-meta" data-reveal>
       <span class="num">{i + 1:02d} / {total:02d}</span>
       <span>{e(p["category"])}</span>

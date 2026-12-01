@@ -10,10 +10,6 @@
     {
       "label": "Facebook",
       "url": "https://www.facebook.com/inchurl.yo"
-    },
-    {
-      "label": "X / Twitter",
-      "url": "https://twitter.com/inchurlyo"
     }
   ],
   "email": null,
@@ -194,7 +190,7 @@
     }
   ],
   "kicker": "Art director, writer & designer",
-  "hero_suffix": "for print, screen & everything in between.",
+  "hero_suffix": "for print, screen",
   "contact_lede": "Editorial design, covers, branding or a whole publication — tell me what you’re making.",
   "url": "https://inchurlyo.com",
   "hero_verb": "Creating",
@@ -205,5 +201,6 @@
     "amigos",
     "hygeia-house-website",
     "hear-there-everywhere"
-  ]
+  ],
+  "hero_suffix_2": "& everything in between."
 }
