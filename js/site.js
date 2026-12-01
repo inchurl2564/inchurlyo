@@ -43,6 +43,9 @@
       el.classList.add('is-in');
       if (el.hasAttribute('data-split-in')) finishSplit(el);
     });
+    // The Selected work strip belongs to the opening screen too: show it on load, just after the name.
+    var strip = document.querySelector('.strip[data-reveal]');
+    if (strip) { strip.style.setProperty('--d', '0.45s'); strip.classList.add('is-in'); }
   });
   // Stagger the index rows as they arrive.
   $$('.index-row').forEach(function (r, i) { r.style.setProperty('--d', (i % 6) * 0.06 + 's'); });
