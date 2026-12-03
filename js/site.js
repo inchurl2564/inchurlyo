@@ -409,7 +409,8 @@
       return '<img src="' + pg.src + '"' + alt + ' draggable="false" class="' + (pg.half ? 'half-' + pg.half : 'whole') + '">';
     }
     function build() {
-      var wide = flip.clientWidth >= 640 && hasSpreads;
+      var land = window.innerWidth > window.innerHeight;
+      var wide = hasSpreads && (flip.clientWidth >= 640 || (land && flip.clientWidth >= 420));
       mode = wide ? 'spread' : 'single';
       var keep = openings.length && openings[idx] ? openings[idx].i : 0;
       openings = [];
@@ -551,20 +552,25 @@
     stage.addEventListener('pointercancel', release);
 
     build();
-    var lastW = flip.clientWidth, relayT;
+    var lastW = flip.clientWidth, lastLand = window.innerWidth > window.innerHeight, relayT;
     var relayout = function () {
       if (busy) { relayT = setTimeout(relayout, 250); return; }
-      if (Math.abs(flip.clientWidth - lastW) < 2) return; // ignore toolbar show/hide while scrolling
-      lastW = flip.clientWidth; build();
+      var land = window.innerWidth > window.innerHeight;
+      if (Math.abs(flip.clientWidth - lastW) < 2 && land === lastLand) return; // ignore toolbar show/hide while scrolling
+      lastW = flip.clientWidth; lastLand = land; build();
     };
     var queue = function () {
       clearTimeout(relayT); relayout();
       // phones can report the new size a moment after the rotate event
-      setTimeout(relayout, 300); setTimeout(relayout, 800);
+      setTimeout(relayout, 300); setTimeout(relayout, 800); setTimeout(relayout, 1600);
     };
     window.addEventListener('resize', queue);
     window.addEventListener('orientationchange', queue);
-    if (window.screen && screen.orientation) screen.orientation.addEventListener('change', queue);
+    if (window.visualViewport) visualViewport.addEventListener('resize', queue);
+    try { window.matchMedia('(orientation: landscape)').addEventListener('change', queue); } catch (err) {}
+    // belt and braces for iOS: re-check whenever the reader scrolls or touches the book
+    window.addEventListener('scroll', relayout, { passive: true });
+    stage.addEventListener('touchstart', relayout, { passive: true });
   });
 
   /* ---------- Cover slideshows ---------- */
