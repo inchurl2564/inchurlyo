@@ -545,6 +545,111 @@
     });
   });
 
+  /* ---------- Cover slideshows ---------- */
+  // One cover at a time, centred, with neighbours peeking in. Auto-advances while on screen (not with
+  // reduced motion), pauses on hover, focus or touch. Swipe/drag, arrows, buttons, or the thumbnail grid.
+  $$('.show').forEach(function (show) {
+    var stage = show.querySelector('.show-stage'), track = show.querySelector('.show-track');
+    var slides = $$('.show-slide', track), thumbs = $$('.show-thumb', show);
+    var total = slides.length;
+    if (total < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'show-bar';
+    bar.innerHTML = '<button type="button" class="flip-btn show-prev" aria-label="Previous cover">←</button>' +
+      '<span class="show-count" aria-live="polite"></span>' +
+      '<button type="button" class="flip-btn show-next" aria-label="Next cover">→</button>';
+    stage.insertAdjacentElement('afterend', bar);
+    var countEl = bar.querySelector('.show-count');
+    stage.setAttribute('tabindex', '0');
+    stage.setAttribute('role', 'region');
+    stage.setAttribute('aria-roledescription', 'carousel');
+    stage.setAttribute('aria-label', 'Covers');
+    show.classList.add('is-ready');
+    var idx = 0, offset = 0;
+
+    var layout = function (extra) {
+      var s = slides[idx];
+      offset = stage.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
+      track.style.transform = 'translate3d(' + (offset + (extra || 0)).toFixed(1) + 'px,0,0)';
+    };
+    var go = function (i) {
+      idx = (i + total) % total;
+      slides.forEach(function (s, k) {
+        var on = k === idx;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', String(!on));
+        var z = s.querySelector('.zoom'); if (z) z.tabIndex = on ? 0 : -1;
+      });
+      thumbs.forEach(function (t, k) { t.setAttribute('aria-current', String(k === idx)); });
+      countEl.textContent = (idx + 1) + ' / ' + total;
+      layout();
+    };
+
+    // Autoplay
+    var hover = false, focusIn = false, holdUntil = 0, inView = false;
+    var hold = function () { holdUntil = performance.now() + 8000; };
+    if (!reduce) setInterval(function () {
+      if (inView && !hover && !focusIn && !document.hidden && performance.now() > holdUntil) go(idx + 1);
+    }, 4000);
+    if (hasIO) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.5 }).observe(stage);
+    show.addEventListener('mouseenter', function () { hover = true; });
+    show.addEventListener('mouseleave', function () { hover = false; });
+    show.addEventListener('focusin', function () { focusIn = true; });
+    show.addEventListener('focusout', function () { focusIn = false; });
+
+    bar.querySelector('.show-prev').addEventListener('click', function () { hold(); go(idx - 1); });
+    bar.querySelector('.show-next').addEventListener('click', function () { hold(); go(idx + 1); });
+    stage.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); hold(); go(idx + 1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); hold(); go(idx - 1); }
+    });
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        hold(); go(parseInt(t.dataset.i, 10));
+        var r = stage.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) window.scrollTo({ top: r.top + window.scrollY - 90, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+
+    // Swipe / drag; a click on a neighbour brings it to the centre instead of opening the viewer.
+    var down = null, moved = 0;
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 || body.classList.contains('loupe-on')) return;
+      down = { x: ev.clientX, y: ev.clientY, id: ev.pointerId, drag: false }; moved = 0; hold();
+    });
+    stage.addEventListener('pointermove', function (ev) {
+      if (!down || ev.pointerId !== down.id) return;
+      if (body.classList.contains('loupe-on')) { down = null; layout(); return; }
+      var dx = ev.clientX - down.x, dy = ev.clientY - down.y;
+      if (!down.drag) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        down.drag = true; track.classList.add('is-dragging');
+        try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
+      }
+      moved = Math.abs(dx);
+      layout(dx);
+    });
+    var up = function (ev) {
+      if (!down) return;
+      var d = down; down = null;
+      track.classList.remove('is-dragging');
+      if (!d.drag) return;
+      var dx = ev.clientX - d.x;
+      if (dx < -50) go(idx + 1); else if (dx > 50) go(idx - 1); else layout();
+    };
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', function () { down = null; track.classList.remove('is-dragging'); layout(); });
+    track.addEventListener('click', function (ev) {
+      if (moved > 6) { ev.preventDefault(); ev.stopPropagation(); moved = 0; return; }
+      var s = ev.target.closest('.show-slide');
+      if (s && !s.classList.contains('is-active')) { ev.preventDefault(); ev.stopPropagation(); hold(); go(slides.indexOf(s)); }
+    }, true);
+
+    window.addEventListener('resize', function () { layout(); });
+    $$('img', track).forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { layout(); }); });
+    go(0);
+  });
+
   /* ---------- Before/after sliders ---------- */
   $$('.ba').forEach(function (ba) {
     var stage = ba.querySelector('.ba-stage'), handle = ba.querySelector('.ba-handle');
@@ -604,7 +709,7 @@
 
   /* ---------- Detail zoom: a magnifying lens over project images ---------- */
   (function () {
-    var targets = '.project-media .shot img, .project-media .fp img';
+    var targets = '.project-media .shot img, .project-media .fp img, .project-media .show-slide.is-active img, .project-media .show:not(.is-ready) .show-slide img';
     var lens = document.createElement('div');
     lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
     body.appendChild(lens);

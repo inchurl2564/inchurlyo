@@ -219,6 +219,26 @@ def build_home():
     write('index.html', page('', body, 'work', cls='home', path='/'))
 
 
+def slideshow(p, items, n, grid=False):
+    """Cover slideshow: one at a time with neighbours peeking in. Plain stacked images without JavaScript."""
+    slides, thumbs = '', ''
+    for k, it in enumerate(items):
+        n += 1
+        vt = f'work-{p["slug"]}' if it['src'] == p['feature']['src'] else ''
+        slides += (f'<figure class="show-slide" style="--ar:{it["w"] / it["h"]:.4f};--w:{it["w"]}px"><button type="button" class="zoom" '
+                   f'aria-label="Enlarge image {n}">{img(it, p["title"], lazy=k > 1, vt=vt)}</button></figure>')
+        if grid:
+            thumbs += (f'<button type="button" class="show-thumb" data-i="{k}" aria-label="Show cover {k + 1}">'
+                       f'<img src="/{e(it["src"])}" width="{it["w"]}" height="{it["h"]}" alt="" loading="lazy" decoding="async"></button>')
+    # columns that split the covers into even rows (14 -> 7 + 7 on desktop, 5-5-4 on phones)
+    cols_d = -(-len(items) // -(-len(items) // 8))
+    cols_m = -(-len(items) // -(-len(items) // 5))
+    grid_html = (f'<div class="show-grid" role="group" aria-label="All covers" style="--cols:{cols_d};--cols-m:{cols_m}">{thumbs}</div>'
+                 if grid else '')
+    return (f'<div class="show" data-reveal data-total="{len(items)}"><div class="show-stage">'
+            f'<div class="show-track">{slides}</div></div>{grid_html}</div>'), n
+
+
 def build_projects():
     total = len(PROJECTS)
     for i, p in enumerate(PROJECTS):
@@ -240,6 +260,10 @@ def build_projects():
             for g in groups:
                 if g['label']:
                     blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(g["label"])}</p>')
+                if len(g['items']) > 1 and all(it['w'] / it['h'] <= 1.15 and not it.get('side') for it in g['items']):
+                    html, n = slideshow(p, g['items'], n)
+                    blocks.append(html)
+                    continue
                 # Only spreads (landscape) flip; single pages (portrait, e.g. covers) show as normal images.
                 runs = []
                 for it in g['items']:
@@ -265,7 +289,10 @@ def build_projects():
                         fallback += (f'<figure class="shot" style="--w:{it["w"]}px">'
                                      f'{img(it, p["title"], lazy=n > 1)}</figure>')
                     blocks.append(f"""<div class="flip" data-reveal data-title="{e(p['title'])}" data-pages='{e(json.dumps(pages))}'>{fallback}</div>""")
-        for item in ([] if p.get('flip') else p['images']):
+        if p.get('slideshow'):
+            html, n = slideshow(p, [it for it in p['images'] if 'src' in it], n, grid=p['slideshow'] == 'grid')
+            blocks.append(html)
+        for item in ([] if p.get('flip') or p.get('slideshow') else p['images']):
             if 'label' in item:
                 blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(item["label"])}</p>')
                 continue
