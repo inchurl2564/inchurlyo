@@ -236,7 +236,7 @@
         "h": 2560
       }
     ],
-    "slideshow": "grid"
+    "slideshow": "grid-top"
   },
   {
     "slug": "print-advertisements",
@@ -316,7 +316,8 @@
         "w": 657,
         "h": 552
       }
-    ]
+    ],
+    "slideshow": "grid-top"
   },
   {
     "slug": "copy-of-illustration",
@@ -371,9 +372,9 @@
     "category": "Website Design",
     "cover": "images/covers/hygeia-house-website.jpg",
     "feature": {
-      "src": "images/hygeia-house-website/01.jpg",
-      "w": 1428,
-      "h": 1056
+      "src": "images/hygeia-house-website/page-01.jpg",
+      "w": 1409,
+      "h": 998
     },
     "description": [
       "The Hygeia House is an elegant 8-bedroom vacation rental in the heart of Block Island. It is the ideal rental home for large families, retreats, reunions, and wedding parties. This historic home recently underwent a complete interior and exterior renovation, completed in 2023. The house was redesigned to add a large chef’s kitchen and significant indoor and outdoor entertaining space. The overall number of bedrooms was reduced to create larger guest rooms with en-suite bathrooms. In addition, the new second-floor wrap-around deck was added and a rooftop cupola which had been blown off the home during the hurricane of 1938 was reconstructed. Hygeia is equipped to comfortably seat 18 people for indoor or outdoor dining. Hygeia’s location nestled atop the hill between New Harbor and Old Town is a short walk to the beach, town, or Great Salt Pond. The Hygeia House is a truly unique property."
@@ -383,33 +384,34 @@
     ],
     "images": [
       {
-        "grid": [
-          {
-            "src": "images/hygeia-house-website/01.jpg",
-            "w": 1428,
-            "h": 1056
-          },
-          {
-            "src": "images/hygeia-house-website/02.jpg",
-            "w": 1426,
-            "h": 1057
-          },
-          {
-            "src": "images/hygeia-house-website/03.jpg",
-            "w": 1427,
-            "h": 1058
-          },
-          {
-            "src": "images/hygeia-house-website/04.jpg",
-            "w": 1425,
-            "h": 1056
-          },
-          {
-            "src": "images/hygeia-house-website/05.jpg",
-            "w": 1425,
-            "h": 1057
-          }
-        ]
+        "src": "images/hygeia-house-website/page-01.jpg",
+        "w": 1409,
+        "h": 998,
+        "browser": "thehygeiahouse.com"
+      },
+      {
+        "src": "images/hygeia-house-website/page-02.jpg",
+        "w": 1407,
+        "h": 999,
+        "browser": "thehygeiahouse.com"
+      },
+      {
+        "src": "images/hygeia-house-website/page-03.jpg",
+        "w": 1408,
+        "h": 1000,
+        "browser": "thehygeiahouse.com"
+      },
+      {
+        "src": "images/hygeia-house-website/page-04.jpg",
+        "w": 1406,
+        "h": 998,
+        "browser": "thehygeiahouse.com"
+      },
+      {
+        "src": "images/hygeia-house-website/page-05.jpg",
+        "w": 1406,
+        "h": 999,
+        "browser": "thehygeiahouse.com"
       }
     ]
   },
@@ -629,9 +631,9 @@
     "category": "Website Design",
     "cover": "images/covers/vital-cays-website.jpg",
     "feature": {
-      "src": "images/vital-cays-website/01.jpg",
-      "w": 1427,
-      "h": 1059
+      "src": "images/vital-cays-website/page-01.jpg",
+      "w": 1408,
+      "h": 1001
     },
     "description": [
       "The Vital Cays Project is a proposed luxury and environmentally aware resort that offers guests and ultimately for homeowners a unique experience that blends seamlessly into its beautiful surroundings. The Project will use sustainable and eco-friendly materials and methods of construction, initially consisting of 5 luxury rooms overlooking the shallow waters of the Berry Islands and native greenery. The island resort is targeted to appeal to active nature lovers and those who seek a haven for longevity, wellness and rejuvenation."
@@ -641,33 +643,34 @@
     ],
     "images": [
       {
-        "grid": [
-          {
-            "src": "images/vital-cays-website/01.jpg",
-            "w": 1427,
-            "h": 1059
-          },
-          {
-            "src": "images/vital-cays-website/02.jpg",
-            "w": 1426,
-            "h": 1057
-          },
-          {
-            "src": "images/vital-cays-website/03.jpg",
-            "w": 1426,
-            "h": 1057
-          },
-          {
-            "src": "images/vital-cays-website/04.jpg",
-            "w": 1428,
-            "h": 1056
-          },
-          {
-            "src": "images/vital-cays-website/05.jpg",
-            "w": 1425,
-            "h": 1060
-          }
-        ]
+        "src": "images/vital-cays-website/page-01.jpg",
+        "w": 1408,
+        "h": 1001,
+        "browser": "vitalcays.com"
+      },
+      {
+        "src": "images/vital-cays-website/page-02.jpg",
+        "w": 1407,
+        "h": 999,
+        "browser": "vitalcays.com"
+      },
+      {
+        "src": "images/vital-cays-website/page-03.jpg",
+        "w": 1407,
+        "h": 999,
+        "browser": "vitalcays.com"
+      },
+      {
+        "src": "images/vital-cays-website/page-04.jpg",
+        "w": 1409,
+        "h": 998,
+        "browser": "vitalcays.com"
+      },
+      {
+        "src": "images/vital-cays-website/page-05.jpg",
+        "w": 1406,
+        "h": 1002,
+        "browser": "vitalcays.com"
       }
     ]
   },
@@ -692,7 +695,8 @@
         "src": "images/castle-bridge-media/homepage.jpg",
         "w": 1920,
         "h": 5395,
-        "full": true
+        "browser": "castlebridgemedia.com",
+        "scroll": true
       }
     ]
   },
@@ -716,7 +720,8 @@
       {
         "src": "images/the-rallyback/rallyshot.jpg",
         "w": 1592,
-        "h": 1192
+        "h": 1192,
+        "browser": "therallyback.com"
       }
     ]
   },
@@ -742,7 +747,8 @@
         "src": "images/asian-descent/homepage.jpg",
         "w": 1920,
         "h": 5680,
-        "full": true
+        "browser": "asiandescent.com",
+        "scroll": true
       }
     ]
   },
@@ -810,7 +816,8 @@
         ]
       },
       {
-        "label": "Amigos Internacionales"
+        "label": "Amigos Internacionales",
+        "show": true
       },
       {
         "src": "images/dmi-showcase/amigos-01.jpg",
@@ -962,7 +969,8 @@
         "w": 864,
         "h": 1080
       }
-    ]
+    ],
+    "slideshow": "grid-top"
   },
   {
     "slug": "illustration-3",

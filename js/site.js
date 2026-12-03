@@ -657,6 +657,32 @@
     go(0);
   });
 
+  /* ---------- Browser windows: tilt with scroll; long pages pan inside ---------- */
+  var browsers = $$('.browser');
+  if (browsers.length && !reduce) {
+    var tickB = function () {
+      var vh = window.innerHeight;
+      browsers.forEach(function (b) {
+        var pin = b.parentElement.classList.contains('bw-pin') ? b.parentElement : null;
+        var t;
+        if (pin) {
+          var pr = pin.getBoundingClientRect();
+          t = clamp(-pr.top / Math.max(1, pr.height - vh), 0, 1);        // 0..1 while pinned
+          var view = b.querySelector('.bw-view'), im = view.querySelector('img');
+          var room = Math.max(0, im.offsetHeight - view.clientHeight);
+          b.style.setProperty('--pan', (-room * t).toFixed(1) + 'px');
+          t = t * 2 - 1;
+        } else {
+          var r = b.getBoundingClientRect();
+          t = clamp(((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);   // -1 above .. 1 below
+        }
+        b.style.transform = 'perspective(1800px) rotateX(' + (t * 7).toFixed(2) + 'deg) rotateY(' + (t * -2.5).toFixed(2) + 'deg) scale(' + (1 - Math.abs(t) * 0.04).toFixed(3) + ')';
+      });
+      requestAnimationFrame(tickB);
+    };
+    requestAnimationFrame(tickB);
+  }
+
   /* ---------- Before/after sliders ---------- */
   $$('.ba').forEach(function (ba) {
     var stage = ba.querySelector('.ba-stage'), handle = ba.querySelector('.ba-handle');
@@ -716,7 +742,7 @@
 
   /* ---------- Detail zoom: a magnifying lens over project images ---------- */
   (function () {
-    var targets = '.project-media .shot img, .project-media .fp img, .project-media .show-slide.is-active img, .project-media .show:not(.is-ready) .show-slide img';
+    var targets = '.project-media .shot img, .project-media .fp img, .project-media .bw-view img, .project-media .show-slide.is-active img, .project-media .show:not(.is-ready) .show-slide img';
     var lens = document.createElement('div');
     lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
     body.appendChild(lens);

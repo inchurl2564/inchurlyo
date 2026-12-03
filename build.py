@@ -219,8 +219,8 @@ def build_home():
     write('index.html', page('', body, 'work', cls='home', path='/'))
 
 
-def slideshow(p, items, n, grid=False):
-    """Cover slideshow: one at a time with neighbours peeking in. Plain stacked images without JavaScript."""
+def slideshow(p, items, n, grid=False, top=False):
+    """Slideshow: one at a time with neighbours peeking in. Plain stacked images without JavaScript."""
     slides, thumbs = '', ''
     for k, it in enumerate(items):
         n += 1
@@ -228,15 +228,24 @@ def slideshow(p, items, n, grid=False):
         slides += (f'<figure class="show-slide" style="--ar:{it["w"] / it["h"]:.4f};--w:{it["w"]}px"><button type="button" class="zoom" '
                    f'aria-label="Enlarge image {n}">{img(it, p["title"], lazy=k > 1, vt=vt)}</button></figure>')
         if grid:
-            thumbs += (f'<button type="button" class="show-thumb" data-i="{k}" aria-label="Show cover {k + 1}">'
-                       f'<img src="/{e(it["src"])}" width="{it["w"]}" height="{it["h"]}" alt="" loading="lazy" decoding="async"></button>')
-    # columns that split the covers into even rows (14 -> 7 + 7 on desktop, 5-5-4 on phones)
-    cols_d = -(-len(items) // -(-len(items) // 8))
-    cols_m = -(-len(items) // -(-len(items) // 5))
-    grid_html = (f'<div class="show-grid" role="group" aria-label="All covers" style="--cols:{cols_d};--cols-m:{cols_m}">{thumbs}</div>'
-                 if grid else '')
-    return (f'<div class="show" data-reveal data-total="{len(items)}"><div class="show-stage">'
-            f'<div class="show-track">{slides}</div></div>{grid_html}</div>'), n
+            thumbs += (f'<button type="button" class="show-thumb" data-i="{k}" aria-label="Show image {k + 1}" '
+                       f'style="--ar:{it["w"] / it["h"]:.4f}"><img src="/{e(it["src"])}" width="{it["w"]}" height="{it["h"]}" alt="" '
+                       f'loading="lazy" decoding="async"></button>')
+    grid_html = f'<div class="show-grid{" is-top" if top else ""}" role="group" aria-label="All images">{thumbs}</div>' if grid else ''
+    stage = f'<div class="show-stage"><div class="show-track">{slides}</div></div>'
+    return (f'<div class="show" data-reveal data-total="{len(items)}">'
+            f'{grid_html if top else ""}{stage}{"" if top else grid_html}</div>'), n
+
+
+def browser(p, it, n):
+    """A website screenshot in a browser window that tilts as you scroll; long pages scroll inside it."""
+    scroll = it.get('scroll')
+    ar = 16 / 10 if scroll else it['w'] / it['h']
+    body = (f'<div class="bw-view" style="--ar:{ar:.4f}"><button type="button" class="zoom" aria-label="Enlarge image {n}">'
+            f'{img(it, p["title"], lazy=n > 1)}</button></div>')
+    fig = (f'<figure class="browser{" is-scroll" if scroll else ""}" style="--ar:{ar:.4f};--iw:{it["w"]}px">'
+           f'<div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">{e(it["browser"])}</span></div>{body}</figure>')
+    return f'<div class="bw-pin">{fig}</div>' if scroll else fig
 
 
 def build_projects():
@@ -290,9 +299,27 @@ def build_projects():
                                      f'{img(it, p["title"], lazy=n > 1)}</figure>')
                     blocks.append(f"""<div class="flip" data-reveal data-title="{e(p['title'])}" data-pages='{e(json.dumps(pages))}'>{fallback}</div>""")
         if p.get('slideshow'):
-            html, n = slideshow(p, [it for it in p['images'] if 'src' in it], n, grid=p['slideshow'] == 'grid')
+            html, n = slideshow(p, [it for it in p['images'] if 'src' in it], n,
+                                grid=p['slideshow'].startswith('grid'), top=p['slideshow'] == 'grid-top')
             blocks.append(html)
+        seq = []
         for item in ([] if p.get('flip') or p.get('slideshow') else p['images']):
+            if seq and seq[-1].get('_show') is not None and 'src' in item and not item.get('stages'):
+                seq[-1]['_show'].append(item)
+                continue
+            seq.append(item)
+            if item.get('show'):
+                seq.append({'_show': []})
+        for item in seq:
+            if '_show' in item:
+                if item['_show']:
+                    html, n = slideshow(p, item['_show'], n)
+                    blocks.append(html)
+                continue
+            if item.get('browser'):
+                n += 1
+                blocks.append(browser(p, item, n))
+                continue
             if 'label' in item:
                 blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(item["label"])}</p>')
                 continue
