@@ -573,6 +573,7 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
 .flip-spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; margin-left: -30px; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.16) 46%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.1) 54%, transparent); }
 .flip.is-single .flip-spine { display: none; }
+.flip-spine { z-index: 4; } /* above the turning page, so the fold shadow never pops in when a turn ends */
 .leaf { transform-style: preserve-3d; will-change: transform; z-index: 3; }
 .leaf-fwd { right: 0; transform-origin: left center; }
 .leaf-back { left: 0; transform-origin: right center; }
