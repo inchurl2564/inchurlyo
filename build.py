@@ -238,16 +238,31 @@ def build_projects():
                     groups.append(cur)
                 cur['items'].extend(item['grid'] if 'grid' in item else [item])
             for g in groups:
-                pages = [{'src': '/' + it['src'], 'w': it['w'], 'h': it['h'],
-                          'kind': 'spread' if it['w'] / it['h'] > 1.15 else 'page'} for it in g['items']]
-                fallback = ''
-                for it in g['items']:
-                    n += 1
-                    fallback += (f'<figure class="shot" style="--w:{it["w"]}px">'
-                                 f'{img(it, p["title"], lazy=n > 1)}</figure>')
                 if g['label']:
                     blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(g["label"])}</p>')
-                blocks.append(f"""<div class="flip" data-reveal data-title="{e(p['title'])}" data-pages='{e(json.dumps(pages))}'>{fallback}</div>""")
+                # Only spreads (landscape) flip; single pages (portrait, e.g. covers) show as normal images.
+                runs = []
+                for it in g['items']:
+                    kind = 'spread' if it['w'] / it['h'] > 1.15 else 'page'
+                    if runs and runs[-1][0] == kind and kind == 'spread':
+                        runs[-1][1].append(it)
+                    else:
+                        runs.append((kind, [it]))
+                for kind, its in runs:
+                    if kind == 'page':
+                        for it in its:
+                            n += 1
+                            vt = f'work-{p["slug"]}' if it['src'] == p['feature']['src'] else ''
+                            blocks.append(f'<figure class="shot" data-wipe style="--w:{it["w"]}px"><button type="button" class="zoom" '
+                                          f'aria-label="Enlarge image {n}">{img(it, p["title"], lazy=n > 1, vt=vt)}</button></figure>')
+                        continue
+                    pages = [{'src': '/' + it['src'], 'w': it['w'], 'h': it['h'], 'kind': 'spread'} for it in its]
+                    fallback = ''
+                    for it in its:
+                        n += 1
+                        fallback += (f'<figure class="shot" style="--w:{it["w"]}px">'
+                                     f'{img(it, p["title"], lazy=n > 1)}</figure>')
+                    blocks.append(f"""<div class="flip" data-reveal data-title="{e(p['title'])}" data-pages='{e(json.dumps(pages))}'>{fallback}</div>""")
         for item in ([] if p.get('flip') else p['images']):
             if 'label' in item:
                 blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(item["label"])}</p>')
