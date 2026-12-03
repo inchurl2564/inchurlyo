@@ -224,7 +224,31 @@ def build_projects():
     for i, p in enumerate(PROJECTS):
         nxt = PROJECTS[(i + 1) % total]
         blocks, n = [], 0
-        for item in p['images']:
+        if p.get('flip'):
+            # Magazine flip-books: one per labelled group. Spreads (landscape) and single pages (portrait)
+            # are told apart by shape. The plain images stay inside as the no-JavaScript fallback.
+            groups, cur = [], None
+            for item in p['images']:
+                if 'label' in item:
+                    cur = {'label': item['label'], 'items': []}
+                    groups.append(cur)
+                    continue
+                if cur is None:
+                    cur = {'label': '', 'items': []}
+                    groups.append(cur)
+                cur['items'].extend(item['grid'] if 'grid' in item else [item])
+            for g in groups:
+                pages = [{'src': '/' + it['src'], 'w': it['w'], 'h': it['h'],
+                          'kind': 'spread' if it['w'] / it['h'] > 1.15 else 'page'} for it in g['items']]
+                fallback = ''
+                for it in g['items']:
+                    n += 1
+                    fallback += (f'<figure class="shot" style="--w:{it["w"]}px">'
+                                 f'{img(it, p["title"], lazy=n > 1)}</figure>')
+                if g['label']:
+                    blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(g["label"])}</p>')
+                blocks.append(f"""<div class="flip" data-reveal data-title="{e(p['title'])}" data-pages='{e(json.dumps(pages))}'>{fallback}</div>""")
+        for item in ([] if p.get('flip') else p['images']):
             if 'label' in item:
                 blocks.append(f'<p class="eyebrow media-label" data-reveal>{e(item["label"])}</p>')
                 continue

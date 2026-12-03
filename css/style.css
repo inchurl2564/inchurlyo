@@ -556,6 +556,37 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
   .about-hero > .eyebrow { order: 1; } .about-hero > .page-title { order: 2; } .about-hero > .lede { order: 4; }
 }
 
+/* ---------- Magazine flip-books ---------- */
+.flip { width: 100%; max-width: 1400px; margin: 0 auto; }
+.flip.is-ready { display: flex; flex-direction: column; align-items: center; }
+.flip-stage { position: relative; perspective: 2400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline-offset: 6px; }
+.flip-stage:active { cursor: grabbing; }
+.fp, .leaf { position: absolute; top: 0; height: 100%; width: 50%; }
+.fp-l { left: 0; } .fp-r { right: 0; }
+.flip.is-single .fp-l { display: none; } .flip.is-single .fp-r, .flip.is-single .leaf { width: 100%; left: 0; right: auto; }
+.fp, .face { overflow: hidden; }
+.fp img, .face img { position: absolute; top: 0; height: 100%; max-width: none; pointer-events: none; }
+.fp img.whole, .face img.whole { left: 0; width: 100%; }
+.fp img.half-l, .face img.half-l { left: 0; width: 200%; }
+.fp img.half-r, .face img.half-r { left: -100%; width: 200%; }
+.fp-l img, .fp-r img { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55); }
+.flip-spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; margin-left: -30px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.16) 46%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.1) 54%, transparent); }
+.flip.is-single .flip-spine { display: none; }
+.leaf { transform-style: preserve-3d; will-change: transform; z-index: 3; }
+.leaf-fwd { right: 0; transform-origin: left center; }
+.leaf-back { left: 0; transform-origin: right center; }
+.leaf-single { left: 0; transform-origin: left center; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); }
+.leaf-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(0,0,0,0.5), rgba(0,0,0,0) 70%); }
+.leaf-back .leaf-shade { background: linear-gradient(270deg, rgba(0,0,0,0.5), rgba(0,0,0,0) 70%); }
+.flip-bar { display: flex; align-items: center; gap: 18px; margin-top: 22px; font: 500 0.85rem/1 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.flip-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 1.05rem; cursor: pointer; transition: background 0.3s, color 0.3s, opacity 0.3s; }
+.flip-btn:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
+.flip-btn:disabled { opacity: 0.3; cursor: default; }
+.flip:not(.is-ready) .shot + .shot { margin-top: clamp(14px, 2vw, 28px); }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

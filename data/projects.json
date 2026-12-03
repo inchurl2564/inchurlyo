@@ -531,7 +531,8 @@
         "w": 1920,
         "h": 1147
       }
-    ]
+    ],
+    "flip": true
   },
   {
     "slug": "vital-cays-website",

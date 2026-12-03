@@ -369,6 +369,180 @@
     });
   });
 
+  /* ---------- Magazine flip-books ---------- */
+  // Each .flip holds a list of pages: 'spread' images (landscape) are shown as two facing pages split at the
+  // gutter; 'page' images (portrait) are single pages. Groups of only single pages (covers) and narrow
+  // screens show one page at a time. Turn by dragging/swiping, clicking a side, the buttons or arrow keys.
+  $$('.flip').forEach(function (flip) {
+    var items;
+    try { items = JSON.parse(flip.dataset.pages); } catch (err) { return; }
+    if (!items || !items.length) return;
+    var title = flip.dataset.title || '';
+    var hasSpreads = items.some(function (it) { return it.kind === 'spread'; });
+    items.forEach(function (it) { var im = new Image(); im.src = it.src; });
+
+    flip.innerHTML =
+      '<div class="flip-stage" tabindex="0" role="region" aria-roledescription="magazine">' +
+      '<div class="fp fp-l"></div><div class="fp fp-r"></div><div class="flip-spine" aria-hidden="true"></div></div>' +
+      '<div class="flip-bar"><button type="button" class="flip-btn flip-prev" aria-label="Previous page">←</button>' +
+      '<span class="flip-count" aria-live="polite"></span>' +
+      '<button type="button" class="flip-btn flip-next" aria-label="Next page">→</button></div>';
+    flip.classList.add('is-ready');
+    var stage = flip.querySelector('.flip-stage');
+    var slotL = stage.querySelector('.fp-l'), slotR = stage.querySelector('.fp-r');
+    var countEl = flip.querySelector('.flip-count');
+    var prevBtn = flip.querySelector('.flip-prev'), nextBtn = flip.querySelector('.flip-next');
+
+    var mode = 'spread', openings = [], idx = 0, busy = false;
+
+    function pageHTML(pg) {
+      if (!pg) return '';
+      var alt = title ? ' alt="' + title.replace(/"/g, '&quot;') + '"' : ' alt=""';
+      return '<img src="' + pg.src + '"' + alt + ' draggable="false" class="' + (pg.half ? 'half-' + pg.half : 'whole') + '">';
+    }
+    function build() {
+      var wide = flip.clientWidth >= 640 && hasSpreads;
+      mode = wide ? 'spread' : 'single';
+      openings = [];
+      items.forEach(function (it) {
+        if (mode === 'spread') {
+          if (it.kind === 'spread') openings.push({ l: { src: it.src, half: 'l' }, r: { src: it.src, half: 'r' } });
+          else openings.push({ l: null, r: { src: it.src } });
+        } else if (it.kind === 'spread') {
+          openings.push({ p: { src: it.src, half: 'l' } });
+          openings.push({ p: { src: it.src, half: 'r' } });
+        } else openings.push({ p: { src: it.src } });
+      });
+      // page shape from the first item
+      var f = items[0];
+      var pageAR = f.kind === 'spread' ? (f.w / 2) / f.h : f.w / f.h;
+      var cols = mode === 'spread' ? 2 : 1;
+      var fitH = Math.max(240, window.innerHeight - 160);
+      var w = Math.min(flip.clientWidth, fitH * pageAR * cols);
+      stage.style.width = Math.round(w) + 'px';
+      stage.style.height = Math.round(w / (pageAR * cols)) + 'px';
+      flip.classList.toggle('is-single', mode === 'single');
+      idx = Math.min(idx, openings.length - 1);
+      render();
+    }
+    function render() {
+      var o = openings[idx];
+      if (mode === 'spread') { slotL.innerHTML = pageHTML(o.l); slotR.innerHTML = pageHTML(o.r); }
+      else { slotL.innerHTML = ''; slotR.innerHTML = pageHTML(o.p); }
+      var unit = mode === 'spread' ? (hasSpreads ? 'Spread' : 'Page') : 'Page';
+      countEl.textContent = unit + ' ' + (idx + 1) + ' of ' + openings.length;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === openings.length - 1;
+      stage.setAttribute('aria-label', (title ? title + ', ' : '') + countEl.textContent.toLowerCase());
+    }
+
+    // A turning leaf: front face is the page lifting off, back face the page landing on the other side.
+    function makeLeaf(dir) {
+      var leaf = document.createElement('div');
+      leaf.className = 'leaf leaf-' + (mode === 'single' ? 'single' : dir > 0 ? 'fwd' : 'back');
+      leaf.innerHTML = '<div class="face front"></div><div class="face back"></div><div class="leaf-shade" aria-hidden="true"></div>';
+      stage.appendChild(leaf);
+      return leaf;
+    }
+    function startTurn(dir) {
+      var to = idx + dir;
+      if (busy || to < 0 || to >= openings.length) return null;
+      busy = true;
+      var a = openings[idx], b = openings[to], leaf;
+      if (mode === 'spread') {
+        leaf = makeLeaf(dir);
+        if (dir > 0) {           // right page lifts and lands on the left
+          leaf.querySelector('.front').innerHTML = pageHTML(a.r);
+          leaf.querySelector('.back').innerHTML = pageHTML(b.l);
+          slotR.innerHTML = pageHTML(b.r);
+        } else {                 // left page lifts and lands on the right
+          leaf.querySelector('.front').innerHTML = pageHTML(a.l);
+          leaf.querySelector('.back').innerHTML = pageHTML(b.r);
+          slotL.innerHTML = pageHTML(b.l);
+        }
+      } else {
+        leaf = makeLeaf(dir);
+        if (dir > 0) { leaf.querySelector('.front').innerHTML = pageHTML(a.p); slotR.innerHTML = pageHTML(b.p); }
+        else { leaf.querySelector('.front').innerHTML = pageHTML(b.p); }
+      }
+      // angle 0 = lying flat where it starts; 1 = fully turned
+      var sign = mode === 'single' ? -1 : (dir > 0 ? -1 : 1);
+      var shade = leaf.querySelector('.leaf-shade');
+      var front = leaf.querySelector('.front');
+      var set = function (t) {
+        var ang;
+        if (mode === 'single' && dir < 0) ang = -180 * (1 - t);   // previous page swings back in
+        else ang = sign * 180 * t;
+        leaf.style.transform = 'rotateY(' + ang.toFixed(2) + 'deg)';
+        shade.style.opacity = (Math.sin(Math.PI * t) * 0.35).toFixed(3);
+        // fade the face, not the leaf: opacity on the 3D leaf would flatten it and show the page's reverse side
+        if (mode === 'single') front.style.opacity = dir > 0 ? (1 - Math.max(0, t - 0.55) / 0.45).toFixed(3) : Math.min(1, t / 0.45).toFixed(3);
+      };
+      set(0);
+      return { set: set, finish: function (done, from, cb) {
+        var dur = reduce ? 0 : 650 * Math.abs((done ? 1 : 0) - from);
+        var t0 = performance.now();
+        (function step(now) {
+          var k = dur ? Math.min(1, (now - t0) / dur) : 1;
+          var e = 1 - Math.pow(1 - k, 3);
+          set(from + ((done ? 1 : 0) - from) * e);
+          if (k < 1) return requestAnimationFrame(step);
+          leaf.remove();
+          if (done) idx = to;
+          render();
+          busy = false;
+          if (cb) cb();
+        })(t0);
+      } };
+    }
+    function turn(dir) { var t = startTurn(dir); if (t) t.finish(true, 0); }
+
+    prevBtn.addEventListener('click', function () { turn(-1); });
+    nextBtn.addEventListener('click', function () { turn(1); });
+    stage.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); turn(1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); turn(-1); }
+    });
+
+    // Drag / swipe with the page following the finger; a tap or click on a side turns that way.
+    var down = null;
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 || busy) return;
+      down = { x: ev.clientX, y: ev.clientY, id: ev.pointerId, turn: null, dir: 0, t: 0 };
+    });
+    stage.addEventListener('pointermove', function (ev) {
+      if (!down || ev.pointerId !== down.id) return;
+      var dx = ev.clientX - down.x, dy = ev.clientY - down.y;
+      if (!down.turn) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        down.dir = dx < 0 ? 1 : -1;
+        down.turn = startTurn(down.dir);
+        if (!down.turn) { down = null; return; }
+        try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
+      }
+      var span = stage.clientWidth / (mode === 'spread' ? 2 : 1);
+      down.t = clamp((down.dir > 0 ? -dx : dx) / span, 0, 1);
+      down.turn.set(down.t);
+    });
+    function release(ev) {
+      if (!down) return;
+      var d = down; down = null;
+      if (d.turn) { d.turn.finish(d.t > 0.3, d.t); return; }
+      if (ev.type !== 'pointerup') return;
+      var r = stage.getBoundingClientRect();
+      turn(ev.clientX - r.left > r.width / 2 ? 1 : -1);
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+
+    build();
+    var lastW = flip.clientWidth;
+    window.addEventListener('resize', function () {
+      if (busy || Math.abs(flip.clientWidth - lastW) < 2) return;
+      lastW = flip.clientWidth; idx = 0; build();
+    });
+  });
+
   /* ---------- Lightbox with swipe ---------- */
   var zooms = $$('.zoom');
   if (!zooms.length) return;
