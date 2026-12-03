@@ -512,6 +512,7 @@
     });
     stage.addEventListener('pointermove', function (ev) {
       if (!down || ev.pointerId !== down.id) return;
+      if (body.classList.contains('loupe-on')) { down = null; return; }
       var dx = ev.clientX - down.x, dy = ev.clientY - down.y;
       if (!down.turn) {
         if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
@@ -528,7 +529,7 @@
       if (!down) return;
       var d = down; down = null;
       if (d.turn) { d.turn.finish(d.t > 0.3, d.t); return; }
-      if (ev.type !== 'pointerup') return;
+      if (ev.type !== 'pointerup' || body.classList.contains('loupe-on')) return;
       var r = stage.getBoundingClientRect();
       turn(ev.clientX - r.left > r.width / 2 ? 1 : -1);
     }
@@ -542,6 +543,144 @@
       lastW = flip.clientWidth; idx = 0; build();
     });
   });
+
+  /* ---------- Before/after sliders ---------- */
+  $$('.ba').forEach(function (ba) {
+    var stage = ba.querySelector('.ba-stage'), handle = ba.querySelector('.ba-handle');
+    var beforeImg = ba.querySelector('.ba-before img'), labelL = ba.querySelector('.ba-label-l');
+    var pos = 50;
+    var set = function (v) {
+      pos = clamp(v, 0, 100);
+      stage.style.setProperty('--pos', pos.toFixed(2) + '%');
+      handle.setAttribute('aria-valuenow', Math.round(pos));
+    };
+    set(50);
+    var fromEvent = function (ev) { var r = stage.getBoundingClientRect(); return (ev.clientX - r.left) / r.width * 100; };
+    var dragging = false;
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0) return;
+      dragging = true; stage.classList.add('is-dragging');
+      try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
+      set(fromEvent(ev));
+    });
+    stage.addEventListener('pointermove', function (ev) { if (dragging) set(fromEvent(ev)); });
+    var stop = function () { dragging = false; stage.classList.remove('is-dragging'); };
+    stage.addEventListener('pointerup', stop);
+    stage.addEventListener('pointercancel', stop);
+    handle.addEventListener('keydown', function (ev) {
+      var step = ev.shiftKey ? 20 : 5;
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); set(pos - step); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); set(pos + step); }
+      if (ev.key === 'Home') { ev.preventDefault(); set(0); }
+      if (ev.key === 'End') { ev.preventDefault(); set(100); }
+    });
+    // Three-step pieces: switch which earlier stage is compared with the final.
+    $$('.ba-tab', ba).forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        $$('.ba-tab', ba).forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+        beforeImg.src = tab.dataset.src;
+        beforeImg.alt = beforeImg.alt.replace(/, [^,]*$/, ', ' + tab.dataset.label.toLowerCase());
+        labelL.textContent = tab.dataset.label;
+        handle.setAttribute('aria-label', 'Drag to compare ' + tab.dataset.label.toLowerCase() + ' and final');
+      });
+    });
+    // A one-time sweep the first time it scrolls into view hints that it can be dragged.
+    if (hasIO && !reduce) {
+      var sio = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        sio.disconnect();
+        var t0 = performance.now();
+        (function sweep(now) {
+          if (dragging) return;
+          var k = Math.min(1, (now - t0) / 1600);
+          set(50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k));
+          if (k < 1) requestAnimationFrame(sweep);
+        })(t0);
+      }, { threshold: 0.6 });
+      sio.observe(stage);
+    }
+  });
+
+  /* ---------- Detail zoom: a magnifying lens over project images ---------- */
+  (function () {
+    var targets = '.project-media .shot img, .project-media .fp img';
+    var lens = document.createElement('div');
+    lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
+    body.appendChild(lens);
+    var cur = null, holdTimer = null, touchActive = false, suppressClick = false;
+    // flip-book page images ignore the pointer (so pages can be dragged); find them through their page
+    var imgFrom = function (el) {
+      if (!el || !el.closest) return null;
+      var direct = el.closest(targets); if (direct) return direct;
+      var pg = el.closest('.project-media .fp'); return pg ? pg.querySelector('img') : null;
+    };
+    var place = function (img, x, y, touch) {
+      var r = img.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom) { hide(); return; }
+      var nat = img.naturalWidth || r.width;
+      var zoom = clamp(nat / r.width, 1.8, 3);
+      var size = lens.offsetWidth || 200;
+      if (img !== cur) { cur = img; lens.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")'; }
+      lens.style.backgroundSize = (r.width * zoom) + 'px ' + (r.height * zoom) + 'px';
+      lens.style.backgroundPosition = (-(x - r.left) * zoom + size / 2) + 'px ' + (-(y - r.top) * zoom + size / 2) + 'px';
+      lens.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2 - (touch ? size * 0.75 : 0)) + 'px,0)';
+      lens.classList.add('is-on');
+    };
+    var hide = function () {
+      lens.classList.remove('is-on'); cur = null;
+      if (touchActive) { touchActive = false; body.classList.remove('loupe-on'); }
+    };
+    if (finePointer) {
+      document.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType !== 'mouse') return;
+        var img = imgFrom(ev.target);
+        if (!img || document.querySelector('.flip .leaf') || ev.buttons) { if (cur) hide(); return; }
+        place(img, ev.clientX, ev.clientY, false);
+      }, { passive: true });
+      document.addEventListener('pointerleave', hide);
+      window.addEventListener('scroll', function () { if (cur && !touchActive) hide(); }, { passive: true });
+    }
+    // Touch: press and hold to magnify, drag to move the lens, lift to close.
+    var startX = 0, startY = 0, holdImg = null;
+    var hitImage = function (x, y) {
+      var els = document.elementsFromPoint(x, y);
+      for (var i = 0; i < els.length; i++) { var im = imgFrom(els[i]); if (im) return im; }
+      return null;
+    };
+    document.addEventListener('touchstart', function (ev) {
+      if (ev.touches.length !== 1) return;
+      var t = ev.touches[0];
+      holdImg = hitImage(t.clientX, t.clientY);
+      if (!holdImg) return;
+      startX = t.clientX; startY = t.clientY;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () {
+        touchActive = true; suppressClick = true;
+        body.classList.add('loupe-on');
+        place(holdImg, startX, startY, true);
+      }, 380);
+    }, { passive: true });
+    document.addEventListener('touchmove', function (ev) {
+      var t = ev.touches[0];
+      if (touchActive) {
+        ev.preventDefault();
+        var img = hitImage(t.clientX, t.clientY) || holdImg;
+        place(img, t.clientX, t.clientY, true);
+      } else if (Math.abs(t.clientX - startX) > 8 || Math.abs(t.clientY - startY) > 8) clearTimeout(holdTimer);
+    }, { passive: false });
+    var endTouch = function () {
+      clearTimeout(holdTimer);
+      if (touchActive) { hide(); setTimeout(function () { suppressClick = false; }, 400); }
+    };
+    document.addEventListener('touchend', endTouch);
+    document.addEventListener('touchcancel', endTouch);
+    document.addEventListener('click', function (ev) {
+      if (suppressClick) { ev.preventDefault(); ev.stopPropagation(); suppressClick = false; }
+    }, true);
+    document.addEventListener('contextmenu', function (ev) {
+      if (imgFrom(ev.target)) ev.preventDefault();
+    });
+  })();
 
   /* ---------- Lightbox with swipe ---------- */
   var zooms = $$('.zoom');

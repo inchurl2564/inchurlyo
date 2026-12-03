@@ -285,6 +285,25 @@ def build_projects():
                              + ''.join(figs[k:k + s]) + '</div>')
                     k += s
                 blocks.append(f'<div class="gallery">{rows}</div>')
+            elif item.get('stages'):
+                # Before/after slider: drag to compare an earlier stage (artwork, source photo) with the final piece.
+                n += 1
+                stg = item['stages']
+                first = stg[-1]  # start on the stage closest to the final
+                tabs = ''
+                if len(stg) > 1:
+                    tabs = '<div class="ba-tabs" role="group" aria-label="Compare the final with">' + ''.join(
+                        f'<button type="button" class="ba-tab" data-src="/{e(s["src"])}" data-label="{e(s["label"])}" '
+                        f'aria-pressed="{"true" if s is first else "false"}">{e(s["label"])}</button>' for s in stg) + '</div>'
+                ar = item['w'] / item['h']
+                blocks.append(f'''<figure class="ba" data-reveal style="--w:{item["w"]}px;--ar:{ar:.4f}">{tabs}
+  <div class="ba-stage">
+    <img class="ba-final" src="/{e(item["src"])}" width="{item["w"]}" height="{item["h"]}" alt="{e(p["title"])}, final" loading="lazy" decoding="async" draggable="false">
+    <div class="ba-before"><img src="/{e(first["src"])}" width="{item["w"]}" height="{item["h"]}" alt="{e(p["title"])}, {e(first["label"].lower())}" loading="lazy" decoding="async" draggable="false"></div>
+    <span class="ba-label ba-label-l">{e(first["label"])}</span><span class="ba-label ba-label-r">Final</span>
+    <div class="ba-handle" role="slider" tabindex="0" aria-label="Drag to compare {e(first["label"].lower())} and final" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true">‹ ›</span></div>
+  </div>
+</figure>''')
             else:
                 n += 1
                 vt = f'work-{p["slug"]}' if item['src'] == p['feature']['src'] else ''

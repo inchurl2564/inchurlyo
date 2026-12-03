@@ -682,7 +682,17 @@
       {
         "src": "images/dmi-showcase/harris-indie-03.jpg",
         "w": 864,
-        "h": 1296
+        "h": 1296,
+        "stages": [
+          {
+            "src": "images/dmi-showcase/harris-indie-source.jpg",
+            "label": "Source"
+          },
+          {
+            "src": "images/dmi-showcase/harris-indie-artwork.jpg",
+            "label": "Artwork"
+          }
+        ]
       },
       {
         "label": "Dart Music International Night"
@@ -690,7 +700,13 @@
       {
         "src": "images/dmi-showcase/dmi-night-01.jpg",
         "w": 1296,
-        "h": 864
+        "h": 864,
+        "stages": [
+          {
+            "src": "images/dmi-showcase/dmi-night-artwork.jpg",
+            "label": "Artwork"
+          }
+        ]
       },
       {
         "label": "Hear There Everywhere"
@@ -698,7 +714,13 @@
       {
         "src": "images/dmi-showcase/hear-there-everywhere-01.jpg",
         "w": 936,
-        "h": 1368
+        "h": 1368,
+        "stages": [
+          {
+            "src": "images/dmi-showcase/hear-there-everywhere-artwork.jpg",
+            "label": "Artwork"
+          }
+        ]
       },
       {
         "label": "Amigos Internacionales"
