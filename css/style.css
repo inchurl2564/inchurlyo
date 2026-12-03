@@ -578,7 +578,7 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
 .leaf-back { left: 0; transform-origin: right center; }
 .leaf-single { left: 0; transform-origin: left center; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.face.back { transform: rotateY(180deg); }
+.face.rear { transform: rotateY(180deg); } /* not ".back": that is the Back to Work link */
 .leaf-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(0,0,0,0.5), rgba(0,0,0,0) 70%); }
 .leaf-back .leaf-shade { background: linear-gradient(270deg, rgba(0,0,0,0.5), rgba(0,0,0,0) 70%); }
 .flip-bar { display: flex; align-items: center; gap: 18px; margin-top: 22px; font: 500 0.85rem/1 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }

@@ -441,7 +441,7 @@
     function makeLeaf(dir) {
       var leaf = document.createElement('div');
       leaf.className = 'leaf leaf-' + (mode === 'single' ? 'single' : dir > 0 ? 'fwd' : 'back');
-      leaf.innerHTML = '<div class="face front"></div><div class="face back"></div><div class="leaf-shade" aria-hidden="true"></div>';
+      leaf.innerHTML = '<div class="face front"></div><div class="face rear"></div><div class="leaf-shade" aria-hidden="true"></div>';
       stage.appendChild(leaf);
       return leaf;
     }
@@ -454,11 +454,11 @@
         leaf = makeLeaf(dir);
         if (dir > 0) {           // right page lifts and lands on the left
           leaf.querySelector('.front').innerHTML = pageHTML(a.r);
-          leaf.querySelector('.back').innerHTML = pageHTML(b.l);
+          leaf.querySelector('.rear').innerHTML = pageHTML(b.l);
           slotR.innerHTML = pageHTML(b.r);
         } else {                 // left page lifts and lands on the right
           leaf.querySelector('.front').innerHTML = pageHTML(a.l);
-          leaf.querySelector('.back').innerHTML = pageHTML(b.r);
+          leaf.querySelector('.rear').innerHTML = pageHTML(b.r);
           slotL.innerHTML = pageHTML(b.l);
         }
       } else {
