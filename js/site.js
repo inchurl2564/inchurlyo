@@ -411,27 +411,32 @@
     function build() {
       var wide = flip.clientWidth >= 640 && hasSpreads;
       mode = wide ? 'spread' : 'single';
+      var keep = openings.length && openings[idx] ? openings[idx].i : 0;
       openings = [];
-      items.forEach(function (it) {
+      items.forEach(function (it, i) {
         if (mode === 'spread') {
-          if (it.kind === 'spread') openings.push({ l: { src: it.src, half: 'l' }, r: { src: it.src, half: 'r' } });
-          else if (it.side === 'left') openings.push({ l: { src: it.src }, r: null });
-          else openings.push({ l: null, r: { src: it.src } });
+          if (it.kind === 'spread') openings.push({ i: i, l: { src: it.src, half: 'l' }, r: { src: it.src, half: 'r' } });
+          else if (it.side === 'left') openings.push({ i: i, l: { src: it.src }, r: null });
+          else openings.push({ i: i, l: null, r: { src: it.src } });
         } else if (it.kind === 'spread') {
-          openings.push({ p: { src: it.src, half: 'l' } });
-          openings.push({ p: { src: it.src, half: 'r' } });
-        } else openings.push({ p: { src: it.src } });
+          openings.push({ i: i, p: { src: it.src, half: 'l' } });
+          openings.push({ i: i, p: { src: it.src, half: 'r' } });
+        } else openings.push({ i: i, p: { src: it.src } });
       });
+      // stay on the same page when the layout changes (e.g. rotating a phone)
+      idx = 0;
+      for (var k = 0; k < openings.length; k++) if (openings[k].i <= keep) idx = k; else break;
+      if (mode === 'single' && openings[idx] && openings[idx].p.half === 'r' && openings[idx - 1] && openings[idx - 1].i === keep) idx--;
       // page shape from the first item
       var f = items[0];
       var pageAR = f.kind === 'spread' ? (f.w / 2) / f.h : f.w / f.h;
       var cols = mode === 'spread' ? 2 : 1;
-      var fitH = Math.max(240, window.innerHeight - 160);
+      var fitH = window.innerHeight < 560 ? Math.max(220, window.innerHeight - 24) : Math.max(240, window.innerHeight - 160);
       var w = Math.min(flip.clientWidth, fitH * pageAR * cols);
       stage.style.width = Math.round(w) + 'px';
       stage.style.height = Math.round(w / (pageAR * cols)) + 'px';
       flip.classList.toggle('is-single', mode === 'single');
-      idx = Math.min(idx, openings.length - 1);
+      idx = Math.max(0, Math.min(idx, openings.length - 1));
       render();
     }
     function render() {
@@ -546,11 +551,20 @@
     stage.addEventListener('pointercancel', release);
 
     build();
-    var lastW = flip.clientWidth;
-    window.addEventListener('resize', function () {
-      if (busy || Math.abs(flip.clientWidth - lastW) < 2) return;
-      lastW = flip.clientWidth; idx = 0; build();
-    });
+    var lastW = flip.clientWidth, relayT;
+    var relayout = function () {
+      if (busy) { relayT = setTimeout(relayout, 250); return; }
+      if (Math.abs(flip.clientWidth - lastW) < 2) return; // ignore toolbar show/hide while scrolling
+      lastW = flip.clientWidth; build();
+    };
+    var queue = function () {
+      clearTimeout(relayT); relayout();
+      // phones can report the new size a moment after the rotate event
+      setTimeout(relayout, 300); setTimeout(relayout, 800);
+    };
+    window.addEventListener('resize', queue);
+    window.addEventListener('orientationchange', queue);
+    if (window.screen && screen.orientation) screen.orientation.addEventListener('change', queue);
   });
 
   /* ---------- Cover slideshows ---------- */
