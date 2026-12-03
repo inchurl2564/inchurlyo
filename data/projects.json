@@ -5,9 +5,9 @@
     "category": "Editorial Design",
     "cover": "images/covers/sarasota-magazine.jpg",
     "feature": {
-      "src": "images/sarasota-magazine/01.jpg",
+      "src": "images/sarasota-magazine/simply-the-best-01.jpg",
       "w": 1920,
-      "h": 1270
+      "h": 1271
     },
     "description": [
       "Sarasota Magazine, a lifestyle and culture publication for Florida's Gulf Coast, established in 1979, is dedicated to celebrating the vibrant culture, rich history, and dynamic future of Sarasota, Florida. Sarasota Magazine is owned by DreamLarge, a Benefit Corporation located in the historic Rosemary District in Sarasota, Florida. By leveraging its business acumen and creative energy, and engaging in innovative projects and partnerships, Sarasota Magazine not only contributes to the well-being of the community but also sets a precedent for how businesses can be a force for good."
@@ -15,54 +15,139 @@
     "links": [],
     "images": [
       {
-        "src": "images/sarasota-magazine/01.jpg",
-        "w": 1920,
-        "h": 1270
+        "label": "Simply the Best"
       },
       {
-        "src": "images/sarasota-magazine/02.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-01.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/03.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-02.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/04.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-03.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/05.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-04.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/06.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-05.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/07.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-06.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/08.jpg",
+        "src": "images/sarasota-magazine/simply-the-best-07.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
       },
       {
-        "src": "images/sarasota-magazine/09.jpg",
-        "w": 1920,
-        "h": 1270
+        "label": "A Major Moment"
       },
       {
-        "src": "images/sarasota-magazine/10.jpg",
+        "src": "images/sarasota-magazine/a-major-moment-01.jpg",
         "w": 1920,
-        "h": 1270
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/a-major-moment-02.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/a-major-moment-03.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/a-major-moment-04.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/a-major-moment-05.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "label": "In Their Element"
+      },
+      {
+        "src": "images/sarasota-magazine/in-their-element-01.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/in-their-element-02.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/in-their-element-03.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/in-their-element-04.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "label": "Spend the Night in Florida History"
+      },
+      {
+        "src": "images/sarasota-magazine/florida-history-01.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/florida-history-02.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/florida-history-03.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/florida-history-04.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "label": "From Land to Sea"
+      },
+      {
+        "src": "images/sarasota-magazine/from-land-to-sea-01.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/from-land-to-sea-02.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/from-land-to-sea-03.jpg",
+        "w": 1920,
+        "h": 1271
+      },
+      {
+        "src": "images/sarasota-magazine/from-land-to-sea-04.jpg",
+        "w": 1920,
+        "h": 1271
       }
     ],
     "flip": true
