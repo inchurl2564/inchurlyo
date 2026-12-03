@@ -455,6 +455,8 @@ main .pill-solid:hover { color: var(--bg); }
 }
 .book:nth-child(even) .book-cover img { transform: rotateY(8deg) rotateX(2deg); }
 @media (max-width: 820px) { .book-cover img { max-width: 68%; max-height: 58svh; } }
+/* landscape phones: size covers by width, not the (very short) screen height */
+@media (orientation: landscape) and (max-height: 560px) { .book-cover img { max-height: none; max-width: min(100%, 250px); } .book-cover.is-series { min-height: 0; } }
 .book:hover .book-cover img { transform: none; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 40px 80px -24px rgba(0, 0, 0, 0.5); }
 .book-title { margin: 0 0 18px; font: 600 clamp(2.6rem, 6vw, 5.6rem)/0.95 var(--sans); letter-spacing: -0.05em; }
 .book-hook { margin: 0 0 22px; max-width: 30ch; font: 350 clamp(1.3rem, 2.2vw, 1.9rem)/1.25 var(--serif); font-style: italic; letter-spacing: -0.015em; color: var(--accent); }
