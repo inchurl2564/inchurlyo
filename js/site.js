@@ -407,6 +407,7 @@
       items.forEach(function (it) {
         if (mode === 'spread') {
           if (it.kind === 'spread') openings.push({ l: { src: it.src, half: 'l' }, r: { src: it.src, half: 'r' } });
+          else if (it.side === 'left') openings.push({ l: { src: it.src }, r: null });
           else openings.push({ l: null, r: { src: it.src } });
         } else if (it.kind === 'spread') {
           openings.push({ p: { src: it.src, half: 'l' } });

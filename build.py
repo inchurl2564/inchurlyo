@@ -243,7 +243,8 @@ def build_projects():
                 # Only spreads (landscape) flip; single pages (portrait, e.g. covers) show as normal images.
                 runs = []
                 for it in g['items']:
-                    kind = 'spread' if it['w'] / it['h'] > 1.15 else 'page'
+                    # a single page marked "side": "left"/"right" belongs inside the flip-book on that side
+                    kind = 'spread' if it['w'] / it['h'] > 1.15 or it.get('side') else 'page'
                     if runs and runs[-1][0] == kind and kind == 'spread':
                         runs[-1][1].append(it)
                     else:
@@ -256,7 +257,8 @@ def build_projects():
                             blocks.append(f'<figure class="shot" data-wipe style="--w:{it["w"]}px"><button type="button" class="zoom" '
                                           f'aria-label="Enlarge image {n}">{img(it, p["title"], lazy=n > 1, vt=vt)}</button></figure>')
                         continue
-                    pages = [{'src': '/' + it['src'], 'w': it['w'], 'h': it['h'], 'kind': 'spread'} for it in its]
+                    pages = [{'src': '/' + it['src'], 'w': it['w'], 'h': it['h'],
+                              'kind': 'spread' if it['w'] / it['h'] > 1.15 else 'page', 'side': it.get('side', '')} for it in its]
                     fallback = ''
                     for it in its:
                         n += 1

@@ -436,7 +436,8 @@
       {
         "src": "images/ppb-covers/business-study-03.jpg",
         "w": 1920,
-        "h": 2493
+        "h": 2493,
+        "side": "left"
       },
       {
         "label": "Column: Technology"
