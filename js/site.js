@@ -592,6 +592,13 @@
       if (inView && !hover && !focusIn && !document.hidden && performance.now() > holdUntil) go(idx + 1);
     }, 4000);
     if (hasIO) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.5 }).observe(stage);
+    // Covers waiting off to the side never come near the screen, so lazy-loading would leave them blank:
+    // load the whole set as soon as the slideshow approaches.
+    var loadAll = function () { $$('img', track).forEach(function (im) { im.loading = 'eager'; }); };
+    if (hasIO) {
+      var lio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { loadAll(); lio.disconnect(); } }, { rootMargin: '600px 0px' });
+      lio.observe(stage);
+    } else loadAll();
     show.addEventListener('mouseenter', function () { hover = true; });
     show.addEventListener('mouseleave', function () { hover = false; });
     show.addEventListener('focusin', function () { focusIn = true; });
