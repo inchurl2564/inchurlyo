@@ -594,6 +594,8 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
 
 /* ---------- Cover slideshows ---------- */
 .show { --sh: min(calc(var(--fit-h) * 0.86), 760px); width: 100%; }
+/* landscape phones: don't let the short screen height shrink the covers */
+@media (orientation: landscape) and (max-height: 560px) { .show { --sh: 400px; } }
 .show-slide { margin: 0; }
 .show-slide .zoom { width: auto; }
 .show-slide .zoom img { display: block; width: min(calc(var(--sh) * var(--ar)), 68vw, var(--w)); height: auto; border-radius: 3px;
