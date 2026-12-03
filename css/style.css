@@ -130,6 +130,8 @@ html:not(.js) .rotator span:first-child { transform: none; }
 }
 .scroll-cue::after { content: ""; width: 1px; height: 48px; background: linear-gradient(var(--ink), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
 .scroll-cue:hover { color: var(--ink); }
+.scroll-cue:not(.cue-home) { padding: 10px 14px 10px 16px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px var(--line); }
+.scroll-cue:not(.cue-home)::after { height: 22px; }
 .scroll-cue.is-gone { opacity: 0; transform: translateY(12px); pointer-events: none; }
 .js .scroll-cue:not(.is-on) { opacity: 0; }
 /* Home: inside the opening, beside the 'Creating…' line, above the moving strip */

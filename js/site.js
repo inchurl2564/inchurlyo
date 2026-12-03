@@ -288,9 +288,17 @@
     var dropCue = function () {
       if (window.scrollY > 40) { cue.classList.add('is-gone'); window.removeEventListener('scroll', dropCue); }
     };
+    // Only show it when the content it points to starts below the screen (or barely peeks in).
+    var needed = function () {
+      var t = document.querySelector(cue.getAttribute('href'));
+      return t && t.getBoundingClientRect().top > window.innerHeight - 120;
+    };
     if (window.scrollY > 40) cue.classList.add('is-gone');
     else {
-      setTimeout(function () { cue.classList.add('is-on'); }, reduce ? 0 : 1400);
+      setTimeout(function () {
+        if (window.scrollY <= 40 && needed()) cue.classList.add('is-on');
+        else cue.classList.add('is-gone');
+      }, reduce ? 0 : 1400);
       window.addEventListener('scroll', dropCue, { passive: true });
     }
     cue.addEventListener('click', function (ev) {

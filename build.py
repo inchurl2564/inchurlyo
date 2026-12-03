@@ -381,7 +381,8 @@ def build_projects():
     <h1 class="project-title" data-split-in>{split(p["title"])}</h1>
   </header>
   {f'<div class="project-intro"><div class="project-desc" data-reveal>{desc}</div>{f"<div class=project-links>{links}</div>" if links else ""}</div>' if desc or links else ''}
-  <div class="project-media">
+  <a class="scroll-cue" href="#work-start" aria-label="Scroll down to the work"><span>Scroll</span></a>
+  <div class="project-media" id="work-start">
 {chr(10).join(blocks)}
   </div>
   <a class="next" href="/{nxt["slug"]}/" data-theme="cream">
