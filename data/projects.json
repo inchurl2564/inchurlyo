@@ -64,7 +64,8 @@
         "w": 1920,
         "h": 1270
       }
-    ]
+    ],
+    "flip": true
   },
   {
     "slug": "book-covers",
@@ -445,7 +446,8 @@
         "w": 1920,
         "h": 1257
       }
-    ]
+    ],
+    "flip": true
   },
   {
     "slug": "wildflower-magazine",

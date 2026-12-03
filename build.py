@@ -249,7 +249,7 @@ def build_projects():
                     else:
                         runs.append((kind, [it]))
                 for kind, its in runs:
-                    if kind == 'page':
+                    if kind == 'page' or len(its) == 1:  # a lone spread has nothing to turn to
                         for it in its:
                             n += 1
                             vt = f'work-{p["slug"]}' if it['src'] == p['feature']['src'] else ''
