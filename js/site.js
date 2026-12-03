@@ -657,26 +657,17 @@
     go(0);
   });
 
-  /* ---------- Browser windows: tilt with scroll; long pages pan inside ---------- */
-  var browsers = $$('.browser');
-  if (browsers.length && !reduce) {
+  /* ---------- Browser windows: long pages pan inside as you scroll (no tilt) ---------- */
+  var pins = $$('.bw-pin');
+  if (pins.length && !reduce) {
     var tickB = function () {
       var vh = window.innerHeight;
-      browsers.forEach(function (b) {
-        var pin = b.parentElement.classList.contains('bw-pin') ? b.parentElement : null;
-        var t;
-        if (pin) {
-          var pr = pin.getBoundingClientRect();
-          t = clamp(-pr.top / Math.max(1, pr.height - vh), 0, 1);        // 0..1 while pinned
-          var view = b.querySelector('.bw-view'), im = view.querySelector('img');
-          var room = Math.max(0, im.offsetHeight - view.clientHeight);
-          b.style.setProperty('--pan', (-room * t).toFixed(1) + 'px');
-          t = t * 2 - 1;
-        } else {
-          var r = b.getBoundingClientRect();
-          t = clamp(((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);   // -1 above .. 1 below
-        }
-        b.style.transform = 'perspective(1800px) rotateX(' + (t * 7).toFixed(2) + 'deg) rotateY(' + (t * -2.5).toFixed(2) + 'deg) scale(' + (1 - Math.abs(t) * 0.04).toFixed(3) + ')';
+      pins.forEach(function (pin) {
+        var b = pin.querySelector('.browser'), view = b.querySelector('.bw-view'), im = view.querySelector('img');
+        var pr = pin.getBoundingClientRect();
+        var t = clamp(-pr.top / Math.max(1, pr.height - vh), 0, 1);
+        var room = Math.max(0, im.offsetHeight - view.clientHeight);
+        b.style.setProperty('--pan', (-room * t).toFixed(1) + 'px');
       });
       requestAnimationFrame(tickB);
     };
