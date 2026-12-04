@@ -86,8 +86,50 @@ def marquee(items, cls=''):
             f'<div>{row}</div><div>{row}</div></div></div>')
 
 
+def tcase(s):
+    """'DIRECTOR OF PRINT PRODUCTION' -> 'Director of Print Production'."""
+    small = {'of', 'and', 'the', 'for', 'in', 'at', 'to', 'a', 'an', 'or'}
+    out = [w if w.isupper() and len(w) <= 4 and w not in ('OF', 'AND', 'THE', 'FOR', 'IN', 'AT', 'TO', 'A', 'AN', 'OR') else
+           (w.lower() if i and w.lower() in small else w.capitalize()) for i, w in enumerate(s.lower().split(' '))]
+    return ' '.join('/'.join(x[:1].upper() + x[1:] for x in w.split('/')) if '/' in w else w for w in out)
+
+
+def person():
+    """Machine-readable profile (schema.org Person) for search engines and AI tools."""
+    jobs = [a for a in SITE['about'] if a.get('role')]
+    other = {a['heading'].strip(): a for a in SITE['about'] if not a.get('role')}
+    cur = jobs[0]
+    skills = []
+    for x in SITE['disciplines'] + [t for a in SITE['about'] for t in a.get('tags', [])]:
+        if x not in skills:
+            skills.append(x)
+    loc = SITE.get('location', {})
+    return {
+        '@type': 'Person', '@id': SITE['url'] + '/#person', 'name': SITE['name'], 'url': SITE['url'] + '/',
+        'image': f"{SITE['url']}/{SITE['headshot']['src']}", 'jobTitle': SITE['role'],
+        'description': SITE['seo']['about'],
+        'worksFor': {'@type': 'Organization', 'name': cur['org']},
+        'address': {'@type': 'PostalAddress', 'addressLocality': loc.get('city'), 'addressRegion': loc.get('region'),
+                    'addressCountry': loc.get('country')},
+        'hasOccupation': [{'@type': 'Occupation', 'name': tcase(a['role']),
+                           'description': f"{a['org']}, {a['place']}"} for a in jobs],
+        'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'The University of Texas at Austin'},
+        'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'name': tcase(h)}
+                          for h in other if 'CERTIFICATE' in h],
+        'award': other.get('AWARDS', {}).get('points', []),
+        'knowsAbout': skills,
+        'sameAs': [x['url'] for x in SITE['social']],
+    }
+
+
+def ld_script(*items):
+    return ('<script type="application/ld+json">'
+            + json.dumps({'@context': 'https://schema.org', '@graph': list(items)}, ensure_ascii=False).replace('</', '<\\/')
+            + '</script>\n')
+
+
 def page(title, body, active='', description='', cls='', path='/', image='', head=''):
-    full = SITE['title'] if not title else f"{title} — {SITE['title']}"
+    full = f"{SITE['title']} — {SITE['role']}" if not title else f"{title} — {SITE['title']}"
     desc = (description or SITE['intro'])[:300]
     nav = ''.join(
         f'<a href="{href}"{" aria-current=\"page\"" if active == key else ""}><span>{label}</span></a>'
@@ -216,7 +258,10 @@ def build_home():
     <a class="pill" href="/about/">Full story <span class="arrow">→</span></a>
   </div>
 </section>'''
-    write('index.html', page('', body, 'work', cls='home', path='/'))
+    site_ld = {'@type': 'WebSite', '@id': SITE['url'] + '/#site', 'name': SITE['name'], 'url': SITE['url'] + '/',
+               'author': {'@id': SITE['url'] + '/#person'}}
+    write('index.html', page('', body, 'work', description=SITE['seo']['home'], cls='home', path='/',
+                             head=ld_script(person(), site_ld)))
 
 
 def slideshow(p, items, n, grid=False, top=False):
@@ -445,7 +490,9 @@ def build_about():
   <h2 id="aw-h" class="eyebrow">Awards &amp; recognition</h2>
   {marquee(awards, 'marquee-big')}
 </section>'''
-    write('about/index.html', page('About', body, 'about', cls='about-page', path='/about/'))
+    about_ld = {'@type': 'ProfilePage', 'url': SITE['url'] + '/about/', 'mainEntity': {'@id': SITE['url'] + '/#person'}}
+    write('about/index.html', page('About', body, 'about', description=SITE['seo']['about'], cls='about-page',
+                                   path='/about/', image=SITE['headshot']['src'], head=ld_script(person(), about_ld)))
 
 
 def contact_form(kind):
@@ -485,7 +532,8 @@ def build_contact():
   <div class="form-wrap" data-reveal>{contact_form('contact')}</div>
   <ul class="contact-links">{links}</ul>
 </section>'''
-    write('contact/index.html', page('Contact', body, 'contact', cls='contact-page', path='/contact/'))
+    write('contact/index.html', page('Contact', body, 'contact', description=SITE['seo']['contact'],
+                                     cls='contact-page', path='/contact/'))
 
 
 def book_cover(b, lazy=True):
@@ -547,7 +595,7 @@ def build_books():
     {related}
   </div>
 </article>''')
-        ld.append({'@type': 'Book', 'name': b['title'], 'genre': b['genre'], 'author': {'@type': 'Person', 'name': SITE['name']},
+        ld.append({'@type': 'Book', 'name': b['title'], 'genre': b['genre'], 'author': {'@id': SITE['url'] + '/#person'},
                    'image': f"{SITE['url']}/{b['cover']}", 'url': f"{SITE['url']}/books/#{b['slug']}",
                    'publisher': {'@type': 'Organization', 'name': 'Castle Bridge Media'}, 'sameAs': [L['amazon'], L['more']]})
     philosophy = ''.join(f'<p>{e(x)}</p>' for x in BOOKS['philosophy'][1:])
@@ -568,14 +616,32 @@ def build_books():
     <div data-reveal>{contact_form('list')}</div>
   </div>
 </section>'''
-    head = ('<script type="application/ld+json">'
-            + json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/')
-            + '</script>\n')
+    head = ld_script(person(), *ld)
     write('books/index.html', page('Books', body, 'books', description=' '.join(BOOKS['philosophy']),
                                    cls='books-page theme-cream', path='/books/', image=BOOKS['books'][0]['cover'], head=head))
 
 
 def build_extras():
+    urls = ['/', '/about/', '/books/', '/contact/'] + [f"/{p['slug']}/" for p in PROJECTS]
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + ''.join(f'  <url><loc>{SITE["url"]}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    write('robots.txt', f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n")
+    # llms.txt: a plain-text summary for AI tools (https://llmstxt.org)
+    L = [f"# {SITE['name']}", '', f"> {SITE['role']}. {SITE['seo']['home']}", '', SITE['intro'], '', '## Experience', '']
+    for a in SITE['about']:
+        if a.get('role'):
+            L.append(f"### {tcase(a['role'])}, {a['org']} ({a['place']})")
+        else:
+            L.append(f"### {tcase(a['heading'].strip())}")
+        L += [f"- {x}" for x in a['points']] + ['']
+    L += ['## Highlights', ''] + [f"- {s.get('prefix', '')}{s['value']}{s.get('suffix', '')} {s['label']}" for s in SITE['stats']]
+    L += ['', '## Skills', '', ', '.join(person()['knowsAbout']), '', '## Selected work', '']
+    L += [f"- [{p['title']}]({SITE['url']}/{p['slug']}/): {p['category']}" + (f". {p['description'][0][:220]}" if p['description'] else '')
+          for p in sorted(PROJECTS, key=alpha_key)]
+    L += ['', '## Books', ''] + [f"- [{bk['title']}]({SITE['url']}/books/#{bk['slug']}): {bk['genre']}" for bk in BOOKS['books']]
+    L += ['', '## Pages', '', f"- [About and experience]({SITE['url']}/about/)", f"- [Books]({SITE['url']}/books/)",
+          f"- [Contact]({SITE['url']}/contact/)"] + [f"- [{x['label']}]({x['url']})" for x in SITE['social']]
+    write('llms.txt', '\n'.join(L) + '\n')
     write('_redirects', '/portfolio / 301\n/blog / 301\n/blog/ / 301\n'
                        '/illustration-1 /illustration-2/ 301\n/illustration-1/ /illustration-2/ 301\n'
                        '/business-study-feature /ppb-covers/ 301\n/business-study-feature/ /ppb-covers/ 301\n'
