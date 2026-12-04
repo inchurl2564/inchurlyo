@@ -627,7 +627,7 @@ def build_extras():
           + ''.join(f'  <url><loc>{SITE["url"]}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('robots.txt', f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n")
     # llms.txt: a plain-text summary for AI tools (https://llmstxt.org)
-    L = [f"# {SITE['name']}", '', f"> {SITE['role']}. {SITE['seo']['home']}", '', SITE['intro'], '', '## Experience', '']
+    L = [f"# {SITE['name']}", '', f"> {SITE['role']}. {SITE['seo']['home']}", '', SITE['availability'], '', SITE['intro'], '', '## Experience', '']
     for a in SITE['about']:
         if a.get('role'):
             L.append(f"### {tcase(a['role'])}, {a['org']} ({a['place']})")
