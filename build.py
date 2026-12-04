@@ -100,19 +100,19 @@ def person():
     other = {a['heading'].strip(): a for a in SITE['about'] if not a.get('role')}
     cur = jobs[0]
     skills = []
-    for x in SITE['disciplines'] + [t for a in SITE['about'] for t in a.get('tags', [])]:
+    for x in SITE['disciplines'] + [t for a in SITE['about'] for t in a.get('tags', [])] + [t for v in SITE.get('skills', {}).values() for t in v]:
         if x not in skills:
             skills.append(x)
     loc = SITE.get('location', {})
     return {
         '@type': 'Person', '@id': SITE['url'] + '/#person', 'name': SITE['name'], 'url': SITE['url'] + '/',
         'image': f"{SITE['url']}/{SITE['headshot']['src']}", 'jobTitle': SITE['role'],
-        'description': SITE['seo']['about'],
+        'description': SITE.get('summary') or SITE['seo']['about'],
         'worksFor': {'@type': 'Organization', 'name': cur['org']},
         'address': {'@type': 'PostalAddress', 'addressLocality': loc.get('city'), 'addressRegion': loc.get('region'),
                     'addressCountry': loc.get('country')},
         'hasOccupation': [{'@type': 'Occupation', 'name': tcase(a['role']),
-                           'description': f"{a['org']}, {a['place']}"} for a in jobs],
+                           'description': f"{a['org']}, {a['place']}" + (f", {a['dates']}" if a.get('dates') else '')} for a in jobs],
         'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'The University of Texas at Austin'},
         'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'name': tcase(h)}
                           for h in other if 'CERTIFICATE' in h],
@@ -451,7 +451,7 @@ def build_about():
   <summary>
     <span class="job-org">{e(s["org"])}</span>
     <span class="job-role">{e(title_case(s["role"]))}</span>
-    <span class="job-place">{e(s["place"])}</span>
+    <span class="job-place">{e(s["place"])}{f' · {e(s["dates"])}' if s.get("dates") else ''}</span>
     <span class="plus" aria-hidden="true"></span>
   </summary>
   <div class="job-body">
@@ -627,15 +627,18 @@ def build_extras():
           + ''.join(f'  <url><loc>{SITE["url"]}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('robots.txt', f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n")
     # llms.txt: a plain-text summary for AI tools (https://llmstxt.org)
-    L = [f"# {SITE['name']}", '', f"> {SITE['role']}. {SITE['seo']['home']}", '', SITE['availability'], '', SITE['intro'], '', '## Experience', '']
+    L = [f"# {SITE['name']}", '', f"> {SITE['role']}. {SITE['seo']['home']}", '', SITE['availability'], '', '## Summary', '', SITE.get('summary') or SITE['intro'], '', '## Experience', '']
     for a in SITE['about']:
         if a.get('role'):
-            L.append(f"### {tcase(a['role'])}, {a['org']} ({a['place']})")
+            L.append(f"### {tcase(a['role'])}, {a['org']} | {a['place']}" + (f" | {a['dates']}" if a.get('dates') else ''))
+            if a.get('company'):
+                L += [a['company'], '']
         else:
             L.append(f"### {tcase(a['heading'].strip())}")
         L += [f"- {x}" for x in a['points']] + ['']
     L += ['## Highlights', ''] + [f"- {s.get('prefix', '')}{s['value']}{s.get('suffix', '')} {s['label']}" for s in SITE['stats']]
-    L += ['', '## Skills', '', ', '.join(person()['knowsAbout']), '', '## Selected work', '']
+    L += ['', '## Skills', ''] + ([f"- {k}: {', '.join(v)}" for k, v in SITE['skills'].items()] if SITE.get('skills') else [', '.join(person()['knowsAbout'])])
+    L += ['', '## Selected work', '']
     L += [f"- [{p['title']}]({SITE['url']}/{p['slug']}/): {p['category']}" + (f". {p['description'][0][:220]}" if p['description'] else '')
           for p in sorted(PROJECTS, key=alpha_key)]
     L += ['', '## Books', ''] + [f"- [{bk['title']}]({SITE['url']}/books/#{bk['slug']}): {bk['genre']}" for bk in BOOKS['books']]
