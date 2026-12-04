@@ -3,6 +3,19 @@
   'use strict';
   var body = document.body;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Lock the screen height for sizing (see --lock-h in style.css). Only a width change (a rotation) updates it,
+  // so mobile toolbars sliding in and out while scrolling never resize the work.
+  (function () {
+    var lockW = 0;
+    var lock = function () {
+      if (Math.abs(window.innerWidth - lockW) < 2) return;
+      lockW = window.innerWidth;
+      document.documentElement.style.setProperty('--lock-h', window.innerHeight + 'px');
+    };
+    lock();
+    window.addEventListener('resize', lock);
+    window.addEventListener('orientationchange', function () { setTimeout(function () { lockW = 0; lock(); }, 300); });
+  })();
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };

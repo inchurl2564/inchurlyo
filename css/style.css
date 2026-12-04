@@ -295,7 +295,8 @@ main .pill:hover::before { background: var(--ink); }
 .project-intro:not(:has(*)) { display: none; }
 .project-media figure { margin: 0; }
 /* landscape phones: every project uses the same height as the flip-books and slideshows */
-@media (orientation: landscape) and (max-height: 560px) { :root { --fit-h: calc(100vh - 24px); --fit-h: calc(100dvh - 24px); } }
+/* --lock-h is the screen height, set by site.js on load/rotate only, so Safari's toolbar showing and hiding doesn't resize images */
+@media (orientation: landscape) and (max-height: 560px) { :root { --fit-h: calc(var(--lock-h, 100svh) - 24px); } }
 .shot { width: 100%; max-width: min(1400px, var(--w, 1400px)); margin-inline: auto !important; display: flex; justify-content: center; }
 .shot .zoom { width: auto; max-width: 100%; }
 .shot .zoom img { width: auto; max-width: 100%; height: auto; max-height: var(--fit-h); }
@@ -597,7 +598,7 @@ body:not(.home) .chapter { padding-block: clamp(44px, 5.5vw, 84px); }
 /* ---------- Cover slideshows ---------- */
 .show { --sh: min(calc(var(--fit-h) * 0.86), 760px); width: 100%; }
 /* landscape phones: don't let the short screen height shrink the covers */
-@media (orientation: landscape) and (max-height: 560px) { .show { --sh: calc(100vh - 24px); --sh: calc(100dvh - 24px); } } /* same height as the flip-books */
+@media (orientation: landscape) and (max-height: 560px) { .show { --sh: var(--fit-h); } } /* same height as the flip-books */
 .show-slide { margin: 0; }
 .show-slide .zoom { width: auto; }
 .show-slide .zoom img { display: block; width: min(calc(var(--sh) * var(--ar)), 68vw, var(--w)); height: auto; border-radius: 3px;
