@@ -342,6 +342,10 @@ main .pill:hover::before { background: var(--ink); }
 }
 .job summary::-webkit-details-marker { display: none; }
 .job-org { grid-area: org; font: 500 clamp(1.4rem, 2.6vw, 2.2rem)/1.1 var(--sans); letter-spacing: -0.03em; transition: color 0.3s; }
+.job-roles .r { display: block; }
+.job-roles .r + .r { margin-top: 2px; }
+.job-dates { margin-left: 10px; font: 400 0.8rem/1 var(--sans); font-style: normal; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 560px) { .job-dates { display: block; margin: 3px 0 0; } .job-roles .r + .r { margin-top: 8px; } }
 .job-role { grid-area: role; font: 350 1.2rem/1.3 var(--serif); font-style: italic; color: var(--accent); }
 .job-place { grid-area: place; font-size: 0.85rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
 .job summary:hover .job-org { color: var(--accent); }

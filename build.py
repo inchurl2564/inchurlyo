@@ -111,8 +111,8 @@ def person():
         'worksFor': {'@type': 'Organization', 'name': cur['org']},
         'address': {'@type': 'PostalAddress', 'addressLocality': loc.get('city'), 'addressRegion': loc.get('region'),
                     'addressCountry': loc.get('country')},
-        'hasOccupation': [{'@type': 'Occupation', 'name': tcase(a['role']),
-                           'description': f"{a['org']}, {a['place']}" + (f", {a['dates']}" if a.get('dates') else '')} for a in jobs],
+        'hasOccupation': [{'@type': 'Occupation', 'name': r['role'], 'description': f"{a['org']}, {a['place']}, {r['dates']}"}
+                          for a in jobs for r in (a.get('roles') or [{'role': tcase(a['role']), 'dates': a.get('dates', '')}])],
         'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'The University of Texas at Austin'},
         'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'name': tcase(h)}
                           for h in other if 'CERTIFICATE' in h],
@@ -450,8 +450,9 @@ def build_about():
             jobs.append(f'''<details class="job" data-reveal{" open" if not jobs else ""}>
   <summary>
     <span class="job-org">{e(s["org"])}</span>
-    <span class="job-role">{e(title_case(s["role"]))}</span>
-    <span class="job-place">{e(s["place"])}{f' · {e(s["dates"])}' if s.get("dates") else ''}</span>
+    {('<span class="job-role job-roles">' + ''.join(f'<span class="r">{e(r["role"])}<span class="job-dates">{e(r["dates"])}</span></span>' for r in s["roles"]) + '</span>')
+     if s.get("roles") else f'<span class="job-role">{e(title_case(s["role"]))}</span>'}
+    <span class="job-place">{e(s["place"])}{f' · {e(s["dates"])}' if s.get("dates") and not s.get("roles") else ''}</span>
     <span class="plus" aria-hidden="true"></span>
   </summary>
   <div class="job-body">
@@ -630,7 +631,11 @@ def build_extras():
     L = [f"# {SITE['name']}", '', f"> {SITE['role']}. {SITE['seo']['home']}", '', SITE['availability'], '', '## Summary', '', SITE.get('summary') or SITE['intro'], '', '## Experience', '']
     for a in SITE['about']:
         if a.get('role'):
-            L.append(f"### {tcase(a['role'])}, {a['org']} | {a['place']}" + (f" | {a['dates']}" if a.get('dates') else ''))
+            if a.get('roles'):
+                L.append(f"### {a['org']} | {a['place']} | {a['dates']}")
+                L += [f"- {r['role']}: {r['dates']}" for r in a['roles']] + ['']
+            else:
+                L.append(f"### {tcase(a['role'])}, {a['org']} | {a['place']}" + (f" | {a['dates']}" if a.get('dates') else ''))
             if a.get('company'):
                 L += [a['company'], '']
         else:

@@ -16,7 +16,7 @@
   "about": [
     {
       "heading": "DREAMLARGE—SARASOTA, FL",
-      "role": "CREATIVE OPERATIONS MANAGER",
+      "role": "GRAPHIC DESIGNER",
       "tags": [
         "Editorial Design",
         "Digital and Print Advertising",
@@ -33,7 +33,17 @@
       "org": "DreamLarge",
       "place": "Sarasota, FL (Remote)",
       "dates": "Dec 2025 – Present",
-      "company": "Multi-title regional publisher and Benefit Corporation producing print magazines, arts books and custom client publications, including the Van Wezel Performing Arts and Sarasota Orchestra program books."
+      "company": "Multi-title regional publisher and Benefit Corporation producing print magazines, arts books and custom client publications, including the Van Wezel Performing Arts and Sarasota Orchestra program books.",
+      "roles": [
+        {
+          "role": "Graphic Designer",
+          "dates": "Oct 2026 – Present"
+        },
+        {
+          "role": "Creative Operations Manager",
+          "dates": "Dec 2025 – Oct 2026"
+        }
+      ]
     },
     {
       "heading": "CASTLE BRIDGE MEDIA—DENVER, CO",
